@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Invoice Generator (Instant PDF, No Watermark) | AlienWeb</title>
+<meta name="description" content="Create professional PDF invoices in seconds with zero signup and zero watermark. Supports USD, GBP, EUR, CAD &amp; AUD, automatic tax, discounts, and dynamic line items.">
+<link rel="canonical" href="https://alienweb.in/tools/invoice-generator">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F766E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AlienWeb">
+<meta property="og:title" content="Free Invoice Generator (Instant PDF, No Watermark) | AlienWeb">
+<meta property="og:description" content="Create professional PDF invoices in seconds with zero signup and zero watermark. Supports USD, GBP, EUR, CAD &amp; AUD, automatic tax, discounts, and dynamic line items.">
+<meta property="og:url" content="https://alienweb.in/tools/invoice-generator">
+<meta property="og:image" content="https://alienweb.in/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Invoice Generator (Instant PDF, No Watermark) | AlienWeb">
+<meta name="twitter:description" content="Create professional PDF invoices in seconds with zero signup and zero watermark. Supports USD, GBP, EUR, CAD &amp; AUD, automatic tax, discounts, and dynamic line items.">
+<meta name="twitter:image" content="https://alienweb.in/assets/img/og-cover.png">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+.inv-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+      .inv-layout > *{min-width:0}
+      .inv-item-row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,0.7fr) minmax(0,1fr) auto;gap:8px;margin-bottom:8px;align-items:center}
+      .inv-item-row input{padding:8px 10px;font-size:.88rem;min-width:0;width:100%}
+      .inv-rm{background:transparent;border:1px solid var(--border);color:var(--danger);border-radius:8px;width:34px;height:36px;cursor:pointer;font-weight:700;flex-shrink:0}
+      .invoice-preview-sheet{background:#FFFFFF;color:#111827;border:1px solid var(--border);border-radius:14px;padding:28px;box-shadow:var(--shadow-sm);font-size:.9rem;overflow-x:auto}
+      .inv-head{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #0F766E;padding-bottom:18px;margin-bottom:20px;flex-wrap:wrap}
+      .inv-title{font-family:var(--font-serif);font-size:1.9rem;font-weight:700;color:#0F766E;margin:0}
+      .inv-meta{text-align:right;font-size:.84rem;color:#4B5563}
+      .inv-parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+      .inv-parties h4{font-family:var(--font-sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#6B7280;margin:0 0 5px}
+      .inv-parties p{margin:0;color:#111827;white-space:pre-line;font-size:.88rem;word-break:break-word}
+      .inv-tbl{width:100%;border-collapse:collapse;margin-bottom:18px}
+      .inv-tbl th{background:#F3F4F6;color:#374151;font-size:.74rem;text-transform:uppercase;padding:9px 8px;text-align:left;border-bottom:1px solid #E5E7EB}
+      .inv-tbl td{padding:9px 8px;border-bottom:1px solid #E5E7EB;color:#111827;font-variant-numeric:tabular-nums}
+      .inv-tbl .num{text-align:right}
+      .inv-totals{margin-left:auto;max-width:260px}
+      .inv-totals div{display:flex;justify-content:space-between;padding:5px 0;font-size:.88rem;color:#374151}
+      .inv-totals .grand{font-size:1.1rem;font-weight:700;color:#0F766E;border-top:2px solid #111827;padding-top:8px;margin-top:4px}
+      .inv-notes{margin-top:22px;padding-top:14px;border-top:1px solid #E5E7EB;font-size:.83rem;color:#4B5563;white-space:pre-line}
+      @media(max-width:960px){.inv-layout{grid-template-columns:1fr}}
+      @media(max-width:600px){
+        .inv-item-row{grid-template-columns:1fr 1fr auto}
+        .inv-item-row input:first-child{grid-column:1 / -1}
+        .inv-parties{grid-template-columns:1fr}
+        .invoice-preview-sheet{padding:18px}
+      }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Invoice Generator (PDF)",
+  "description": "Create professional PDF invoices in seconds with zero signup and zero watermark. Supports USD, GBP, EUR, CAD & AUD, automatic tax, discounts, and dynamic line items.",
+  "url": "https://alienweb.in/tools/invoice-generator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AlienWeb",
+    "url": "https://alienweb.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://alienweb.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Seller & Fees",
+      "item": "https://alienweb.in/#seller-calculators"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Free Invoice Generator (PDF)",
+      "item": "https://alienweb.in/tools/invoice-generator"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this invoice generator add a watermark or require signup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your exported PDF invoice has zero branding watermarks and requires no account or email address."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my client names and invoice totals stored on a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Never. Everything renders exclusively in your browser's DOM and exports through your browser's built-in PDF print engine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I save the invoice as a PDF file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click 'Download / Print PDF', choose 'Save as PDF' (or 'Microsoft Print to PDF') as the destination, disable browser headers/footers if desired, and click Save."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I bill in British Pounds (GBP), Euros (EUR), CAD, or AUD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Switch the currency dropdown at the top of the editor to format all line items and the Balance Due in USD, GBP, EUR, CAD, or AUD."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3056427584192481" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-container">
+    <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <a href="/#seller-calculators">Seller &amp; Fees</a>
+      <a href="/#finance-calculators">Finance &amp; Tax</a>
+      <a href="/#everyday-tools">Image &amp; Data</a>
+      <a href="/#developer-tools">Developer</a>
+      <a href="/about">About</a>
+    </nav>
+    <form class="header-search" data-header-search data-home="/" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" name="q" placeholder="Search 36 tools…" aria-label="Search tools">
+      <span class="kbd-hint" aria-hidden="true">/</span>
+    </form>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false">
+        <svg class="ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/#seller-calculators">Seller &amp; Fees</a> <span>/</span> <span>Invoice Generator</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header-top">
+        <span class="cat-tag">Seller &amp; Fees</span>
+        <div class="tool-meta-bar">
+          <button class="btn btn-secondary btn-xs" type="button" data-share-tool>Copy link</button>
+          <button class="btn btn-secondary btn-xs" type="button" data-embed-open>Embed tool</button>
+        </div>
+      </div>
+      <h1>Free Online Invoice Generator (No Watermark)</h1>
+      <p class="lede">Build clean, professional client invoices in USD, GBP, EUR, CAD, or AUD with automatic line-item totals, tax, and discounts — then export directly to PDF in one click. 100% local and private.</p>
+    </div>
+
+    
+    <div class="tool-panel">
+      <div class="inv-layout">
+        <div class="invoice-editor-col">
+          <div class="tool-grid-3">
+            <div class="field">
+              <label for="inv-num">Invoice #</label>
+              <input type="text" id="inv-num" value="INV-1042">
+            </div>
+            <div class="field">
+              <label for="inv-cur">Currency</label>
+              <select id="inv-cur">
+                <option value="USD" selected>USD ($)</option>
+                <option value="GBP">GBP (&pound;)</option>
+                <option value="EUR">EUR (&euro;)</option>
+                <option value="CAD">CAD (CA$)</option>
+                <option value="AUD">AUD (A$)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inv-due">Due date</label>
+              <input type="date" id="inv-due" value="2026-12-11">
+            </div>
+          </div>
+          <div class="tool-grid-2">
+            <div class="field">
+              <label for="inv-from">From (Your Business)</label>
+              <textarea id="inv-from" rows="3">Northstar Design Studio LLC
+1200 Market St, Suite 400
+Austin, TX 78701
+billing@northstar.example</textarea>
+            </div>
+            <div class="field">
+              <label for="inv-to">Bill To (Client)</label>
+              <textarea id="inv-to" rows="3">Acme Commerce Inc.
+Attn: Accounts Payable
+450 Lexington Ave, New York, NY 10017</textarea>
+            </div>
+          </div>
+          <div class="field">
+            <label>Line items</label>
+            <div id="inv-items"></div>
+            <button type="button" class="btn btn-secondary btn-sm" id="inv-add-item" style="margin-top:6px">+ Add line item</button>
+          </div>
+          <div class="tool-grid-3">
+            <div class="field">
+              <label for="inv-tax">Tax / VAT (%)</label>
+              <input type="number" id="inv-tax" min="0" max="50" step="0.1" value="0">
+            </div>
+            <div class="field">
+              <label for="inv-disc">Discount (%)</label>
+              <input type="number" id="inv-disc" min="0" max="100" step="0.1" value="0">
+            </div>
+            <div class="field">
+              <label for="inv-date">Issue date</label>
+              <input type="date" id="inv-date" value="2026-11-27">
+            </div>
+          </div>
+          <div class="field">
+            <label for="inv-notes">Payment instructions / Notes</label>
+            <textarea id="inv-notes" rows="2">Payment due within 14 days via ACH transfer or Stripe link. Thank you for your business!</textarea>
+          </div>
+          <div class="tool-toolbar">
+            <button type="button" class="btn btn-primary" id="inv-print">Download / Print PDF</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="inv-clear">Clear fields</button>
+          </div>
+        </div>
+
+        <div class="invoice-preview-sheet" id="inv-sheet">
+          <div class="inv-head">
+            <div>
+              <h2 class="inv-title">INVOICE</h2>
+              <div style="font-size:.86rem;color:#4B5563;font-weight:600" id="p-num">INV-1042</div>
+            </div>
+            <div class="inv-meta">
+              <div><strong>Issued:</strong> <span id="p-date">2026-11-27</span></div>
+              <div><strong>Due:</strong> <span id="p-due">2026-12-11</span></div>
+            </div>
+          </div>
+          <div class="inv-parties">
+            <div><h4>From</h4><p id="p-from"></p></div>
+            <div><h4>Bill To</h4><p id="p-to"></p></div>
+          </div>
+          <table class="inv-tbl">
+            <thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+            <tbody id="p-rows"></tbody>
+          </table>
+          <div class="inv-totals">
+            <div><span>Subtotal</span><strong id="p-sub">$0.00</strong></div>
+            <div id="p-disc-row" style="display:none"><span>Discount</span><strong id="p-disc">-$0.00</strong></div>
+            <div id="p-tax-row" style="display:none"><span>Tax</span><strong id="p-tax">$0.00</strong></div>
+            <div class="grand"><span>Balance Due</span><span id="p-total">$0.00</span></div>
+          </div>
+          <div class="inv-notes" id="p-notes"></div>
+        </div>
+      </div>
+    </div>
+
+    <article class="tool-info">
+      
+      <h2>How to create a clean PDF invoice with zero watermark</h2>
+      <ol>
+        <li>Enter your business details, client billing address, invoice number, and due date (e.g., Net 14 or Net 30).</li>
+        <li>Add line items for services, hourly blocks, or deliverables — subtotals, tax/VAT, and discounts recalculate live.</li>
+        <li>Click <strong>Download / Print PDF</strong> and select <strong>Save as PDF</strong> in your browser's print dialog. Our print stylesheet automatically strips navigation menus and ads, outputting a crisp A4/US Letter PDF.</li>
+      </ol>
+      <h2>What every US, UK, and EU client invoice should include</h2>
+      <ul>
+        <li><strong>Unique sequential invoice number</strong> (e.g., <code>INV-1042</code>) for clean accounting and tax audits.</li>
+        <li><strong>Clear payment terms &amp; due date</strong> (Net 14 or Net 30) plus ACH routing, IBAN/BIC, or payment link instructions.</li>
+        <li><strong>Itemized deliverables</strong> with quantity and unit rate so client finance teams approve payment without back-and-forth emails.</li>
+        <li><strong>Tax or VAT registration ID</strong> (if applicable in the UK, EU, Canada, or Australia) right inside the From block.</li>
+      </ul>
+
+      <div class="ad-slot">
+        <div class="ad-label">Advertisement</div>
+        <ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w" data-ad-client="ca-pub-3056427584192481" data-ad-slot="1695705833"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>Does this invoice generator add a watermark or require signup?</summary><p>No. Your exported PDF invoice has zero branding watermarks and requires no account or email address.</p></details>
+        <details><summary>Are my client names and invoice totals stored on a server?</summary><p>Never. Everything renders exclusively in your browser's DOM and exports through your browser's built-in PDF print engine.</p></details>
+        <details><summary>How do I save the invoice as a PDF file?</summary><p>Click 'Download / Print PDF', choose 'Save as PDF' (or 'Microsoft Print to PDF') as the destination, disable browser headers/footers if desired, and click Save.</p></details>
+        <details><summary>Can I bill in British Pounds (GBP), Euros (EUR), CAD, or AUD?</summary><p>Yes. Switch the currency dropdown at the top of the editor to format all line items and the Balance Due in USD, GBP, EUR, CAD, or AUD.</p></details>
+      </div>
+    </article>
+
+    <section class="related-tools">
+      <h2>Related tools you might need</h2>
+      <div class="tools-grid">
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="upwork fee calculator fiverr fee calculator freelance platform fee reverse rate calculator" href="/tools/freelance-fee-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🧑‍💻</span><h3>Upwork &amp; Fiverr Fees</h3><span class="pill-new">New</span></div>
+          <p>See exact take-home pay on Upwork (10%/15%) and Fiverr (20%), or reverse-calculate the rate to quote so you hit your target income.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="finance-calculators" data-keywords="1099 tax calculator self employment tax calculator freelance quarterly estimated taxes irs 2026 us" href="/tools/freelance-tax-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🧾</span><h3>1099 Tax Calculator</h3><span class="pill-new">New</span></div>
+          <p>Estimate 2026 US federal income tax, 15.3% self-employment tax, QBI deduction, state tax, and IRS quarterly estimated payments.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="paypal fee calculator goods and services invoice reverse calculator international fee us uk ca au eu" href="/tools/paypal-fee-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">💳</span><h3>PayPal Fee Calculator</h3><span class="pill-new">New</span></div>
+          <p>Calculate PayPal Goods &amp; Services, Invoice, and international fees — plus reverse-calculate how much to request to receive an exact amount.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="stripe fee calculator processing fee international card billing invoicing reverse calculator us uk eu ca au" href="/tools/stripe-fee-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">⚡</span><h3>Stripe Fee Calculator</h3><span class="pill-new">New</span></div>
+          <p>Calculate Stripe domestic, UK, EU, international card, currency conversion, and billing fees — plus pass-fee-to-customer pricing.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3056427584192481" data-ad-slot="6348651733" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="embed-modal" role="dialog" aria-modal="true" aria-labelledby="embed-modal-title">
+  <div class="modal-card">
+    <h3 id="embed-modal-title">Embed this calculator on your site</h3>
+    <p style="font-size:.9rem;margin-bottom:8px">Copy and paste this snippet into your blog, Notion page, or website.</p>
+    <textarea id="embed-code-box" rows="4" readonly aria-label="Embed HTML snippet"></textarea>
+    <div class="tool-toolbar" style="margin-top:10px;justify-content:flex-end">
+      <button class="btn btn-secondary btn-sm" type="button" data-embed-close>Close</button>
+      <button class="btn btn-primary btn-sm" type="button" data-embed-copy>Copy embed code</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+        <p>Fast, free, privacy-first online calculators and browser utilities for online sellers, freelancers, finance, writers, and developers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Seller &amp; Freelance</h4>
+        <ul>
+          <li><a href="/tools/etsy-fee-calculator">Etsy Fee Calculator</a></li>
+          <li><a href="/tools/ebay-fee-calculator">eBay Fee Calculator</a></li>
+          <li><a href="/tools/paypal-fee-calculator">PayPal Fee Calculator</a></li>
+          <li><a href="/tools/stripe-fee-calculator">Stripe Fee Calculator</a></li>
+          <li><a href="/tools/invoice-generator">Free Invoice Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Finance &amp; Tax</h4>
+        <ul>
+          <li><a href="/tools/mortgage-calculator">US Mortgage Calculator</a></li>
+          <li><a href="/tools/freelance-tax-calculator">US 1099 Tax Calculator</a></li>
+          <li><a href="/tools/hourly-to-salary-calculator">Hourly to Salary</a></li>
+          <li><a href="/tools/compound-interest-calculator">Compound Interest</a></li>
+          <li><a href="/tools/auto-loan-calculator">Auto Loan Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Utilities</h4>
+        <ul>
+          <li><a href="/tools/image-compressor">Image Compressor</a></li>
+          <li><a href="/tools/csv-to-json-converter">CSV to JSON</a></li>
+          <li><a href="/tools/word-counter">Word Counter</a></li>
+          <li><a href="/tools/text-diff-checker">Text Diff Checker</a></li>
+          <li><a href="/tools/json-formatter">JSON Formatter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> AlienWeb &mdash; All rights reserved.</span>
+      <span>100% browser-based &middot; Private by design</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+
+<script>
+(function(){
+      var items = [
+        { desc: "Website UX Audit & Conversion Redesign", qty: 1, rate: 1200 },
+        { desc: "Technical SEO & Core Web Vitals Setup (hrs)", qty: 6, rate: 95 }
+      ];
+      var itemsWrap = document.getElementById("inv-items");
+      function escHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+      function renderInputs(){
+        itemsWrap.innerHTML = "";
+        items.forEach(function(it, idx){
+          var row = document.createElement("div");
+          row.className = "inv-item-row";
+          row.innerHTML = '<input type="text" placeholder="Item description" value="' + escHtml(it.desc).replace(/"/g,"&quot;") + '">' +
+            '<input type="number" min="0" step="0.5" placeholder="Qty" value="' + it.qty + '">' +
+            '<input type="number" min="0" step="0.01" placeholder="Rate" value="' + it.rate + '">' +
+            '<button type="button" class="inv-rm" aria-label="Remove item">&times;</button>';
+          var ins = row.querySelectorAll("input");
+          ins[0].addEventListener("input", function(){ items[idx].desc = ins[0].value; renderPreview(); });
+          ins[1].addEventListener("input", function(){ items[idx].qty = parseFloat(ins[1].value) || 0; renderPreview(); });
+          ins[2].addEventListener("input", function(){ items[idx].rate = parseFloat(ins[2].value) || 0; renderPreview(); });
+          row.querySelector(".inv-rm").addEventListener("click", function(){
+            if (items.length > 1) { items.splice(idx, 1); renderInputs(); renderPreview(); }
+          });
+          itemsWrap.appendChild(row);
+        });
+      }
+      function renderPreview(){
+        var cur = document.getElementById("inv-cur").value;
+        var fmt = function(v){ return window.AlienCalc.fmtMoney(v, cur); };
+        document.getElementById("p-num").textContent = document.getElementById("inv-num").value || "INV-0001";
+        document.getElementById("p-date").textContent = document.getElementById("inv-date").value;
+        document.getElementById("p-due").textContent = document.getElementById("inv-due").value;
+        document.getElementById("p-from").textContent = document.getElementById("inv-from").value;
+        document.getElementById("p-to").textContent = document.getElementById("inv-to").value;
+        document.getElementById("p-notes").textContent = document.getElementById("inv-notes").value;
+
+        var tbody = document.getElementById("p-rows");
+        tbody.innerHTML = "";
+        var sub = 0;
+        items.forEach(function(it){
+          var line = (it.qty || 0) * (it.rate || 0);
+          sub += line;
+          var tr = document.createElement("tr");
+          tr.innerHTML = '<td>' + escHtml(it.desc || "Line item") + '</td><td class="num">' + (it.qty || 0) + '</td><td class="num">' + fmt(it.rate) + '</td><td class="num">' + fmt(line) + '</td>';
+          tbody.appendChild(tr);
+        });
+        var discPct = Math.max(0, parseFloat(document.getElementById("inv-disc").value) || 0);
+        var taxPct = Math.max(0, parseFloat(document.getElementById("inv-tax").value) || 0);
+        var discAmt = sub * (discPct / 100);
+        var taxable = Math.max(0, sub - discAmt);
+        var taxAmt = taxable * (taxPct / 100);
+        var total = taxable + taxAmt;
+
+        document.getElementById("p-sub").textContent = fmt(sub);
+        document.getElementById("p-disc-row").style.display = discAmt > 0 ? "flex" : "none";
+        document.getElementById("p-disc").textContent = "-" + fmt(discAmt);
+        document.getElementById("p-tax-row").style.display = taxAmt > 0 ? "flex" : "none";
+        document.getElementById("p-tax").textContent = fmt(taxAmt);
+        document.getElementById("p-total").textContent = fmt(total);
+      }
+      ["inv-num","inv-cur","inv-due","inv-date","inv-from","inv-to","inv-tax","inv-disc","inv-notes"].forEach(function(id){
+        var el = document.getElementById(id);
+        el.addEventListener("input", renderPreview); el.addEventListener("change", renderPreview);
+      });
+      document.getElementById("inv-add-item").addEventListener("click", function(){
+        items.push({ desc: "", qty: 1, rate: 0 }); renderInputs(); renderPreview();
+      });
+      document.getElementById("inv-print").addEventListener("click", function(){ window.print(); });
+      document.getElementById("inv-clear").addEventListener("click", function(){
+        document.getElementById("inv-from").value = ""; document.getElementById("inv-to").value = "";
+        document.getElementById("inv-notes").value = ""; items = [{ desc: "", qty: 1, rate: 0 }];
+        renderInputs(); renderPreview();
+      });
+      renderInputs(); renderPreview();
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV to JSON &amp; JSON to CSV Converter (Private, Instant) | AlienWeb</title>
+<meta name="description" content="Free bidirectional CSV to JSON and JSON to CSV converter. Handles quoted fields, commas, tabs, and semicolons completely offline in your browser with 1-click download.">
+<link rel="canonical" href="https://alienweb.in/tools/csv-to-json-converter">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F766E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AlienWeb">
+<meta property="og:title" content="CSV to JSON &amp; JSON to CSV Converter (Private, Instant) | AlienWeb">
+<meta property="og:description" content="Free bidirectional CSV to JSON and JSON to CSV converter. Handles quoted fields, commas, tabs, and semicolons completely offline in your browser with 1-click download.">
+<meta property="og:url" content="https://alienweb.in/tools/csv-to-json-converter">
+<meta property="og:image" content="https://alienweb.in/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSV to JSON &amp; JSON to CSV Converter (Private, Instant) | AlienWeb">
+<meta name="twitter:description" content="Free bidirectional CSV to JSON and JSON to CSV converter. Handles quoted fields, commas, tabs, and semicolons completely offline in your browser with 1-click download.">
+<meta name="twitter:image" content="https://alienweb.in/assets/img/og-cover.png">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CSV to JSON & JSON to CSV Converter",
+  "description": "Free bidirectional CSV to JSON and JSON to CSV converter. Handles quoted fields, commas, tabs, and semicolons completely offline in your browser with 1-click download.",
+  "url": "https://alienweb.in/tools/csv-to-json-converter",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AlienWeb",
+    "url": "https://alienweb.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://alienweb.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Image & Everyday",
+      "item": "https://alienweb.in/#everyday-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "CSV to JSON & JSON to CSV Converter",
+      "item": "https://alienweb.in/tools/csv-to-json-converter"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it handle commas inside quoted CSV values?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our parser implements RFC-4180 quoting rules, so values like \"Austin, TX\" stay intact as a single field instead of splitting across columns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert semicolon-delimited European CSV files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — switch the delimiter dropdown at the top right from Comma to Semicolon (;) or Tab (TSV)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a file size limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because conversion runs locally in your browser's memory, files up to several megabytes convert almost instantaneously with no server upload timeout."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3056427584192481" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-container">
+    <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <a href="/#seller-calculators">Seller &amp; Fees</a>
+      <a href="/#finance-calculators">Finance &amp; Tax</a>
+      <a href="/#everyday-tools">Image &amp; Data</a>
+      <a href="/#developer-tools">Developer</a>
+      <a href="/about">About</a>
+    </nav>
+    <form class="header-search" data-header-search data-home="/" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" name="q" placeholder="Search 36 tools…" aria-label="Search tools">
+      <span class="kbd-hint" aria-hidden="true">/</span>
+    </form>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false">
+        <svg class="ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/#everyday-tools">Image &amp; Everyday</a> <span>/</span> <span>CSV ↔ JSON Converter</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header-top">
+        <span class="cat-tag">Image &amp; Everyday</span>
+        <div class="tool-meta-bar">
+          <button class="btn btn-secondary btn-xs" type="button" data-share-tool>Copy link</button>
+          <button class="btn btn-secondary btn-xs" type="button" data-embed-open>Embed tool</button>
+        </div>
+      </div>
+      <h1>CSV to JSON &amp; JSON to CSV Converter</h1>
+      <p class="lede">Convert spreadsheets and database exports between CSV/TSV and JSON cleanly in seconds — handling quoted strings, escaped commas, and nested headers 100% locally in your browser.</p>
+    </div>
+
+    
+    <div class="tool-panel">
+      <div class="tool-panel-header">
+        <div class="seg-group" id="cj-dir">
+          <button type="button" class="seg-btn active" data-dir="c2j">CSV &rarr; JSON</button>
+          <button type="button" class="seg-btn" data-dir="j2c">JSON &rarr; CSV</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select id="cj-delim" aria-label="Delimiter" style="padding:6px 10px;font-size:.84rem">
+            <option value="," selected>Comma (,)</option>
+            <option value=";">Semicolon (;)</option>
+            <option value="&#9;">Tab (TSV)</option>
+          </select>
+          <label class="btn btn-secondary btn-xs" style="cursor:pointer">Load file<input type="file" id="cj-file" accept=".csv,.tsv,.json,.txt" style="display:none"></label>
+          <button type="button" class="btn btn-secondary btn-xs" id="cj-sample">Load sample</button>
+        </div>
+      </div>
+      <div class="tool-grid-2">
+        <div class="field">
+          <label for="cj-in" id="cj-in-lbl">CSV input</label>
+          <textarea id="cj-in" rows="12" placeholder="Paste CSV or load a .csv file..."></textarea>
+        </div>
+        <div class="field">
+          <label for="cj-out" id="cj-out-lbl">JSON output</label>
+          <textarea id="cj-out" rows="12" readonly></textarea>
+        </div>
+      </div>
+      <div id="cj-err" style="color:var(--danger);font-size:.86rem;margin-top:8px"></div>
+      <div class="tool-toolbar">
+        <button type="button" class="btn btn-primary" id="cj-convert">Convert</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-copy-target="#cj-out">Copy output</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="cj-dl">Download file</button>
+        <span class="copy-feedback">Copied!</span>
+      </div>
+    </div>
+
+    <article class="tool-info">
+      
+      <h2>RFC-4180 compliant CSV &amp; JSON conversion — zero server upload</h2>
+      <p>Customer lists, Shopify/Etsy order exports, and analytics sheets often contain sensitive emails and revenue figures that shouldn't be pasted into random server-side converters. This utility parses quoted fields, embedded commas, line breaks, and European semicolon-delimited CSVs right inside your browser.</p>
+      <h2>Common workflows</h2>
+      <ul>
+        <li><strong>CSV to JSON:</strong> Turn Excel/Google Sheets exports into clean JSON arrays ready for REST APIs, seed databases, or JavaScript apps.</li>
+        <li><strong>JSON to CSV:</strong> Flatten API responses (arrays of JSON objects) into clean spreadsheets you can open directly in Excel or Google Sheets.</li>
+      </ul>
+
+      <div class="ad-slot">
+        <div class="ad-label">Advertisement</div>
+        <ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w" data-ad-client="ca-pub-3056427584192481" data-ad-slot="1695705833"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>Does it handle commas inside quoted CSV values?</summary><p>Yes. Our parser implements RFC-4180 quoting rules, so values like &quot;Austin, TX&quot; stay intact as a single field instead of splitting across columns.</p></details>
+        <details><summary>Can I convert semicolon-delimited European CSV files?</summary><p>Yes — switch the delimiter dropdown at the top right from Comma to Semicolon (;) or Tab (TSV).</p></details>
+        <details><summary>Is there a file size limit?</summary><p>Because conversion runs locally in your browser's memory, files up to several megabytes convert almost instantaneously with no server upload timeout.</p></details>
+      </div>
+    </article>
+
+    <section class="related-tools">
+      <h2>Related tools you might need</h2>
+      <div class="tools-grid">
+        <a class="tool-card" data-tool-card data-cat="developer-tools" data-keywords="json formatter validator beautify minify pretty print lint json online" href="/tools/json-formatter">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">{ }</span><h3>JSON Formatter</h3></div>
+          <p>Beautify, minify, sort keys, and validate JSON with instant error diagnostics — 100% private in your browser.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="text-tools" data-keywords="text diff checker compare text online string compare line difference code diff lcs" href="/tools/text-diff-checker">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🔍</span><h3>Text Diff Checker</h3></div>
+          <p>Compare two blocks of text, code, contracts, or JSON line by line with instant added/removed highlighting — 100% private.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="developer-tools" data-keywords="base64 encode decode utf8 converter string developer online" href="/tools/base64-converter">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🔐</span><h3>Base64 Converter</h3></div>
+          <p>Encode UTF-8 text to Base64 or decode Base64 strings back to text with full Unicode &amp; emoji support.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="developer-tools" data-keywords="url encoder decoder percent encoding query string utm decodeuri" href="/tools/url-encoder">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🌐</span><h3>URL Encoder</h3></div>
+          <p>Percent-encode query parameters or decode messy tracking URLs cleanly using standard encodeURIComponent.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3056427584192481" data-ad-slot="6348651733" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="embed-modal" role="dialog" aria-modal="true" aria-labelledby="embed-modal-title">
+  <div class="modal-card">
+    <h3 id="embed-modal-title">Embed this calculator on your site</h3>
+    <p style="font-size:.9rem;margin-bottom:8px">Copy and paste this snippet into your blog, Notion page, or website.</p>
+    <textarea id="embed-code-box" rows="4" readonly aria-label="Embed HTML snippet"></textarea>
+    <div class="tool-toolbar" style="margin-top:10px;justify-content:flex-end">
+      <button class="btn btn-secondary btn-sm" type="button" data-embed-close>Close</button>
+      <button class="btn btn-primary btn-sm" type="button" data-embed-copy>Copy embed code</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+        <p>Fast, free, privacy-first online calculators and browser utilities for online sellers, freelancers, finance, writers, and developers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Seller &amp; Freelance</h4>
+        <ul>
+          <li><a href="/tools/etsy-fee-calculator">Etsy Fee Calculator</a></li>
+          <li><a href="/tools/ebay-fee-calculator">eBay Fee Calculator</a></li>
+          <li><a href="/tools/paypal-fee-calculator">PayPal Fee Calculator</a></li>
+          <li><a href="/tools/stripe-fee-calculator">Stripe Fee Calculator</a></li>
+          <li><a href="/tools/invoice-generator">Free Invoice Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Finance &amp; Tax</h4>
+        <ul>
+          <li><a href="/tools/mortgage-calculator">US Mortgage Calculator</a></li>
+          <li><a href="/tools/freelance-tax-calculator">US 1099 Tax Calculator</a></li>
+          <li><a href="/tools/hourly-to-salary-calculator">Hourly to Salary</a></li>
+          <li><a href="/tools/compound-interest-calculator">Compound Interest</a></li>
+          <li><a href="/tools/auto-loan-calculator">Auto Loan Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Utilities</h4>
+        <ul>
+          <li><a href="/tools/image-compressor">Image Compressor</a></li>
+          <li><a href="/tools/csv-to-json-converter">CSV to JSON</a></li>
+          <li><a href="/tools/word-counter">Word Counter</a></li>
+          <li><a href="/tools/text-diff-checker">Text Diff Checker</a></li>
+          <li><a href="/tools/json-formatter">JSON Formatter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> AlienWeb &mdash; All rights reserved.</span>
+      <span>100% browser-based &middot; Private by design</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+
+<script>
+(function(){
+      var dir = "c2j";
+      var inEl = document.getElementById("cj-in"), outEl = document.getElementById("cj-out"),
+          delimEl = document.getElementById("cj-delim"), errEl = document.getElementById("cj-err");
+      var SAMPLE_CSV = 'sku,product,price,in_stock\n"MUG-01","Ceramic Coffee Mug, 12oz",24.99,true\n"TOTE-04","Canvas Market Tote",18.50,true\n"PIN-09","Enamel Star Pin",9.00,false';
+      var SAMPLE_JSON = JSON.stringify([
+        { sku: "MUG-01", product: "Ceramic Coffee Mug, 12oz", price: 24.99, in_stock: true },
+        { sku: "TOTE-04", product: "Canvas Market Tote", price: 18.5, in_stock: true }
+      ], null, 2);
+
+      function parseCSV(text, delim) {
+        var rows = [], row = [], cur = "", inQ = false;
+        for (var i = 0; i < text.length; i++) {
+          var ch = text[i], next = text[i + 1];
+          if (inQ) {
+            if (ch === '"' && next === '"') { cur += '"'; i++; }
+            else if (ch === '"') { inQ = false; }
+            else { cur += ch; }
+          } else {
+            if (ch === '"') { inQ = true; }
+            else if (ch === delim) { row.push(cur); cur = ""; }
+            else if (ch === "\r" && next === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; i++; }
+            else if (ch === "\n" || ch === "\r") { row.push(cur); rows.push(row); row = []; cur = ""; }
+            else { cur += ch; }
+          }
+        }
+        if (cur.length || row.length) { row.push(cur); rows.push(row); }
+        return rows.filter(function(r){ return r.some(function(c){ return c.trim() !== ""; }); });
+      }
+
+      function coerce(val){
+        var t = val.trim();
+        if (t === "true") return true;
+        if (t === "false") return false;
+        if (t !== "" && !isNaN(Number(t)) && !/^0\d/.test(t)) return Number(t);
+        return val;
+      }
+
+      function csvCell(v, delim) {
+        var s = v === null || v === undefined ? "" : (typeof v === "object" ? JSON.stringify(v) : String(v));
+        if (s.indexOf(delim) !== -1 || s.indexOf('"') !== -1 || s.indexOf("\n") !== -1) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
+
+      function convert(){
+        errEl.textContent = "";
+        var delim = delimEl.value;
+        var raw = inEl.value.trim();
+        if (!raw) { outEl.value = ""; return; }
+        try {
+          if (dir === "c2j") {
+            var rows = parseCSV(raw, delim);
+            if (rows.length < 2) throw new Error("Provide a header row plus at least one data row.");
+            var headers = rows[0].map(function(h, idx){ return h.trim() || ("column_" + (idx + 1)); });
+            var arr = rows.slice(1).map(function(r){
+              var obj = {};
+              headers.forEach(function(h, idx){ obj[h] = coerce(r[idx] !== undefined ? r[idx] : ""); });
+              return obj;
+            });
+            outEl.value = JSON.stringify(arr, null, 2);
+          } else {
+            var data = JSON.parse(raw);
+            if (!Array.isArray(data)) data = [data];
+            var cols = [];
+            data.forEach(function(item){
+              if (item && typeof item === "object") {
+                Object.keys(item).forEach(function(k){ if (cols.indexOf(k) === -1) cols.push(k); });
+              }
+            });
+            if (!cols.length) throw new Error("JSON must be an object or array of objects.");
+            var lines = [cols.map(function(c){ return csvCell(c, delim); }).join(delim)];
+            data.forEach(function(item){
+              lines.push(cols.map(function(c){ return csvCell(item ? item[c] : "", delim); }).join(delim));
+            });
+            outEl.value = lines.join("\n");
+          }
+        } catch (e) {
+          errEl.textContent = "Error: " + e.message;
+        }
+      }
+
+      document.querySelectorAll("#cj-dir .seg-btn").forEach(function(b){
+        b.addEventListener("click", function(){
+          dir = b.getAttribute("data-dir");
+          document.querySelectorAll("#cj-dir .seg-btn").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active");
+          document.getElementById("cj-in-lbl").textContent = dir === "c2j" ? "CSV input" : "JSON input";
+          document.getElementById("cj-out-lbl").textContent = dir === "c2j" ? "JSON output" : "CSV output";
+          if (outEl.value.trim()) { inEl.value = outEl.value; convert(); }
+        });
+      });
+      document.getElementById("cj-convert").addEventListener("click", convert);
+      delimEl.addEventListener("change", convert);
+      document.getElementById("cj-sample").addEventListener("click", function(){
+        inEl.value = dir === "c2j" ? SAMPLE_CSV : SAMPLE_JSON; convert();
+      });
+      document.getElementById("cj-file").addEventListener("change", function(e){
+        var f = e.target.files[0]; if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function(ev){ inEl.value = ev.target.result; convert(); };
+        reader.readAsText(f);
+      });
+      document.getElementById("cj-dl").addEventListener("click", function(){
+        if (!outEl.value) return;
+        window.AlienCalc.downloadText(dir === "c2j" ? "converted.json" : "converted.csv", outEl.value, dir === "c2j" ? "application/json" : "text/csv");
+      });
+      inEl.value = SAMPLE_CSV; convert();
+    })();
+</script>
+</body>
+</html>

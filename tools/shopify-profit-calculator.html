@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Profit Margin &amp; Break-Even ROAS Calculator | AlienWeb</title>
+<meta name="description" content="Free Shopify profit calculator. Calculate net profit per order, Shopify Payments fees (Basic, Grow, Advanced), break-even ROAS, break-even CPA, and monthly store profit.">
+<link rel="canonical" href="https://alienweb.in/tools/shopify-profit-calculator">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F766E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AlienWeb">
+<meta property="og:title" content="Shopify Profit Margin &amp; Break-Even ROAS Calculator | AlienWeb">
+<meta property="og:description" content="Free Shopify profit calculator. Calculate net profit per order, Shopify Payments fees (Basic, Grow, Advanced), break-even ROAS, break-even CPA, and monthly store profit.">
+<meta property="og:url" content="https://alienweb.in/tools/shopify-profit-calculator">
+<meta property="og:image" content="https://alienweb.in/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify Profit Margin &amp; Break-Even ROAS Calculator | AlienWeb">
+<meta name="twitter:description" content="Free Shopify profit calculator. Calculate net profit per order, Shopify Payments fees (Basic, Grow, Advanced), break-even ROAS, break-even CPA, and monthly store profit.">
+<meta name="twitter:image" content="https://alienweb.in/assets/img/og-cover.png">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Shopify Profit Margin & ROAS Calculator",
+  "description": "Free Shopify profit calculator. Calculate net profit per order, Shopify Payments fees (Basic, Grow, Advanced), break-even ROAS, break-even CPA, and monthly store profit.",
+  "url": "https://alienweb.in/tools/shopify-profit-calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AlienWeb",
+    "url": "https://alienweb.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://alienweb.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Seller & Fees",
+      "item": "https://alienweb.in/#seller-calculators"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify Profit Margin & ROAS Calculator",
+      "item": "https://alienweb.in/tools/shopify-profit-calculator"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a healthy Break-Even ROAS for a Shopify store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most profitable DTC stores aim for a Break-Even ROAS under 1.6x–1.8x (meaning at least a 55%–65% gross margin after COGS, shipping, and card fees) so paid acquisition campaigns have room to stay profitable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Shopify charge an extra transaction fee if I use PayPal or another gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you use Shopify Payments, there is $0 extra Shopify transaction fee. If you disable Shopify Payments and use a third-party gateway, Shopify adds a 2% (Basic), 1% (Grow), or 0.6% (Advanced) transaction fee on top of your processor's rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I include return rate in my COGS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If 5% of orders are refunded or damaged in transit, adding 5% to your COGS or fulfillment cost gives a much more realistic monthly profit forecast."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3056427584192481" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-container">
+    <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <a href="/#seller-calculators">Seller &amp; Fees</a>
+      <a href="/#finance-calculators">Finance &amp; Tax</a>
+      <a href="/#everyday-tools">Image &amp; Data</a>
+      <a href="/#developer-tools">Developer</a>
+      <a href="/about">About</a>
+    </nav>
+    <form class="header-search" data-header-search data-home="/" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" name="q" placeholder="Search 36 tools…" aria-label="Search tools">
+      <span class="kbd-hint" aria-hidden="true">/</span>
+    </form>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false">
+        <svg class="ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/#seller-calculators">Seller &amp; Fees</a> <span>/</span> <span>Shopify Profit Calculator</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header-top">
+        <span class="cat-tag">Seller &amp; Fees</span>
+        <div class="tool-meta-bar">
+          <button class="btn btn-secondary btn-xs" type="button" data-share-tool>Copy link</button>
+          <button class="btn btn-secondary btn-xs" type="button" data-embed-open>Embed tool</button>
+        </div>
+      </div>
+      <h1>Shopify Profit Margin &amp; Break-Even ROAS Calculator</h1>
+      <p class="lede">Model your true Shopify unit economics before scaling Meta, Google, or TikTok ads — including Shopify Payments plan fees, COGS, shipping, ad CPA, and exact Break-Even ROAS.</p>
+    </div>
+
+    
+    <div class="tool-panel">
+      <div class="tool-panel-header">
+        <div class="seg-group" id="sh-cur">
+          <button type="button" class="seg-btn active" data-cur="USD">USD</button>
+          <button type="button" class="seg-btn" data-cur="GBP">GBP</button>
+          <button type="button" class="seg-btn" data-cur="EUR">EUR</button>
+          <button type="button" class="seg-btn" data-cur="CAD">CAD</button>
+          <button type="button" class="seg-btn" data-cur="AUD">AUD</button>
+        </div>
+      </div>
+      <div class="calc-layout">
+        <div>
+          <div class="tool-grid-2">
+            <div class="field">
+              <label for="sh-price">Average order price</label>
+              <input type="number" id="sh-price" min="0" step="0.01" value="68">
+            </div>
+            <div class="field">
+              <label for="sh-ship-in">Shipping paid by customer</label>
+              <input type="number" id="sh-ship-in" min="0" step="0.01" value="0">
+            </div>
+          </div>
+          <div class="tool-grid-2">
+            <div class="field">
+              <label for="sh-cogs">Product cost (COGS)</label>
+              <input type="number" id="sh-cogs" min="0" step="0.01" value="18">
+            </div>
+            <div class="field">
+              <label for="sh-ship-out">Fulfillment &amp; shipping cost</label>
+              <input type="number" id="sh-ship-out" min="0" step="0.01" value="7">
+            </div>
+          </div>
+          <div class="tool-grid-2">
+            <div class="field">
+              <label for="sh-plan">Shopify plan</label>
+              <select id="sh-plan">
+                <option value="2.9,0.30,39" selected>Basic ($39/mo · 2.9% + $0.30)</option>
+                <option value="2.7,0.30,105">Grow ($105/mo · 2.7% + $0.30)</option>
+                <option value="2.5,0.30,399">Advanced ($399/mo · 2.5% + $0.30)</option>
+                <option value="4.9,0.30,39">Basic + 3rd-party gateway (+2% fee)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sh-cpa">Ad spend per order (CPA)</label>
+              <input type="number" id="sh-cpa" min="0" step="0.01" value="18">
+            </div>
+          </div>
+          <div class="tool-grid-2">
+            <div class="field">
+              <label for="sh-orders">Monthly orders</label>
+              <input type="number" id="sh-orders" min="1" step="1" value="250">
+            </div>
+            <div class="field">
+              <label for="sh-apps">Monthly apps &amp; overhead</label>
+              <input type="number" id="sh-apps" min="0" step="1" value="80">
+            </div>
+          </div>
+        </div>
+        <div class="summary-box">
+          <div class="result-display" style="padding-top:8px">
+            <div class="big tabular" id="sh-net">$0.00</div>
+            <div class="label">Net Profit Per Order (after Ads)</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-pill"><div class="num" id="sh-beroas">0.00x</div><div class="lbl">Break-Even ROAS</div></div>
+            <div class="stat-pill"><div class="num" id="sh-becpa">$0.00</div><div class="lbl">Max CPA</div></div>
+            <div class="stat-pill"><div class="num" id="sh-margin">0%</div><div class="lbl">Net Margin</div></div>
+          </div>
+          <ul class="breakdown-list">
+            <li><span>Pre-ad contribution profit / order</span><strong id="sh-contrib">$0.00</strong></li>
+            <li><span>Payment processing fee / order</span><strong id="sh-payfee">$0.00</strong></li>
+            <li><span>Monthly gross revenue</span><strong id="sh-mrev">$0.00</strong></li>
+            <li><span>Monthly plan + apps overhead</span><strong id="sh-mfixed">$0.00</strong></li>
+            <li class="total-row"><span>Estimated Monthly Net Profit</span><strong id="sh-mnet">$0.00</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="tool-info">
+      
+      <h2>Why Break-Even ROAS is the single most important Shopify metric</h2>
+      <p>Many direct-to-consumer (DTC) brands celebrate a 2.0x Return on Ad Spend (ROAS) while secretly losing money on every order. Your <strong>Break-Even ROAS</strong> tells you the exact ad return required just to cover product cost, fulfillment, and Shopify Payments fees:</p>
+      <div class="formula-box">Break-Even CPA = Order Revenue &minus; COGS &minus; Fulfillment &minus; Payment Fee<br>Break-Even ROAS = Order Revenue &divide; Break-Even CPA</div>
+      <p>With a $68 order, $18 COGS, $7 shipping, and $2.27 payment fee, your Break-Even CPA is <strong>$40.73</strong> and your Break-Even ROAS is <strong>1.67x</strong>. Any Meta or Google Ads campaign achieving above 1.67x ROAS contributes positive cash toward fixed overhead and profit; anything below 1.67x loses money on every click.</p>
+      <h2>When should you upgrade your Shopify plan?</h2>
+      <p>Moving from Basic (2.9%) to Grow (2.7%) saves 0.20% on card fees — meaning the $66/month subscription jump pays for itself once your store passes roughly <strong>$33,000/month</strong> in sales (sooner if you also need extra staff seats or shipping discounts).</p>
+
+      <div class="ad-slot">
+        <div class="ad-label">Advertisement</div>
+        <ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w" data-ad-client="ca-pub-3056427584192481" data-ad-slot="1695705833"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is a healthy Break-Even ROAS for a Shopify store?</summary><p>Most profitable DTC stores aim for a Break-Even ROAS under 1.6x–1.8x (meaning at least a 55%–65% gross margin after COGS, shipping, and card fees) so paid acquisition campaigns have room to stay profitable.</p></details>
+        <details><summary>Does Shopify charge an extra transaction fee if I use PayPal or another gateway?</summary><p>If you use Shopify Payments, there is $0 extra Shopify transaction fee. If you disable Shopify Payments and use a third-party gateway, Shopify adds a 2% (Basic), 1% (Grow), or 0.6% (Advanced) transaction fee on top of your processor's rate.</p></details>
+        <details><summary>Should I include return rate in my COGS?</summary><p>Yes. If 5% of orders are refunded or damaged in transit, adding 5% to your COGS or fulfillment cost gives a much more realistic monthly profit forecast.</p></details>
+      </div>
+    </article>
+
+    <section class="related-tools">
+      <h2>Related tools you might need</h2>
+      <div class="tools-grid">
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="etsy fee calculator profit margin offsite ads listing fee transaction fee seller pricing us uk ca au" href="/tools/etsy-fee-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🛍️</span><h3>Etsy Fee Calculator</h3><span class="pill-new">New</span></div>
+          <p>Calculate Etsy listing, 6.5% transaction, payment processing, and Offsite Ads fees with exact profit margin and break-even price.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="stripe fee calculator processing fee international card billing invoicing reverse calculator us uk eu ca au" href="/tools/stripe-fee-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">⚡</span><h3>Stripe Fee Calculator</h3><span class="pill-new">New</span></div>
+          <p>Calculate Stripe domestic, UK, EU, international card, currency conversion, and billing fees — plus pass-fee-to-customer pricing.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="ebay fee calculator final value fee promoted listings seller profit calculator us uk ca au" href="/tools/ebay-fee-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">📦</span><h3>eBay Fee Calculator</h3><span class="pill-new">New</span></div>
+          <p>Estimate eBay final value fees by category, per-order fee, promoted listing ads, sales tax impact, net profit, and ROI.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="finance-calculators" data-keywords="discount calculator sale price percent off stacked coupon sales tax reverse original price" href="/tools/discount-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🏷️</span><h3>Discount Calculator</h3></div>
+          <p>Calculate sale prices with stacked extra-percent coupons and sales tax — or reverse-calculate original pre-sale prices.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3056427584192481" data-ad-slot="6348651733" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="embed-modal" role="dialog" aria-modal="true" aria-labelledby="embed-modal-title">
+  <div class="modal-card">
+    <h3 id="embed-modal-title">Embed this calculator on your site</h3>
+    <p style="font-size:.9rem;margin-bottom:8px">Copy and paste this snippet into your blog, Notion page, or website.</p>
+    <textarea id="embed-code-box" rows="4" readonly aria-label="Embed HTML snippet"></textarea>
+    <div class="tool-toolbar" style="margin-top:10px;justify-content:flex-end">
+      <button class="btn btn-secondary btn-sm" type="button" data-embed-close>Close</button>
+      <button class="btn btn-primary btn-sm" type="button" data-embed-copy>Copy embed code</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+        <p>Fast, free, privacy-first online calculators and browser utilities for online sellers, freelancers, finance, writers, and developers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Seller &amp; Freelance</h4>
+        <ul>
+          <li><a href="/tools/etsy-fee-calculator">Etsy Fee Calculator</a></li>
+          <li><a href="/tools/ebay-fee-calculator">eBay Fee Calculator</a></li>
+          <li><a href="/tools/paypal-fee-calculator">PayPal Fee Calculator</a></li>
+          <li><a href="/tools/stripe-fee-calculator">Stripe Fee Calculator</a></li>
+          <li><a href="/tools/invoice-generator">Free Invoice Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Finance &amp; Tax</h4>
+        <ul>
+          <li><a href="/tools/mortgage-calculator">US Mortgage Calculator</a></li>
+          <li><a href="/tools/freelance-tax-calculator">US 1099 Tax Calculator</a></li>
+          <li><a href="/tools/hourly-to-salary-calculator">Hourly to Salary</a></li>
+          <li><a href="/tools/compound-interest-calculator">Compound Interest</a></li>
+          <li><a href="/tools/auto-loan-calculator">Auto Loan Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Utilities</h4>
+        <ul>
+          <li><a href="/tools/image-compressor">Image Compressor</a></li>
+          <li><a href="/tools/csv-to-json-converter">CSV to JSON</a></li>
+          <li><a href="/tools/word-counter">Word Counter</a></li>
+          <li><a href="/tools/text-diff-checker">Text Diff Checker</a></li>
+          <li><a href="/tools/json-formatter">JSON Formatter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> AlienWeb &mdash; All rights reserved.</span>
+      <span>100% browser-based &middot; Private by design</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+
+<script>
+(function(){
+      var cur = "USD";
+      var els = {
+        price: document.getElementById("sh-price"), shipIn: document.getElementById("sh-ship-in"),
+        cogs: document.getElementById("sh-cogs"), shipOut: document.getElementById("sh-ship-out"),
+        plan: document.getElementById("sh-plan"), cpa: document.getElementById("sh-cpa"),
+        orders: document.getElementById("sh-orders"), apps: document.getElementById("sh-apps")
+      };
+      function n(el){ return Math.max(0, parseFloat(el.value) || 0); }
+      function calc(){
+        var parts = els.plan.value.split(",").map(Number);
+        var feePct = parts[0] / 100, feeFix = parts[1], planMo = parts[2];
+        var rev = n(els.price) + n(els.shipIn);
+        var payFee = rev > 0 ? (rev * feePct + feeFix) : 0;
+        var contrib = rev - n(els.cogs) - n(els.shipOut) - payFee;
+        var netOrder = contrib - n(els.cpa);
+        var beRoas = contrib > 0 ? (rev / contrib) : 0;
+        var margin = rev > 0 ? (netOrder / rev) * 100 : 0;
+        var orders = Math.max(1, Math.round(n(els.orders)));
+        var fixedMo = planMo + n(els.apps);
+        var mNet = netOrder * orders - fixedMo;
+
+        var fmt = function(v){ return window.AlienCalc.fmtMoney(v, cur); };
+        var netEl = document.getElementById("sh-net");
+        netEl.textContent = fmt(netOrder);
+        netEl.classList.toggle("negative", netOrder < 0);
+        document.getElementById("sh-beroas").textContent = contrib > 0 ? beRoas.toFixed(2) + "x" : "N/A";
+        document.getElementById("sh-becpa").textContent = fmt(Math.max(0, contrib));
+        document.getElementById("sh-margin").textContent = margin.toFixed(1) + "%";
+        document.getElementById("sh-contrib").textContent = fmt(contrib);
+        document.getElementById("sh-payfee").textContent = fmt(payFee);
+        document.getElementById("sh-mrev").textContent = fmt(rev * orders);
+        document.getElementById("sh-mfixed").textContent = fmt(fixedMo);
+        document.getElementById("sh-mnet").textContent = fmt(mNet);
+      }
+      document.querySelectorAll("#sh-cur .seg-btn").forEach(function(b){
+        b.addEventListener("click", function(){
+          cur = b.getAttribute("data-cur");
+          document.querySelectorAll("#sh-cur .seg-btn").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active"); calc();
+        });
+      });
+      Object.values(els).forEach(function(el){ el.addEventListener("input", calc); el.addEventListener("change", calc); });
+      calc();
+    })();
+</script>
+</body>
+</html>

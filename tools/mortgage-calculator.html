@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Calculator with Taxes, PMI &amp; Extra Payments | AlienWeb</title>
+<meta name="description" content="Free mortgage calculator with property tax, home insurance, HOA, PMI, extra monthly payment savings, visual PITI breakdown, and downloadable CSV amortization schedule.">
+<link rel="canonical" href="https://alienweb.in/tools/mortgage-calculator">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F766E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AlienWeb">
+<meta property="og:title" content="Mortgage Calculator with Taxes, PMI &amp; Extra Payments | AlienWeb">
+<meta property="og:description" content="Free mortgage calculator with property tax, home insurance, HOA, PMI, extra monthly payment savings, visual PITI breakdown, and downloadable CSV amortization schedule.">
+<meta property="og:url" content="https://alienweb.in/tools/mortgage-calculator">
+<meta property="og:image" content="https://alienweb.in/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mortgage Calculator with Taxes, PMI &amp; Extra Payments | AlienWeb">
+<meta name="twitter:description" content="Free mortgage calculator with property tax, home insurance, HOA, PMI, extra monthly payment savings, visual PITI breakdown, and downloadable CSV amortization schedule.">
+<meta name="twitter:image" content="https://alienweb.in/assets/img/og-cover.png">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "US Mortgage & Extra Payment Calculator",
+  "description": "Free mortgage calculator with property tax, home insurance, HOA, PMI, extra monthly payment savings, visual PITI breakdown, and downloadable CSV amortization schedule.",
+  "url": "https://alienweb.in/tools/mortgage-calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AlienWeb",
+    "url": "https://alienweb.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://alienweb.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Finance & Tax",
+      "item": "https://alienweb.in/#finance-calculators"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "US Mortgage & Extra Payment Calculator",
+      "item": "https://alienweb.in/tools/mortgage-calculator"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much house can I afford with the 28/36 rule?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under the classic US 28/36 guideline, your total monthly housing cost (PITI + HOA + PMI) should stay at or below 28% of gross monthly income, and all monthly debts combined (mortgage, auto, student loans, cards) should stay at or below 36%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a 15-year or 30-year fixed mortgage better?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 15-year mortgage carries a lower interest rate and saves more than half the lifetime interest, but raises the required monthly payment significantly. Many homeowners choose a 30-year loan for flexibility and add voluntary extra principal payments each month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does making extra mortgage payments reduce my monthly payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Extra principal payments do not lower your minimum monthly payment (unless you formally recast the loan), but they immediately reduce the principal balance so less interest accrues each month and your loan finishes years earlier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export the amortization table to Excel or Google Sheets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — click 'Export CSV schedule' at the top right of the calculator to download the complete year-by-year amortization table as a CSV file."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3056427584192481" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-container">
+    <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <a href="/#seller-calculators">Seller &amp; Fees</a>
+      <a href="/#finance-calculators">Finance &amp; Tax</a>
+      <a href="/#everyday-tools">Image &amp; Data</a>
+      <a href="/#developer-tools">Developer</a>
+      <a href="/about">About</a>
+    </nav>
+    <form class="header-search" data-header-search data-home="/" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" name="q" placeholder="Search 36 tools…" aria-label="Search tools">
+      <span class="kbd-hint" aria-hidden="true">/</span>
+    </form>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false">
+        <svg class="ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/#finance-calculators">Finance &amp; Tax</a> <span>/</span> <span>Mortgage Calculator</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header-top">
+        <span class="cat-tag">Finance &amp; Tax</span>
+        <div class="tool-meta-bar">
+          <button class="btn btn-secondary btn-xs" type="button" data-share-tool>Copy link</button>
+          <button class="btn btn-secondary btn-xs" type="button" data-embed-open>Embed tool</button>
+        </div>
+      </div>
+      <h1>Mortgage &amp; Extra Payment Calculator</h1>
+      <p class="lede">Estimate your true monthly house payment — including principal, interest, property tax, home insurance, HOA, and PMI — plus see how much interest and time an extra monthly payment saves.</p>
+    </div>
+
+    
+    <div class="tool-panel">
+      <div class="tool-panel-header">
+        <div class="seg-group" id="mg-cur">
+          <button type="button" class="seg-btn active" data-cur="USD">US (USD)</button>
+          <button type="button" class="seg-btn" data-cur="GBP">UK (GBP)</button>
+          <button type="button" class="seg-btn" data-cur="CAD">CA (CAD)</button>
+          <button type="button" class="seg-btn" data-cur="AUD">AU (AUD)</button>
+          <button type="button" class="seg-btn" data-cur="EUR">EU (EUR)</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-xs" id="mg-csv">Export CSV schedule</button>
+      </div>
+      <div class="calc-layout">
+        <div>
+          <div class="tool-grid-2">
+            <div class="field">
+              <label for="mg-price">Home price</label>
+              <input type="number" id="mg-price" min="0" step="5000" value="420000">
+            </div>
+            <div class="field">
+              <label for="mg-down-pct">Down payment (%) <span class="hint" id="mg-down-amt">$84,000</span></label>
+              <input type="number" id="mg-down-pct" min="0" max="95" step="0.5" value="20">
+            </div>
+          </div>
+          <div class="tool-grid-2">
+            <div class="field">
+              <label for="mg-rate">Interest rate (APR %)</label>
+              <input type="number" id="mg-rate" min="0" max="20" step="0.05" value="6.5">
+            </div>
+            <div class="field">
+              <label for="mg-term">Loan term</label>
+              <select id="mg-term">
+                <option value="30" selected>30-year fixed</option>
+                <option value="20">20-year fixed</option>
+                <option value="15">15-year fixed</option>
+                <option value="10">10-year fixed</option>
+              </select>
+            </div>
+          </div>
+          <div class="tool-grid-3">
+            <div class="field">
+              <label for="mg-tax">Property tax / yr</label>
+              <input type="number" id="mg-tax" min="0" step="100" value="4800">
+            </div>
+            <div class="field">
+              <label for="mg-ins">Home insurance / yr</label>
+              <input type="number" id="mg-ins" min="0" step="50" value="1800">
+            </div>
+            <div class="field">
+              <label for="mg-hoa">HOA / month</label>
+              <input type="number" id="mg-hoa" min="0" step="10" value="0">
+            </div>
+          </div>
+          <div class="tool-grid-2">
+            <div class="field">
+              <label for="mg-pmi">PMI rate (%/yr if &lt;20% down)</label>
+              <input type="number" id="mg-pmi" min="0" max="3" step="0.05" value="0.65">
+            </div>
+            <div class="field">
+              <label for="mg-extra">Extra monthly principal</label>
+              <input type="number" id="mg-extra" min="0" step="50" value="200">
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="result-display" style="padding-top:8px">
+            <div class="big tabular" id="mg-total-mo">$0.00</div>
+            <div class="label">Estimated Total Monthly Payment (PITI)</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-pill"><div class="num" id="mg-pi">$0.00</div><div class="lbl">Principal &amp; Interest</div></div>
+            <div class="stat-pill"><div class="num pos" id="mg-saved-int">$0</div><div class="lbl">Interest Saved</div></div>
+            <div class="stat-pill"><div class="num pos" id="mg-saved-time">0 mo</div><div class="lbl">Paid Off Faster</div></div>
+          </div>
+          <div class="bar-stack" aria-hidden="true">
+            <div class="bar-seg" id="mg-b1" style="background:var(--chart-1);width:70%"></div>
+            <div class="bar-seg" id="mg-b2" style="background:var(--chart-2);width:18%"></div>
+            <div class="bar-seg" id="mg-b3" style="background:var(--chart-3);width:12%"></div>
+          </div>
+          <div class="bar-legend">
+            <span><i class="bar-dot" style="background:var(--chart-1)"></i>Principal &amp; Interest</span>
+            <span><i class="bar-dot" style="background:var(--chart-2)"></i>Property Tax</span>
+            <span><i class="bar-dot" style="background:var(--chart-3)"></i>Insurance / HOA / PMI</span>
+          </div>
+          <ul class="breakdown-list">
+            <li><span>Loan principal amount</span><strong id="mg-loan">$0</strong></li>
+            <li><span>Monthly property tax</span><strong id="mg-mo-tax">$0</strong></li>
+            <li><span>Monthly insurance + HOA + PMI</span><strong id="mg-mo-other">$0</strong></li>
+            <li><span>Total interest (standard schedule)</span><strong id="mg-tot-int-base">$0</strong></li>
+            <li class="total-row"><span>Total interest (with extra payment)</span><strong id="mg-tot-int-extra">$0</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px;font-family:var(--font-sans)">Year-by-Year Amortization Schedule</h3>
+      <div class="table-wrap" style="max-height:320px;overflow-y:auto">
+        <table class="data-table">
+          <thead><tr><th>Year</th><th class="num">Principal Paid</th><th class="num">Interest Paid</th><th class="num">Ending Balance</th></tr></thead>
+          <tbody id="mg-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <article class="tool-info">
+      
+      <h2>What is included in a true US monthly mortgage payment (PITI)?</h2>
+      <p>Lenders and real estate budgets use the acronym <strong>PITI</strong> — Principal, Interest, Taxes, and Insurance — plus HOA dues and Private Mortgage Insurance (PMI) when your down payment is below 20%.</p>
+      <div class="formula-box">M = P &times; [ r(1 + r)^n ] &divide; [ (1 + r)^n &minus; 1 ]</div>
+      <p>Where <strong>P</strong> is your loan principal (Home Price minus Down Payment), <strong>r</strong> is your monthly interest rate (Annual APR &divide; 12), and <strong>n</strong> is total monthly payments (360 for a 30-year mortgage).</p>
+      <h2>How extra monthly principal payments save tens of thousands</h2>
+      <p>On a <strong>$420,000</strong> home with 20% down ($336,000 loan) at <strong>6.5% APR</strong> over 30 years, your base Principal &amp; Interest is $2,123.75/month and total lifetime interest reaches <strong>$428,550</strong>. Adding just <strong>$200/month</strong> in extra principal cuts your total interest by over <strong>$82,000</strong> and pays off the home nearly <strong>5 years early</strong>.</p>
+      <h2>When does PMI drop off automatically?</h2>
+      <p>Under the US Homeowners Protection Act, lenders must automatically terminate Private Mortgage Insurance once your loan balance reaches <strong>78% of the original purchase price</strong> (and you may request cancellation at 80% LTV). Our calculator models PMI dropping automatically as your principal amortizes below 78%.</p>
+
+      <div class="ad-slot">
+        <div class="ad-label">Advertisement</div>
+        <ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w" data-ad-client="ca-pub-3056427584192481" data-ad-slot="1695705833"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How much house can I afford with the 28/36 rule?</summary><p>Under the classic US 28/36 guideline, your total monthly housing cost (PITI + HOA + PMI) should stay at or below 28% of gross monthly income, and all monthly debts combined (mortgage, auto, student loans, cards) should stay at or below 36%.</p></details>
+        <details><summary>Is a 15-year or 30-year fixed mortgage better?</summary><p>A 15-year mortgage carries a lower interest rate and saves more than half the lifetime interest, but raises the required monthly payment significantly. Many homeowners choose a 30-year loan for flexibility and add voluntary extra principal payments each month.</p></details>
+        <details><summary>Does making extra mortgage payments reduce my monthly payment?</summary><p>Extra principal payments do not lower your minimum monthly payment (unless you formally recast the loan), but they immediately reduce the principal balance so less interest accrues each month and your loan finishes years earlier.</p></details>
+        <details><summary>Can I export the amortization table to Excel or Google Sheets?</summary><p>Yes — click 'Export CSV schedule' at the top right of the calculator to download the complete year-by-year amortization table as a CSV file.</p></details>
+      </div>
+    </article>
+
+    <section class="related-tools">
+      <h2>Related tools you might need</h2>
+      <div class="tools-grid">
+        <a class="tool-card" data-tool-card data-cat="finance-calculators" data-keywords="auto loan calculator car payment calculator trade in sales tax apr monthly payment us uk ca au" href="/tools/auto-loan-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🚗</span><h3>Auto Loan Calculator</h3><span class="pill-new">New</span></div>
+          <p>Calculate monthly car payments with trade-in value, down payment, sales tax, dealer fees, and 36–84 month APR comparison.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="finance-calculators" data-keywords="compound interest calculator savings growth 401k roth ira investment calculator inflation adjusted" href="/tools/compound-interest-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">📈</span><h3>Compound Interest</h3><span class="pill-new">New</span></div>
+          <p>Project savings, 401(k), Roth IRA, and index fund compounding with monthly contributions, inflation adjustment, SVG chart, and CSV export.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="finance-calculators" data-keywords="loan calculator monthly payment emi calculator personal loan amortization schedule usd gbp eur cad aud inr" href="/tools/loan-emi-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🏦</span><h3>Loan Payment / EMI</h3></div>
+          <p>Calculate monthly installment (EMI), total interest payable, and year-by-year amortization schedule in USD, GBP, EUR, CAD, AUD, or INR.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="finance-calculators" data-keywords="hourly to salary calculator salary to hourly paycheck converter annual wage biweekly overtime us uk ca au" href="/tools/hourly-to-salary-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">💵</span><h3>Hourly to Salary</h3><span class="pill-new">New</span></div>
+          <p>Convert hourly wage to annual, monthly, bi-weekly, and weekly salary (or salary back to hourly) with overtime and unpaid-time-off options.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3056427584192481" data-ad-slot="6348651733" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="embed-modal" role="dialog" aria-modal="true" aria-labelledby="embed-modal-title">
+  <div class="modal-card">
+    <h3 id="embed-modal-title">Embed this calculator on your site</h3>
+    <p style="font-size:.9rem;margin-bottom:8px">Copy and paste this snippet into your blog, Notion page, or website.</p>
+    <textarea id="embed-code-box" rows="4" readonly aria-label="Embed HTML snippet"></textarea>
+    <div class="tool-toolbar" style="margin-top:10px;justify-content:flex-end">
+      <button class="btn btn-secondary btn-sm" type="button" data-embed-close>Close</button>
+      <button class="btn btn-primary btn-sm" type="button" data-embed-copy>Copy embed code</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+        <p>Fast, free, privacy-first online calculators and browser utilities for online sellers, freelancers, finance, writers, and developers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Seller &amp; Freelance</h4>
+        <ul>
+          <li><a href="/tools/etsy-fee-calculator">Etsy Fee Calculator</a></li>
+          <li><a href="/tools/ebay-fee-calculator">eBay Fee Calculator</a></li>
+          <li><a href="/tools/paypal-fee-calculator">PayPal Fee Calculator</a></li>
+          <li><a href="/tools/stripe-fee-calculator">Stripe Fee Calculator</a></li>
+          <li><a href="/tools/invoice-generator">Free Invoice Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Finance &amp; Tax</h4>
+        <ul>
+          <li><a href="/tools/mortgage-calculator">US Mortgage Calculator</a></li>
+          <li><a href="/tools/freelance-tax-calculator">US 1099 Tax Calculator</a></li>
+          <li><a href="/tools/hourly-to-salary-calculator">Hourly to Salary</a></li>
+          <li><a href="/tools/compound-interest-calculator">Compound Interest</a></li>
+          <li><a href="/tools/auto-loan-calculator">Auto Loan Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Utilities</h4>
+        <ul>
+          <li><a href="/tools/image-compressor">Image Compressor</a></li>
+          <li><a href="/tools/csv-to-json-converter">CSV to JSON</a></li>
+          <li><a href="/tools/word-counter">Word Counter</a></li>
+          <li><a href="/tools/text-diff-checker">Text Diff Checker</a></li>
+          <li><a href="/tools/json-formatter">JSON Formatter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> AlienWeb &mdash; All rights reserved.</span>
+      <span>100% browser-based &middot; Private by design</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+
+<script>
+(function(){
+      var cur = "USD", lastRows = [];
+      var ids = ["mg-price","mg-down-pct","mg-rate","mg-term","mg-tax","mg-ins","mg-hoa","mg-pmi","mg-extra"];
+      var el = {}; ids.forEach(function(i){ el[i] = document.getElementById(i); });
+      function n(id){ return Math.max(0, parseFloat(el[id].value) || 0); }
+
+      function simulate(loan, r, months, extra, homePrice, pmiRate) {
+        var pi = r > 0 ? loan * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1) : (months > 0 ? loan / months : 0);
+        var bal = loan, totInt = 0, m = 0, yrP = 0, yrI = 0, rows = [];
+        var pmiThreshold = homePrice * 0.78;
+        while (bal > 0.01 && m < months + 1) {
+          m++;
+          var interest = bal * r;
+          var princ = pi - interest + extra;
+          if (princ > bal) princ = bal;
+          bal = Math.max(0, bal - princ);
+          totInt += interest;
+          yrP += princ; yrI += interest;
+          if (m % 12 === 0 || bal <= 0.01) {
+            rows.push({ year: Math.ceil(m / 12), princ: yrP, intr: yrI, bal: bal });
+            yrP = 0; yrI = 0;
+          }
+        }
+        var initPmi = (loan > homePrice * 0.80) ? (loan * (pmiRate / 100) / 12) : 0;
+        return { pi: pi, totInt: totInt, months: m, rows: rows, initPmi: initPmi };
+      }
+
+      function calc(){
+        var price = n("mg-price");
+        var downPct = Math.min(95, n("mg-down-pct"));
+        var downAmt = price * (downPct / 100);
+        var loan = Math.max(0, price - downAmt);
+        var r = (n("mg-rate") / 100) / 12;
+        var months = Math.max(12, Math.round(n("mg-term") * 12));
+        var extra = n("mg-extra");
+        var moTax = n("mg-tax") / 12;
+        var moIns = n("mg-ins") / 12;
+        var moHoa = n("mg-hoa");
+        var pmiRate = n("mg-pmi");
+
+        var base = simulate(loan, r, months, 0, price, pmiRate);
+        var withExtra = simulate(loan, r, months, extra, price, pmiRate);
+        var otherMo = moIns + moHoa + base.initPmi;
+        var totalMo = base.pi + moTax + otherMo + extra;
+        var savedInt = Math.max(0, base.totInt - withExtra.totInt);
+        var savedMo = Math.max(0, base.months - withExtra.months);
+
+        var fmt = function(v){ return window.AlienCalc.fmtMoney(v, cur); };
+        document.getElementById("mg-down-amt").textContent = fmt(downAmt);
+        document.getElementById("mg-total-mo").textContent = fmt(totalMo);
+        document.getElementById("mg-pi").textContent = fmt(base.pi);
+        document.getElementById("mg-saved-int").textContent = fmt(savedInt);
+        var sy = Math.floor(savedMo / 12), sm = savedMo % 12;
+        document.getElementById("mg-saved-time").textContent = savedMo > 0 ? (sy ? sy + "y " + sm + "m" : sm + " mo") : "0 mo";
+        document.getElementById("mg-loan").textContent = fmt(loan);
+        document.getElementById("mg-mo-tax").textContent = fmt(moTax);
+        document.getElementById("mg-mo-other").textContent = fmt(otherMo);
+        document.getElementById("mg-tot-int-base").textContent = fmt(base.totInt);
+        document.getElementById("mg-tot-int-extra").textContent = fmt(withExtra.totInt);
+
+        var sumBar = (base.pi + extra) + moTax + otherMo || 1;
+        document.getElementById("mg-b1").style.width = (((base.pi + extra) / sumBar) * 100).toFixed(1) + "%";
+        document.getElementById("mg-b2").style.width = ((moTax / sumBar) * 100).toFixed(1) + "%";
+        document.getElementById("mg-b3").style.width = ((otherMo / sumBar) * 100).toFixed(1) + "%";
+
+        lastRows = withExtra.rows;
+        var tbody = document.getElementById("mg-tbody");
+        tbody.innerHTML = withExtra.rows.map(function(row){
+          return "<tr><td>Year " + row.year + "</td><td class='num'>" + fmt(row.princ) + "</td><td class='num'>" + fmt(row.intr) + "</td><td class='num'>" + fmt(row.bal) + "</td></tr>";
+        }).join("");
+      }
+
+      document.querySelectorAll("#mg-cur .seg-btn").forEach(function(b){
+        b.addEventListener("click", function(){
+          cur = b.getAttribute("data-cur");
+          document.querySelectorAll("#mg-cur .seg-btn").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active"); calc();
+        });
+      });
+      ids.forEach(function(i){ el[i].addEventListener("input", calc); el[i].addEventListener("change", calc); });
+      document.getElementById("mg-csv").addEventListener("click", function(){
+        var lines = ["Year,Principal Paid,Interest Paid,Ending Balance"].concat(lastRows.map(function(r){
+          return [r.year, r.princ.toFixed(2), r.intr.toFixed(2), r.bal.toFixed(2)].join(",");
+        }));
+        window.AlienCalc.downloadText("mortgage-amortization.csv", lines.join("\n"), "text/csv");
+      });
+      calc();
+    })();
+</script>
+</body>
+</html>

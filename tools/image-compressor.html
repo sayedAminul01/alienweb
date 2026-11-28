@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Image Compressor &amp; WebP Converter (No Upload) | AlienWeb</title>
+<meta name="description" content="Compress and resize JPEG, PNG, and WebP images right in your browser with zero server uploads. Adjust quality, cap max width, and download optimized WebP or JPG files.">
+<link rel="canonical" href="https://alienweb.in/tools/image-compressor">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F766E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AlienWeb">
+<meta property="og:title" content="Free Image Compressor &amp; WebP Converter (No Upload) | AlienWeb">
+<meta property="og:description" content="Compress and resize JPEG, PNG, and WebP images right in your browser with zero server uploads. Adjust quality, cap max width, and download optimized WebP or JPG files.">
+<meta property="og:url" content="https://alienweb.in/tools/image-compressor">
+<meta property="og:image" content="https://alienweb.in/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Image Compressor &amp; WebP Converter (No Upload) | AlienWeb">
+<meta name="twitter:description" content="Compress and resize JPEG, PNG, and WebP images right in your browser with zero server uploads. Adjust quality, cap max width, and download optimized WebP or JPG files.">
+<meta name="twitter:image" content="https://alienweb.in/assets/img/og-cover.png">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+.img-list{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+      .img-row{display:grid;grid-template-columns:68px 1fr auto;gap:14px;align-items:center;background:var(--bg-sunken);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+      .img-thumb{width:68px;height:68px;object-fit:cover;border-radius:8px;border:1px solid var(--border);background:var(--bg-raised)}
+      .img-meta{min-width:0}
+      .img-name{font-weight:700;font-size:.92rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .img-stats{font-size:.82rem;color:var(--text-muted);margin-top:3px}
+      .img-saved{color:var(--success);font-weight:700}
+      @media(max-width:560px){.img-row{grid-template-columns:52px 1fr;gap:10px}.img-row .btn{grid-column:1/-1}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Image Compressor & WebP Resizer",
+  "description": "Compress and resize JPEG, PNG, and WebP images right in your browser with zero server uploads. Adjust quality, cap max width, and download optimized WebP or JPG files.",
+  "url": "https://alienweb.in/tools/image-compressor",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AlienWeb",
+    "url": "https://alienweb.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://alienweb.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Image & Everyday",
+      "item": "https://alienweb.in/#everyday-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Image Compressor & WebP Resizer",
+      "item": "https://alienweb.in/tools/image-compressor"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my images uploaded to any server during compression?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every resize and format conversion runs directly inside your browser using HTML5 Canvas. Once the page loads, you can even compress images completely offline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why didn't PNG shrink as much as WebP or JPEG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PNG is a lossless format designed for flat graphics and screenshots with sharp edges. For photographs and product images, choose WebP or JPEG for dramatic file-size savings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does resizing preserve the original aspect ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Setting a Max Width (e.g., 1600px) scales both width and height proportionally and never upscales smaller images."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to transparent backgrounds when converting PNG to JPEG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPEG does not support transparency, so transparent pixels are filled cleanly with a white background. Choose WebP or PNG if you need to keep transparency."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3056427584192481" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-container">
+    <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <a href="/#seller-calculators">Seller &amp; Fees</a>
+      <a href="/#finance-calculators">Finance &amp; Tax</a>
+      <a href="/#everyday-tools">Image &amp; Data</a>
+      <a href="/#developer-tools">Developer</a>
+      <a href="/about">About</a>
+    </nav>
+    <form class="header-search" data-header-search data-home="/" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" name="q" placeholder="Search 36 tools…" aria-label="Search tools">
+      <span class="kbd-hint" aria-hidden="true">/</span>
+    </form>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false">
+        <svg class="ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/#everyday-tools">Image &amp; Everyday</a> <span>/</span> <span>Image Compressor</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header-top">
+        <span class="cat-tag">Image &amp; Everyday</span>
+        <div class="tool-meta-bar">
+          <button class="btn btn-secondary btn-xs" type="button" data-share-tool>Copy link</button>
+          <button class="btn btn-secondary btn-xs" type="button" data-embed-open>Embed tool</button>
+        </div>
+      </div>
+      <h1>Private Image Compressor &amp; WebP Converter</h1>
+      <p class="lede">Shrink image file sizes by 50%–85% for faster websites, Etsy/Shopify product listings, and email attachments — 100% client-side in your browser so your photos are never uploaded.</p>
+    </div>
+
+    
+    <div class="tool-panel">
+      <div class="tool-grid-3">
+        <div class="field">
+          <label for="ic-format">Output format</label>
+          <select id="ic-format">
+            <option value="image/webp" selected>WebP (Smallest &amp; Best for Web)</option>
+            <option value="image/jpeg">JPEG (.jpg)</option>
+            <option value="image/png">PNG (.png lossless)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ic-quality">Quality <span class="hint" id="ic-q-lbl">80%</span></label>
+          <input type="range" id="ic-quality" min="15" max="100" step="1" value="80">
+        </div>
+        <div class="field">
+          <label for="ic-maxw">Max width (px) <span class="hint">0 = original</span></label>
+          <input type="number" id="ic-maxw" min="0" max="8000" step="100" value="1600">
+        </div>
+      </div>
+
+      <label class="dropzone" id="ic-drop">
+        <input type="file" id="ic-files" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+        <div class="dropzone-title">Drop JPG, PNG, or WebP images here — or click to browse</div>
+        <p class="dropzone-sub">Batch convert multiple images at once. Processed 100% locally via HTML5 Canvas.</p>
+      </label>
+
+      <div class="tool-toolbar" id="ic-actions" style="display:none">
+        <button type="button" class="btn btn-primary btn-sm" id="ic-recompress">Re-compress with new settings</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="ic-clear">Clear list</button>
+        <span class="badge" id="ic-summary"></span>
+      </div>
+      <div class="img-list" id="ic-list"></div>
+    </div>
+
+    <article class="tool-info">
+      
+      <h2>Why WebP compression boosts SEO &amp; e-commerce conversion</h2>
+      <p>Oversized hero banners and 4 MB product photos are the #1 cause of slow <strong>Largest Contentful Paint (LCP)</strong> in Google Core Web Vitals. Converting PNG and JPEG product shots to <strong>WebP at 75%–82% quality</strong> and capping width to 1600px routinely shrinks files by <strong>65% to 85%</strong> with no visible loss in sharpness.</p>
+      <h2>Recommended settings by use case</h2>
+      <ul>
+        <li><strong>Blog &amp; website images:</strong> WebP, 78%–82% quality, max width 1200px–1600px.</li>
+        <li><strong>Etsy &amp; Shopify listings:</strong> JPEG or WebP, 85% quality, max width 2000px.</li>
+        <li><strong>Email attachments &amp; forms:</strong> JPEG, 70% quality, max width 1200px.</li>
+      </ul>
+      <p>Because compression uses your browser's native Canvas API, private family photos, product prototypes, and client documents never leave your laptop or phone.</p>
+
+      <div class="ad-slot">
+        <div class="ad-label">Advertisement</div>
+        <ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w" data-ad-client="ca-pub-3056427584192481" data-ad-slot="1695705833"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>Are my images uploaded to any server during compression?</summary><p>No. Every resize and format conversion runs directly inside your browser using HTML5 Canvas. Once the page loads, you can even compress images completely offline.</p></details>
+        <details><summary>Why didn't PNG shrink as much as WebP or JPEG?</summary><p>PNG is a lossless format designed for flat graphics and screenshots with sharp edges. For photographs and product images, choose WebP or JPEG for dramatic file-size savings.</p></details>
+        <details><summary>Does resizing preserve the original aspect ratio?</summary><p>Yes. Setting a Max Width (e.g., 1600px) scales both width and height proportionally and never upscales smaller images.</p></details>
+        <details><summary>What happens to transparent backgrounds when converting PNG to JPEG?</summary><p>JPEG does not support transparency, so transparent pixels are filled cleanly with a white background. Choose WebP or PNG if you need to keep transparency.</p></details>
+      </div>
+    </article>
+
+    <section class="related-tools">
+      <h2>Related tools you might need</h2>
+      <div class="tools-grid">
+        <a class="tool-card" data-tool-card data-cat="developer-tools" data-keywords="qr code generator free png svg permanent no expiration link wifi qr maker" href="/tools/qr-code-generator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">▦</span><h3>QR Code Generator</h3></div>
+          <p>Generate clean, permanent, scannable QR codes for URLs, Wi-Fi, or text with custom colors and instant PNG/SVG download.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="developer-tools" data-keywords="color converter hex to rgb hsl wcag contrast checker css color picker" href="/tools/color-converter">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🎨</span><h3>Color Converter</h3></div>
+          <p>Convert HEX, RGB, and HSL CSS color values instantly and check WCAG AA/AAA text contrast ratios against white and black.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="etsy fee calculator profit margin offsite ads listing fee transaction fee seller pricing us uk ca au" href="/tools/etsy-fee-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🛍️</span><h3>Etsy Fee Calculator</h3><span class="pill-new">New</span></div>
+          <p>Calculate Etsy listing, 6.5% transaction, payment processing, and Offsite Ads fees with exact profit margin and break-even price.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="shopify profit calculator break even roas margin calculator shopify payments fee dropshipping ecommerce" href="/tools/shopify-profit-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">📊</span><h3>Shopify Profit Calculator</h3><span class="pill-new">New</span></div>
+          <p>Calculate Shopify order profit, payment fees by plan, gross margin, break-even ROAS, and monthly net income after ad spend.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3056427584192481" data-ad-slot="6348651733" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="embed-modal" role="dialog" aria-modal="true" aria-labelledby="embed-modal-title">
+  <div class="modal-card">
+    <h3 id="embed-modal-title">Embed this calculator on your site</h3>
+    <p style="font-size:.9rem;margin-bottom:8px">Copy and paste this snippet into your blog, Notion page, or website.</p>
+    <textarea id="embed-code-box" rows="4" readonly aria-label="Embed HTML snippet"></textarea>
+    <div class="tool-toolbar" style="margin-top:10px;justify-content:flex-end">
+      <button class="btn btn-secondary btn-sm" type="button" data-embed-close>Close</button>
+      <button class="btn btn-primary btn-sm" type="button" data-embed-copy>Copy embed code</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+        <p>Fast, free, privacy-first online calculators and browser utilities for online sellers, freelancers, finance, writers, and developers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Seller &amp; Freelance</h4>
+        <ul>
+          <li><a href="/tools/etsy-fee-calculator">Etsy Fee Calculator</a></li>
+          <li><a href="/tools/ebay-fee-calculator">eBay Fee Calculator</a></li>
+          <li><a href="/tools/paypal-fee-calculator">PayPal Fee Calculator</a></li>
+          <li><a href="/tools/stripe-fee-calculator">Stripe Fee Calculator</a></li>
+          <li><a href="/tools/invoice-generator">Free Invoice Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Finance &amp; Tax</h4>
+        <ul>
+          <li><a href="/tools/mortgage-calculator">US Mortgage Calculator</a></li>
+          <li><a href="/tools/freelance-tax-calculator">US 1099 Tax Calculator</a></li>
+          <li><a href="/tools/hourly-to-salary-calculator">Hourly to Salary</a></li>
+          <li><a href="/tools/compound-interest-calculator">Compound Interest</a></li>
+          <li><a href="/tools/auto-loan-calculator">Auto Loan Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Utilities</h4>
+        <ul>
+          <li><a href="/tools/image-compressor">Image Compressor</a></li>
+          <li><a href="/tools/csv-to-json-converter">CSV to JSON</a></li>
+          <li><a href="/tools/word-counter">Word Counter</a></li>
+          <li><a href="/tools/text-diff-checker">Text Diff Checker</a></li>
+          <li><a href="/tools/json-formatter">JSON Formatter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> AlienWeb &mdash; All rights reserved.</span>
+      <span>100% browser-based &middot; Private by design</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+
+<script>
+(function(){
+      var drop = document.getElementById("ic-drop"), input = document.getElementById("ic-files"),
+          fmtEl = document.getElementById("ic-format"), qEl = document.getElementById("ic-quality"),
+          qLbl = document.getElementById("ic-q-lbl"), maxWEl = document.getElementById("ic-maxw"),
+          listEl = document.getElementById("ic-list"), actionsEl = document.getElementById("ic-actions"),
+          sumEl = document.getElementById("ic-summary");
+      var sourceFiles = [], objectUrls = [];
+
+      function fmtBytes(b){
+        if (b < 1024) return b + " B";
+        if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+        return (b / 1048576).toFixed(2) + " MB";
+      }
+      qEl.addEventListener("input", function(){ qLbl.textContent = qEl.value + "%"; });
+
+      function compressOne(file, mime, quality, maxW) {
+        return new Promise(function(resolve){
+          var reader = new FileReader();
+          reader.onload = function(ev){
+            var img = new Image();
+            img.onload = function(){
+              var w = img.naturalWidth, h = img.naturalHeight;
+              if (maxW > 0 && w > maxW) {
+                h = Math.round(h * (maxW / w));
+                w = maxW;
+              }
+              var canvas = document.createElement("canvas");
+              canvas.width = w; canvas.height = h;
+              var ctx = canvas.getContext("2d");
+              if (mime === "image/jpeg") { ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); }
+              ctx.drawImage(img, 0, 0, w, h);
+              canvas.toBlob(function(blob){
+                var ext = mime === "image/webp" ? "webp" : (mime === "image/png" ? "png" : "jpg");
+                var baseName = file.name.replace(/\.[^.]+$/, "");
+                resolve({ file: file, blob: blob, outName: baseName + "-optimized." + ext, w: w, h: h });
+              }, mime, quality);
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function processAll(){
+        objectUrls.forEach(function(u){ URL.revokeObjectURL(u); });
+        objectUrls = [];
+        listEl.innerHTML = "";
+        if (!sourceFiles.length) { actionsEl.style.display = "none"; return; }
+        actionsEl.style.display = "flex";
+        var mime = fmtEl.value, quality = (parseInt(qEl.value, 10) || 80) / 100, maxW = Math.max(0, parseInt(maxWEl.value, 10) || 0);
+        Promise.all(sourceFiles.map(function(f){ return compressOne(f, mime, quality, maxW); })).then(function(results){
+          var origTot = 0, newTot = 0;
+          results.forEach(function(r){
+            if (!r.blob) return;
+            origTot += r.file.size; newTot += r.blob.size;
+            var url = URL.createObjectURL(r.blob);
+            objectUrls.push(url);
+            var pct = r.file.size > 0 ? Math.round((1 - r.blob.size / r.file.size) * 100) : 0;
+            var row = document.createElement("div");
+            row.className = "img-row";
+            row.innerHTML = '<img class="img-thumb" src="' + url + '" alt="Preview">' +
+              '<div class="img-meta"><div class="img-name"></div>' +
+              '<div class="img-stats">' + r.w + '&times;' + r.h + 'px &middot; ' + fmtBytes(r.file.size) + ' &rarr; <strong>' + fmtBytes(r.blob.size) + '</strong> ' +
+              '<span class="img-saved">(' + (pct >= 0 ? "-" + pct + "%" : "+" + Math.abs(pct) + "%") + ')</span></div></div>' +
+              '<a class="btn btn-primary btn-sm" download="' + r.outName.replace(/"/g,"") + '" href="' + url + '">Download</a>';
+            row.querySelector(".img-name").textContent = r.outName;
+            listEl.appendChild(row);
+          });
+          var totPct = origTot > 0 ? Math.round((1 - newTot / origTot) * 100) : 0;
+          sumEl.textContent = "Total: " + fmtBytes(origTot) + " → " + fmtBytes(newTot) + " (" + (totPct >= 0 ? "-" + totPct + "% saved" : "+" + Math.abs(totPct) + "%") + ")";
+        });
+      }
+
+      function addFiles(files){
+        Array.from(files || []).forEach(function(f){ if (f.type.indexOf("image/") === 0) sourceFiles.push(f); });
+        processAll();
+      }
+      input.addEventListener("change", function(){ addFiles(input.files); input.value = ""; });
+      ["dragenter","dragover"].forEach(function(ev){
+        drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("dragover"); });
+      });
+      ["dragleave","drop"].forEach(function(ev){
+        drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("dragover"); });
+      });
+      drop.addEventListener("drop", function(e){ addFiles(e.dataTransfer.files); });
+      document.getElementById("ic-recompress").addEventListener("click", processAll);
+      document.getElementById("ic-clear").addEventListener("click", function(){ sourceFiles = []; processAll(); });
+    })();
+</script>
+</body>
+</html>

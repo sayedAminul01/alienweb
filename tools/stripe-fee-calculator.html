@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe Fee Calculator 2026 (US, UK, EU, CA, AU + Reverse) | AlienWeb</title>
+<meta name="description" content="Free Stripe fee calculator with US (2.9% + $0.30), UK, EU, Canada &amp; Australia presets, international card (+1.5%), currency conversion (+1%), Billing, and reverse pricing.">
+<link rel="canonical" href="https://alienweb.in/tools/stripe-fee-calculator">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F766E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AlienWeb">
+<meta property="og:title" content="Stripe Fee Calculator 2026 (US, UK, EU, CA, AU + Reverse) | AlienWeb">
+<meta property="og:description" content="Free Stripe fee calculator with US (2.9% + $0.30), UK, EU, Canada &amp; Australia presets, international card (+1.5%), currency conversion (+1%), Billing, and reverse pricing.">
+<meta property="og:url" content="https://alienweb.in/tools/stripe-fee-calculator">
+<meta property="og:image" content="https://alienweb.in/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stripe Fee Calculator 2026 (US, UK, EU, CA, AU + Reverse) | AlienWeb">
+<meta name="twitter:description" content="Free Stripe fee calculator with US (2.9% + $0.30), UK, EU, Canada &amp; Australia presets, international card (+1.5%), currency conversion (+1%), Billing, and reverse pricing.">
+<meta name="twitter:image" content="https://alienweb.in/assets/img/og-cover.png">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Stripe Fee Calculator",
+  "description": "Free Stripe fee calculator with US (2.9% + $0.30), UK, EU, Canada & Australia presets, international card (+1.5%), currency conversion (+1%), Billing, and reverse pricing.",
+  "url": "https://alienweb.in/tools/stripe-fee-calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AlienWeb",
+    "url": "https://alienweb.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://alienweb.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Seller & Fees",
+      "item": "https://alienweb.in/#seller-calculators"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Stripe Fee Calculator",
+      "item": "https://alienweb.in/tools/stripe-fee-calculator"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Stripe's standard US credit card fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stripe's standard US online card processing rate is 2.9% + $0.30 per successful charge. International cards add 1.5%, and currency conversion adds another 1%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Stripe cheaper in the UK, EU, and Australia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Interchange fee caps in the UK, EEA, and Australia allow Stripe to offer lower domestic card rates (such as 1.5% + £0.20 in the UK and 1.75% + A$0.30 in Australia), though non-domestic cards incur higher international rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Stripe refund processing fees if I refund a customer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Like PayPal, Stripe does not return the original processing fee when you issue a full or partial refund."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I charge a customer so I receive an exact amount after Stripe fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Switch to Reverse (Net Target) mode above. The calculator applies (Desired Net + Fixed Fee) / (1 - Total Percentage Rate) so your payout equals your exact target."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3056427584192481" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-container">
+    <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <a href="/#seller-calculators">Seller &amp; Fees</a>
+      <a href="/#finance-calculators">Finance &amp; Tax</a>
+      <a href="/#everyday-tools">Image &amp; Data</a>
+      <a href="/#developer-tools">Developer</a>
+      <a href="/about">About</a>
+    </nav>
+    <form class="header-search" data-header-search data-home="/" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" name="q" placeholder="Search 36 tools…" aria-label="Search tools">
+      <span class="kbd-hint" aria-hidden="true">/</span>
+    </form>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false">
+        <svg class="ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/#seller-calculators">Seller &amp; Fees</a> <span>/</span> <span>Stripe Fee Calculator</span>
+    </nav>
+
+    <div class="tool-header">
+      <div class="tool-header-top">
+        <span class="cat-tag">Seller &amp; Fees</span>
+        <div class="tool-meta-bar">
+          <button class="btn btn-secondary btn-xs" type="button" data-share-tool>Copy link</button>
+          <button class="btn btn-secondary btn-xs" type="button" data-embed-open>Embed tool</button>
+        </div>
+      </div>
+      <h1>Stripe Fee Calculator</h1>
+      <p class="lede">Calculate exact Stripe payment processing fees for US, UK, EU, Canada, and Australia cards — including international surcharges, Stripe Billing/Invoicing add-ons, and reverse gross-up pricing.</p>
+    </div>
+
+    
+    <div class="tool-panel">
+      <div class="tool-panel-header">
+        <div class="seg-group" id="st-mode">
+          <button type="button" class="seg-btn active" data-mode="forward">Standard Fee</button>
+          <button type="button" class="seg-btn" data-mode="reverse">Reverse (Net Target)</button>
+        </div>
+        <div class="seg-group" id="st-region">
+          <button type="button" class="seg-btn active" data-r="US">US</button>
+          <button type="button" class="seg-btn" data-r="UK">UK</button>
+          <button type="button" class="seg-btn" data-r="EU">EU</button>
+          <button type="button" class="seg-btn" data-r="CA">CA</button>
+          <button type="button" class="seg-btn" data-r="AU">AU</button>
+        </div>
+      </div>
+      <div class="calc-layout">
+        <div>
+          <div class="tool-grid-2">
+            <div class="field">
+              <label for="st-amt" id="st-amt-lbl">Charge amount</label>
+              <input type="number" id="st-amt" min="0" step="0.01" value="100">
+            </div>
+            <div class="field">
+              <label for="st-vol">Monthly transactions <span class="hint">for monthly cost</span></label>
+              <input type="number" id="st-vol" min="1" step="1" value="50">
+            </div>
+          </div>
+          <div class="tool-grid-2">
+            <div class="field">
+              <label for="st-card">Card type</label>
+              <select id="st-card">
+                <option value="dom" selected>Domestic card (standard)</option>
+                <option value="intl">International card (+1.5%)</option>
+                <option value="intl_fx">International + FX conversion (+2.5%)</option>
+                <option value="manual">Manually entered card (+0.5%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="st-addon">Stripe add-on</label>
+              <select id="st-addon">
+                <option value="0" selected>None (Payments only)</option>
+                <option value="0.4">Stripe Invoicing Starter (+0.4%)</option>
+                <option value="0.7">Stripe Billing / Subscriptions (+0.7%)</option>
+                <option value="0.5">Stripe Tax (+0.5%)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="summary-box">
+          <div class="result-display" style="padding-top:8px">
+            <div class="big tabular" id="st-primary">$0.00</div>
+            <div class="label" id="st-primary-lbl">Net payout per transaction</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-pill"><div class="num neg" id="st-fee">$0.00</div><div class="lbl">Stripe Fee / Tx</div></div>
+            <div class="stat-pill"><div class="num" id="st-eff">0%</div><div class="lbl">Effective Rate</div></div>
+            <div class="stat-pill"><div class="num neg" id="st-mfees">$0.00</div><div class="lbl">Monthly Fees</div></div>
+          </div>
+          <ul class="breakdown-list">
+            <li><span>Customer pays</span><strong id="st-gross">$0.00</strong></li>
+            <li><span>You receive</span><strong id="st-net">$0.00</strong></li>
+            <li><span>Rate applied</span><strong id="st-rate">2.9% + $0.30</strong></li>
+            <li class="total-row"><span>Monthly net revenue</span><strong id="st-mnet">$0.00</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="tool-info">
+      
+      <h2>Stripe standard pricing across Tier 1 markets</h2>
+      <p>Stripe's pay-as-you-go processing rate depends on both the merchant's country and whether the customer's card is domestic or international. SaaS founders and agencies also frequently overlook Stripe's add-on fees for <strong>Stripe Billing (+0.7%)</strong>, <strong>Stripe Invoicing (+0.4%)</strong>, and <strong>international currency conversion (+1.0%)</strong>.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Country</th><th>Domestic Card Rate</th><th>International Card Add-On</th><th>Currency Conversion</th></tr></thead>
+          <tbody>
+            <tr><td>United States (USD)</td><td>2.9% + $0.30</td><td>+1.5%</td><td>+1.0%</td></tr>
+            <tr><td>United Kingdom (GBP)</td><td>1.5% + &pound;0.20 (UK cards)</td><td>+1.75% (non-UK)</td><td>+2.0%</td></tr>
+            <tr><td>European Union (EUR)</td><td>1.5% + &euro;0.25 (EEA cards)</td><td>+1.75% (non-EEA)</td><td>+2.0%</td></tr>
+            <tr><td>Canada (CAD)</td><td>2.9% + CA$0.30</td><td>+1.0%</td><td>+2.0%</td></tr>
+            <tr><td>Australia (AUD)</td><td>1.75% + A$0.30 (domestic)</td><td>+1.75%</td><td>+2.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>How Stripe's effective fee drops on larger invoices</h2>
+      <p>Because the $0.30 fixed fee stays constant, Stripe's effective fee rate is <strong>5.90%</strong> on a $10 subscription, <strong>3.20%</strong> on a $100 order, and <strong>2.93%</strong> on a $1,000 invoice. For US B2B invoices over $500, offering <strong>ACH Direct Debit (0.8% capped at $5.00)</strong> can save hundreds of dollars every month compared to credit cards.</p>
+
+      <div class="ad-slot">
+        <div class="ad-label">Advertisement</div>
+        <ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-6t+ed+2i-1n-4w" data-ad-client="ca-pub-3056427584192481" data-ad-slot="1695705833"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is Stripe's standard US credit card fee?</summary><p>Stripe's standard US online card processing rate is 2.9% + $0.30 per successful charge. International cards add 1.5%, and currency conversion adds another 1%.</p></details>
+        <details><summary>Why is Stripe cheaper in the UK, EU, and Australia?</summary><p>Interchange fee caps in the UK, EEA, and Australia allow Stripe to offer lower domestic card rates (such as 1.5% + £0.20 in the UK and 1.75% + A$0.30 in Australia), though non-domestic cards incur higher international rates.</p></details>
+        <details><summary>Does Stripe refund processing fees if I refund a customer?</summary><p>No. Like PayPal, Stripe does not return the original processing fee when you issue a full or partial refund.</p></details>
+        <details><summary>How do I charge a customer so I receive an exact amount after Stripe fees?</summary><p>Switch to Reverse (Net Target) mode above. The calculator applies (Desired Net + Fixed Fee) / (1 - Total Percentage Rate) so your payout equals your exact target.</p></details>
+      </div>
+    </article>
+
+    <section class="related-tools">
+      <h2>Related tools you might need</h2>
+      <div class="tools-grid">
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="paypal fee calculator goods and services invoice reverse calculator international fee us uk ca au eu" href="/tools/paypal-fee-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">💳</span><h3>PayPal Fee Calculator</h3><span class="pill-new">New</span></div>
+          <p>Calculate PayPal Goods &amp; Services, Invoice, and international fees — plus reverse-calculate how much to request to receive an exact amount.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="shopify profit calculator break even roas margin calculator shopify payments fee dropshipping ecommerce" href="/tools/shopify-profit-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">📊</span><h3>Shopify Profit Calculator</h3><span class="pill-new">New</span></div>
+          <p>Calculate Shopify order profit, payment fees by plan, gross margin, break-even ROAS, and monthly net income after ad spend.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="free invoice generator pdf no watermark freelance invoice template maker usd gbp eur cad aud" href="/tools/invoice-generator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🧾</span><h3>Invoice Generator</h3><span class="pill-new">New</span></div>
+          <p>Create clean, no-watermark client invoices with automatic tax, discounts, multi-currency totals, and instant PDF print/download.</p>
+        </a>
+        <a class="tool-card" data-tool-card data-cat="seller-calculators" data-keywords="upwork fee calculator fiverr fee calculator freelance platform fee reverse rate calculator" href="/tools/freelance-fee-calculator">
+          <div class="tool-card-top"><span class="emoji" aria-hidden="true">🧑‍💻</span><h3>Upwork &amp; Fiverr Fees</h3><span class="pill-new">New</span></div>
+          <p>See exact take-home pay on Upwork (10%/15%) and Fiverr (20%), or reverse-calculate the rate to quote so you hit your target income.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot">
+      <div class="ad-label">Advertisement</div>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3056427584192481" data-ad-slot="6348651733" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="embed-modal" role="dialog" aria-modal="true" aria-labelledby="embed-modal-title">
+  <div class="modal-card">
+    <h3 id="embed-modal-title">Embed this calculator on your site</h3>
+    <p style="font-size:.9rem;margin-bottom:8px">Copy and paste this snippet into your blog, Notion page, or website.</p>
+    <textarea id="embed-code-box" rows="4" readonly aria-label="Embed HTML snippet"></textarea>
+    <div class="tool-toolbar" style="margin-top:10px;justify-content:flex-end">
+      <button class="btn btn-secondary btn-sm" type="button" data-embed-close>Close</button>
+      <button class="btn btn-primary btn-sm" type="button" data-embed-copy>Copy embed code</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo"><span class="mark">A</span> AlienWeb</a>
+        <p>Fast, free, privacy-first online calculators and browser utilities for online sellers, freelancers, finance, writers, and developers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Seller &amp; Freelance</h4>
+        <ul>
+          <li><a href="/tools/etsy-fee-calculator">Etsy Fee Calculator</a></li>
+          <li><a href="/tools/ebay-fee-calculator">eBay Fee Calculator</a></li>
+          <li><a href="/tools/paypal-fee-calculator">PayPal Fee Calculator</a></li>
+          <li><a href="/tools/stripe-fee-calculator">Stripe Fee Calculator</a></li>
+          <li><a href="/tools/invoice-generator">Free Invoice Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Finance &amp; Tax</h4>
+        <ul>
+          <li><a href="/tools/mortgage-calculator">US Mortgage Calculator</a></li>
+          <li><a href="/tools/freelance-tax-calculator">US 1099 Tax Calculator</a></li>
+          <li><a href="/tools/hourly-to-salary-calculator">Hourly to Salary</a></li>
+          <li><a href="/tools/compound-interest-calculator">Compound Interest</a></li>
+          <li><a href="/tools/auto-loan-calculator">Auto Loan Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Utilities</h4>
+        <ul>
+          <li><a href="/tools/image-compressor">Image Compressor</a></li>
+          <li><a href="/tools/csv-to-json-converter">CSV to JSON</a></li>
+          <li><a href="/tools/word-counter">Word Counter</a></li>
+          <li><a href="/tools/text-diff-checker">Text Diff Checker</a></li>
+          <li><a href="/tools/json-formatter">JSON Formatter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> AlienWeb &mdash; All rights reserved.</span>
+      <span>100% browser-based &middot; Private by design</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+
+<script>
+(function(){
+      var REG = {
+        US: { cur: "USD", pct: 2.9, fix: 0.30, intl: 1.5, fx: 1.0 },
+        UK: { cur: "GBP", pct: 1.5, fix: 0.20, intl: 1.75, fx: 2.0 },
+        EU: { cur: "EUR", pct: 1.5, fix: 0.25, intl: 1.75, fx: 2.0 },
+        CA: { cur: "CAD", pct: 2.9, fix: 0.30, intl: 1.0, fx: 2.0 },
+        AU: { cur: "AUD", pct: 1.75, fix: 0.30, intl: 1.75, fx: 2.0 }
+      };
+      var mode = "forward", reg = "US";
+      var amtEl = document.getElementById("st-amt");
+      var volEl = document.getElementById("st-vol");
+      var cardEl = document.getElementById("st-card");
+      var addonEl = document.getElementById("st-addon");
+
+      function calc(){
+        var r = REG[reg];
+        var pct = r.pct + (parseFloat(addonEl.value) || 0);
+        if (cardEl.value === "intl") pct += r.intl;
+        else if (cardEl.value === "intl_fx") pct += r.intl + r.fx;
+        else if (cardEl.value === "manual") pct += 0.5;
+        var rate = pct / 100;
+        var val = Math.max(0, parseFloat(amtEl.value) || 0);
+        var vol = Math.max(1, Math.round(parseFloat(volEl.value) || 1));
+        var gross = 0, fee = 0, net = 0;
+        if (mode === "forward") {
+          gross = val; fee = val > 0 ? (gross * rate + r.fix) : 0; net = Math.max(0, gross - fee);
+          document.getElementById("st-amt-lbl").textContent = "Charge amount (" + r.cur + ")";
+          document.getElementById("st-primary-lbl").textContent = "Net payout per transaction";
+          document.getElementById("st-primary").textContent = window.AlienCalc.fmtMoney(net, r.cur);
+        } else {
+          net = val; gross = val > 0 ? ((net + r.fix) / (1 - rate)) : 0; fee = Math.max(0, gross - net);
+          document.getElementById("st-amt-lbl").textContent = "Target net payout (" + r.cur + ")";
+          document.getElementById("st-primary-lbl").textContent = "Total to charge customer";
+          document.getElementById("st-primary").textContent = window.AlienCalc.fmtMoney(gross, r.cur);
+        }
+        var fmt = function(v){ return window.AlienCalc.fmtMoney(v, r.cur); };
+        document.getElementById("st-fee").textContent = fmt(fee);
+        document.getElementById("st-eff").textContent = (gross > 0 ? (fee / gross) * 100 : 0).toFixed(2) + "%";
+        document.getElementById("st-mfees").textContent = fmt(fee * vol);
+        document.getElementById("st-gross").textContent = fmt(gross);
+        document.getElementById("st-net").textContent = fmt(net);
+        document.getElementById("st-rate").textContent = pct.toFixed(2) + "% + " + fmt(r.fix);
+        document.getElementById("st-mnet").textContent = fmt(net * vol);
+      }
+      document.querySelectorAll("#st-mode .seg-btn").forEach(function(b){
+        b.addEventListener("click", function(){
+          mode = b.getAttribute("data-mode");
+          document.querySelectorAll("#st-mode .seg-btn").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active"); calc();
+        });
+      });
+      document.querySelectorAll("#st-region .seg-btn").forEach(function(b){
+        b.addEventListener("click", function(){
+          reg = b.getAttribute("data-r");
+          document.querySelectorAll("#st-region .seg-btn").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active"); calc();
+        });
+      });
+      [amtEl, volEl, cardEl, addonEl].forEach(function(el){ el.addEventListener("input", calc); el.addEventListener("change", calc); });
+      calc();
+    })();
+</script>
+</body>
+</html>
