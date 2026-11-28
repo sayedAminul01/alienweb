@@ -1,5 +1,5 @@
-/* AlienWeb fast client runtime: theme, fixed mobile drawer, 1-click launcher,
-   recent tools, copy helper, unfilled ad collapse & legacy nav sanitization */
+/* AlienWeb fast 36-tool runtime: theme, fixed mobile drawer, 1-click launcher,
+   recent tools, copy, share/embed modal, currency helper & unfilled ad collapse */
 (function () {
   "use strict";
 
@@ -32,29 +32,8 @@
       });
     }
 
-    /* Clean any legacy header/footer links on tool pages */
-    var nav = document.querySelector("[data-main-nav]");
-    if (nav) {
-      nav.querySelectorAll("a").forEach(function (a) {
-        var h = a.getAttribute("href") || "";
-        if (h.indexOf("/blog") === 0 || h.indexOf("adca.alienweb.in") !== -1 || h.indexOf("social.alienweb.in") !== -1) {
-          a.remove();
-        } else if (h.endsWith(".html")) {
-          a.setAttribute("href", h.slice(0, -5));
-        }
-      });
-    }
-    document.querySelectorAll(".site-footer a").forEach(function (a) {
-      var h = a.getAttribute("href") || "";
-      if (h.indexOf("/blog") === 0) {
-        var li = a.closest("li");
-        if (li) li.remove(); else a.remove();
-      } else if (h.endsWith(".html")) {
-        a.setAttribute("href", h.slice(0, -5));
-      }
-    });
-
     /* Fixed Mobile Drawer */
+    var nav = document.querySelector("[data-main-nav]");
     var menuBtn = document.querySelector("[data-menu-toggle]");
     if (menuBtn && nav) {
       var backdrop = document.querySelector(".nav-backdrop");
@@ -183,7 +162,7 @@
       var params = new URLSearchParams(window.location.search);
       var q0 = params.get("q") || "";
       var cat0 = params.get("cat") || window.location.hash.replace("#", "");
-      if (cat0 && ["text-tools", "developer-tools", "calculators"].indexOf(cat0) !== -1) {
+      if (cat0) {
         var matchTab = document.querySelector('[data-cat-tab="' + cat0 + '"]');
         if (matchTab) matchTab.click();
       }
@@ -201,13 +180,11 @@
     }
     if (clearBtn && filterInput) {
       clearBtn.addEventListener("click", function () {
-        filterInput.value = "";
-        applyFilter();
-        filterInput.focus();
+        filterInput.value = ""; applyFilter(); filterInput.focus();
       });
     }
 
-    /* Copy-to-clipboard buttons */
+    /* Copy buttons */
     document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var target = document.querySelector(btn.getAttribute("data-copy-target"));
@@ -215,13 +192,54 @@
         var text = "value" in target ? target.value : target.textContent;
         navigator.clipboard.writeText(text).then(function () {
           var fb = btn.parentElement && btn.parentElement.querySelector(".copy-feedback");
-          if (fb) {
-            fb.classList.add("show");
-            setTimeout(function () { fb.classList.remove("show"); }, 1500);
-          }
+          if (fb) { fb.classList.add("show"); setTimeout(function () { fb.classList.remove("show"); }, 1500); }
         }).catch(function () {});
       });
     });
+
+    /* Share tool link */
+    var shareBtn = document.querySelector("[data-share-tool]");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(window.location.href).then(function () {
+            var orig = shareBtn.textContent;
+            shareBtn.textContent = "Link copied!";
+            setTimeout(function () { shareBtn.textContent = orig; }, 1500);
+          }).catch(function () {});
+        }
+      });
+    }
+
+    /* Embed tool modal (organic Tier 1 backlink generator) */
+    var embedOpen = document.querySelector("[data-embed-open]");
+    var embedModal = document.getElementById("embed-modal");
+    var embedCode = document.getElementById("embed-code-box");
+    var embedClose = document.querySelector("[data-embed-close]");
+    var embedCopy = document.querySelector("[data-embed-copy]");
+    if (embedOpen && embedModal && embedCode) {
+      embedOpen.addEventListener("click", function () {
+        var title = document.querySelector("h1") ? document.querySelector("h1").textContent.trim() : document.title;
+        var can = document.querySelector('link[rel="canonical"]');
+        var url = can ? can.href : window.location.href;
+        embedCode.value =
+          '<iframe src="' + url + '" width="100%" height="680" style="border:1px solid #e2e8f0;border-radius:12px" loading="lazy" title="' + title.replace(/"/g, "&quot;") + '"></iframe>\n' +
+          '<p style="font-size:12px;margin-top:6px">Powered by <a href="' + url + '" target="_blank" rel="noopener">' + title + ' on AlienWeb</a></p>';
+        embedModal.classList.add("open");
+      });
+      if (embedClose) embedClose.addEventListener("click", function () { embedModal.classList.remove("open"); });
+      embedModal.addEventListener("click", function (e) { if (e.target === embedModal) embedModal.classList.remove("open"); });
+      if (embedCopy) {
+        embedCopy.addEventListener("click", function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(embedCode.value).then(function () {
+              embedCopy.textContent = "Copied!";
+              setTimeout(function () { embedCopy.textContent = "Copy embed code"; }, 1500);
+            }).catch(function () {});
+          }
+        });
+      }
+    }
 
     /* Auto-hide unfilled AdSense wrappers */
     var ads = document.querySelectorAll(".ad-slot ins.adsbygoogle");
@@ -233,13 +251,30 @@
         if (st === "unfilled") slot.classList.add("is-unfilled");
         else if (st === "filled") slot.classList.remove("is-unfilled");
       };
-      var obs = new MutationObserver(function (muts) {
-        muts.forEach(function (m) { syncAd(m.target); });
-      });
-      ads.forEach(function (ins) {
-        syncAd(ins);
-        obs.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
-      });
+      var obs = new MutationObserver(function (muts) { muts.forEach(function (m) { syncAd(m.target); }); });
+      ads.forEach(function (ins) { syncAd(ins); obs.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] }); });
     }
   });
+
+  /* Shared currency & CSV download helper for financial/seller calculators */
+  window.AlienCalc = {
+    currencies: {
+      USD: { symbol: "$" }, GBP: { symbol: "£" }, EUR: { symbol: "€" },
+      CAD: { symbol: "CA$" }, AUD: { symbol: "A$" }, INR: { symbol: "₹" }
+    },
+    fmtMoney: function (val, code) {
+      var c = this.currencies[code] || this.currencies.USD;
+      var num = Number(val);
+      if (!isFinite(num)) num = 0;
+      return (num < 0 ? "-" : "") + c.symbol + Math.abs(num).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    },
+    downloadText: function (filename, content, mime) {
+      var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+  };
 })();
