@@ -1,26 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alienweb.in/</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://alienweb.in/tools/word-counter</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://alienweb.in/tools/text-diff-checker</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/etsy-fee-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/ebay-fee-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/paypal-fee-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/stripe-fee-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/shopify-profit-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/freelance-fee-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/invoice-generator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/mortgage-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/freelance-tax-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/hourly-to-salary-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/compound-interest-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/auto-loan-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/loan-emi-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alienweb.in/tools/discount-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alienweb.in/tools/image-compressor</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/csv-to-json-converter</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/bmi-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alienweb.in/tools/age-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alienweb.in/tools/percentage-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alienweb.in/tools/unit-converter</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alienweb.in/tools/word-counter</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alienweb.in/tools/text-diff-checker</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alienweb.in/tools/case-converter</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alienweb.in/tools/markdown-previewer</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alienweb.in/tools/text-to-slug</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alienweb.in/tools/lorem-ipsum-generator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://alienweb.in/tools/json-formatter</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://alienweb.in/tools/password-generator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://alienweb.in/tools/qr-code-generator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/cron-expression-generator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/uuid-generator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alienweb.in/tools/json-formatter</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alienweb.in/tools/base64-converter</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alienweb.in/tools/url-encoder</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alienweb.in/tools/timestamp-converter</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alienweb.in/tools/password-generator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alienweb.in/tools/qr-code-generator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alienweb.in/tools/color-converter</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alienweb.in/tools/random-number-generator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://alienweb.in/tools/bmi-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://alienweb.in/tools/loan-emi-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://alienweb.in/tools/percentage-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://alienweb.in/tools/unit-converter</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://alienweb.in/tools/discount-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://alienweb.in/tools/age-calculator</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alienweb.in/about</loc><lastmod>2026-11-28</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://alienweb.in/contact</loc><lastmod>2026-11-28</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://alienweb.in/privacy-policy</loc><lastmod>2026-11-28</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
