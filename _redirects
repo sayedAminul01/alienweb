@@ -1,0 +1,12 @@
+# Legacy WordPress & removed hub redirects (Cloudflare Pages)
+/about-us /about 301
+/about-us/ /about 301
+/contact-us /contact 301
+/contact-us/ /contact 301
+/privacy-policy/ /privacy-policy 301
+/terms/ /terms 301
+/blog / 301
+/blog/ / 301
+/blog/* / 301
+/category/* / 301
+/tag/* / 301
