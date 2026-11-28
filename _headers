@@ -4,16 +4,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 /sitemap.xml
   Cache-Control: public, max-age=3600
 
 /robots.txt
   Cache-Control: public, max-age=3600
-
-/scripts/*
-  X-Robots-Tag: noindex, nofollow
-
-/src/*
-  X-Robots-Tag: noindex, nofollow
