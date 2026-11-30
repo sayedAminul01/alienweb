@@ -163,7 +163,7 @@ code, pre { font-family: var(--font-mono); }
 .main-nav a[aria-current="page"] { color: var(--accent); }
 
 .header-search { position: relative; flex: 1; max-width: 240px; margin-left: auto; }
-.header-search input { width: 100%; padding: 7px 32px 7px 34px; border-radius: var(--radius-pill); font-size: 0.86rem; background: var(--surface-alt); }
+.site-header .header-search input[type="search"], .header-search input { width: 100%; padding: 7px 32px 7px 36px; border-radius: var(--radius-pill); font-size: 0.86rem; background: var(--surface-alt); }
 .header-search .kbd-hint {
   position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
   font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint);
