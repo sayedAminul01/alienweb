@@ -8,7 +8,7 @@ export default {
   logoBold: fidelity ? 'Tools' : 'Web',
   // Full address of the live site, without a trailing slash.
   url: fidelity ? 'https://tools.alienweb.in' : 'https://alienweb.in',
-  contactEmail: 'support@alienweb.in',
+  contactEmail: 'hello@alienweb.in',
   // Organization shown as publisher in search-engine data.
   org: { name: 'AlienWeb', url: 'https://alienweb.in' },
   year: 2026,
