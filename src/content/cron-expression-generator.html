@@ -1,0 +1,8 @@
+<h2>5-field cron syntax cheat sheet</h2>
+      <div class="formula">┌───────── minute (0 - 59)<br>│ ┌─────── hour (0 - 23)<br>│ │ ┌───── day of month (1 - 31)<br>│ │ │ ┌─── month (1 - 12)<br>│ │ │ │ ┌─ day of week (0 - 6, Sunday = 0)<br>* * * * *</div>
+      <ul>
+        <li><code>*</code> matches every value; <code>*/15</code> means every 15 units.</li>
+        <li><code>1-5</code> specifies an inclusive range (Monday through Friday).</li>
+        <li><code>0,30</code> matches multiple comma-separated values.</li>
+      </ul>
+      </div>

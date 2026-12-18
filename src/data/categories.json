@@ -1,0 +1,339 @@
+[
+ {
+  "id": "pdf",
+  "label": "PDF",
+  "slug": "pdf-tools",
+  "color": "#e5484d",
+  "icon": "file-text",
+  "allLabel": "All PDF Tools",
+  "groups": [
+   {
+    "name": "Organize",
+    "tools": [
+     "merge-pdf",
+     "split-pdf",
+     "remove-pdf-pages",
+     "extract-pdf-pages",
+     "organize-pdf",
+     "rotate-pdf",
+     "reverse-pdf",
+     "n-up-pdf",
+     "alternate-mix-pdf",
+     "resize-pdf"
+    ]
+   },
+   {
+    "name": "Optimize",
+    "tools": [
+     "compress-pdf",
+     "grayscale-pdf",
+     "repair-pdf",
+     "ocr-pdf",
+     "flatten-pdf",
+     "compare-pdf"
+    ]
+   },
+   {
+    "name": "Convert to PDF",
+    "tools": [
+     "jpg-to-pdf",
+     "png-to-pdf",
+     "word-to-pdf",
+     "excel-to-pdf",
+     "powerpoint-to-pdf",
+     "html-to-pdf",
+     "text-to-pdf",
+     "markdown-to-pdf",
+     "scan-to-pdf"
+    ]
+   },
+   {
+    "name": "Convert from PDF",
+    "tools": [
+     "pdf-to-jpg",
+     "pdf-to-png",
+     "pdf-to-word",
+     "pdf-to-excel",
+     "pdf-to-powerpoint",
+     "pdf-to-text",
+     "extract-images-from-pdf"
+    ]
+   },
+   {
+    "name": "Edit & Sign",
+    "tools": [
+     "edit-pdf",
+     "sign-pdf",
+     "watermark-pdf",
+     "add-page-numbers",
+     "header-footer-pdf",
+     "crop-pdf",
+     "redact-pdf",
+     "pdf-metadata-editor"
+    ]
+   },
+   {
+    "name": "Security",
+    "tools": [
+     "protect-pdf",
+     "unlock-pdf"
+    ]
+   }
+  ],
+  "title": "PDF Tools – Free Online PDF Tools",
+  "meta": "Merge, split, compress, convert, edit, sign and secure PDF files right in your browser — free, unlimited and private.",
+  "name": "PDF Tools",
+  "lead": "Merge, split, compress, convert, edit, sign and secure PDF files right in your browser — free, unlimited and private.",
+  "whyTitle": "Why use our pdf tools?",
+  "feats": "file"
+ },
+ {
+  "id": "image",
+  "label": "Image",
+  "slug": "image-tools",
+  "color": "#0091ff",
+  "icon": "image",
+  "allLabel": "All Image Tools",
+  "groups": [
+   {
+    "name": "Optimize",
+    "tools": [
+     "compress-image",
+     "resize-image",
+     "crop-image",
+     "exif-remover"
+    ]
+   },
+   {
+    "name": "Convert",
+    "tools": [
+     "image-converter",
+     "jpg-to-png",
+     "png-to-jpg",
+     "webp-to-jpg",
+     "heic-to-jpg",
+     "svg-to-png",
+     "image-to-base64"
+    ]
+   },
+   {
+    "name": "Edit",
+    "tools": [
+     "rotate-image",
+     "watermark-image",
+     "photo-editor",
+     "blur-image",
+     "remove-background-color",
+     "combine-images",
+     "meme-generator"
+    ]
+   },
+   {
+    "name": "Create & Scan",
+    "tools": [
+     "image-to-text",
+     "qr-code-generator",
+     "qr-code-scanner",
+     "barcode-generator",
+     "favicon-generator",
+     "image-color-picker"
+    ]
+   }
+  ],
+  "title": "Image Tools – Free Online Image Tools",
+  "meta": "Compress, resize, crop, convert and edit photos, plus QR codes, barcodes and image-to-text OCR. Batch-ready and private.",
+  "name": "Image Tools",
+  "lead": "Compress, resize, crop, convert and edit photos, plus QR codes, barcodes and image-to-text OCR. Batch-ready and private.",
+  "whyTitle": "Why use our image tools?",
+  "feats": "file"
+ },
+ {
+  "id": "text",
+  "label": "Text",
+  "slug": "text-tools",
+  "color": "#f59e0b",
+  "icon": "type",
+  "allLabel": "All Text Tools",
+  "groups": [
+   {
+    "name": "Analyze",
+    "tools": [
+     "word-counter",
+     "text-diff-checker",
+     "text-summarizer"
+    ]
+   },
+   {
+    "name": "Transform",
+    "tools": [
+     "case-converter",
+     "remove-duplicate-lines",
+     "sort-text-lines",
+     "find-and-replace",
+     "text-cleaner",
+     "text-to-slug"
+    ]
+   },
+   {
+    "name": "Generate & Voice",
+    "tools": [
+     "fancy-text-generator",
+     "lorem-ipsum-generator",
+     "text-to-speech",
+     "speech-to-text"
+    ]
+   }
+  ],
+  "title": "Text Tools – Free Online Text Tools",
+  "meta": "Count words, change case, compare text, remove duplicates, summarize, speak and transcribe — instant text utilities.",
+  "name": "Text Tools",
+  "lead": "Count words, change case, compare text, remove duplicates, summarize, speak and transcribe — instant text utilities.",
+  "whyTitle": "Why use our text tools?",
+  "feats": "instant"
+ },
+ {
+  "id": "dev",
+  "label": "Developer",
+  "slug": "developer-tools",
+  "color": "#12a594",
+  "icon": "braces",
+  "allLabel": "All Developer Tools",
+  "groups": [
+   {
+    "name": "Format & Encode",
+    "tools": [
+     "json-formatter",
+     "base64-encoder-decoder",
+     "url-encoder-decoder",
+     "regex-tester"
+    ]
+   },
+   {
+    "name": "Generate & Secure",
+    "tools": [
+     "hash-generator",
+     "password-generator",
+     "uuid-generator",
+     "jwt-decoder"
+    ]
+   },
+   {
+    "name": "Data, Time & Docs",
+    "tools": [
+     "csv-to-json",
+     "color-converter",
+     "cron-expression-generator",
+     "markdown-previewer"
+    ]
+   }
+  ],
+  "title": "Developer Tools – Free Online Developer Tools",
+  "meta": "Format JSON, encode Base64 and URLs, generate hashes, UUIDs and passwords, decode JWTs and test regex.",
+  "name": "Developer Tools",
+  "lead": "Format JSON, encode Base64 and URLs, generate hashes, UUIDs and passwords, decode JWTs and test regex.",
+  "whyTitle": "Why use our developer tools?",
+  "feats": "instant"
+ },
+ {
+  "id": "calc",
+  "label": "Calculators",
+  "slug": "calculators",
+  "color": "#30a46c",
+  "icon": "calculator",
+  "allLabel": "All Calculators",
+  "groups": [
+   {
+    "name": "Loans & Money",
+    "tools": [
+     "loan-emi-calculator",
+     "mortgage-calculator",
+     "auto-loan-calculator",
+     "compound-interest-calculator",
+     "gst-vat-calculator"
+    ]
+   },
+   {
+    "name": "Work & Tax",
+    "tools": [
+     "hourly-to-salary-calculator",
+     "freelance-tax-calculator",
+     "percentage-calculator",
+     "discount-calculator"
+    ]
+   },
+   {
+    "name": "Everyday & Health",
+    "tools": [
+     "age-calculator",
+     "date-difference-calculator",
+     "bmi-calculator",
+     "random-number-generator"
+    ]
+   }
+  ],
+  "title": "Calculators – Free Online Calculators",
+  "meta": "Free finance, tax, health and everyday calculators: mortgage, EMI, auto loan, compound interest, 1099 tax, salary, BMI, age and more.",
+  "name": "Calculators",
+  "lead": "Free finance, tax, health and everyday calculators: mortgage, EMI, auto loan, compound interest, 1099 tax, salary, BMI, age and more.",
+  "whyTitle": "Why use our calculators?",
+  "feats": "instant"
+ },
+ {
+  "id": "biz",
+  "label": "Business",
+  "slug": "business-tools",
+  "color": "#3e63dd",
+  "icon": "briefcase-business",
+  "allLabel": "All Business Tools",
+  "groups": [
+   {
+    "name": "Seller fees",
+    "tools": [
+     "etsy-fee-calculator",
+     "ebay-fee-calculator",
+     "shopify-profit-calculator"
+    ]
+   },
+   {
+    "name": "Payments & freelancing",
+    "tools": [
+     "paypal-fee-calculator",
+     "stripe-fee-calculator",
+     "freelance-fee-calculator",
+     "invoice-generator"
+    ]
+   }
+  ],
+  "title": "Business Tools – Seller Fee Calculators & Invoice Maker",
+  "meta": "Free tools for online sellers and freelancers: Etsy, eBay, PayPal, Stripe and Upwork fee calculators, Shopify profit calculator and a PDF invoice generator.",
+  "name": "Business Tools",
+  "lead": "Free tools for online sellers and freelancers: Etsy, eBay, PayPal, Stripe and Upwork fee calculators, Shopify profit calculator and a PDF invoice generator.",
+  "whyTitle": "Why use our business tools?",
+  "feats": "instant"
+ },
+ {
+  "id": "convert",
+  "label": "Converters",
+  "slug": "converters",
+  "color": "#8e4ec6",
+  "icon": "arrow-right-left",
+  "allLabel": "All Converters",
+  "groups": [
+   {
+    "name": null,
+    "tools": [
+     "unit-converter",
+     "time-zone-converter",
+     "timestamp-converter",
+     "number-base-converter"
+    ]
+   }
+  ],
+  "title": "Converters – Free Online Converters",
+  "meta": "Convert units, time zones, Unix timestamps and number bases instantly with accurate, offline-ready converters.",
+  "name": "Converters",
+  "lead": "Convert units, time zones, Unix timestamps and number bases instantly with accurate, offline-ready converters.",
+  "whyTitle": "Why use our converters?",
+  "feats": "instant"
+ }
+]

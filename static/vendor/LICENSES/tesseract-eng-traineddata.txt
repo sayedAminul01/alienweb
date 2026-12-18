@@ -1,0 +1,5 @@
+English trained data (eng.traineddata, 4.0.0_best_int) via @tesseract.js-data/eng 1.0.0
+https://github.com/naptha/tessdata — originally from https://github.com/tesseract-ocr/tessdata
+
+The tessdata files are licensed under the Apache License, Version 2.0 (Copyright Google LLC / Tesseract contributors).
+See tesseract.js-core.txt in this folder for the full Apache-2.0 license text.

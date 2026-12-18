@@ -1,0 +1,400 @@
+/* PDF optimize & security: compress, grayscale, repair, OCR, flatten, compare, protect, unlock */
+(() => {
+  const { h, ic, $, $$ } = AT;
+  const PDF = '.pdf,application/pdf';
+  const bytesOf = f => f.arrayBuffer().then(b => new Uint8Array(b));
+  const base = f => AT.baseName(f.name);
+  const pdfBlob = b => new Blob([b], { type: 'application/pdf' });
+
+  /** Re-render every page as an image into a new PDF (used by extreme compression, grayscale, flatten-all, repair fallback). */
+  async function rasterize(bytes, { dpi = 150, q = 0.75, mode = 'color', pages, prog, label = 'Rendering' } = {}) {
+    const js = await AT.openPdf(bytes); const out = await AT.newPdf(); const n = js.numPages;
+    const list = pages || Array.from({ length: n }, (_, i) => i + 1);
+    for (let i = 1; i <= n; i++) {
+      prog && prog.set((i - 1) / n, `${label} page ${i} of ${n}…`);
+      const page = await js.getPage(i); const vp = page.getViewport({ scale: 1 });
+      if (!list.includes(i)) continue;
+      const c = await AT.renderPage(js, i, { scale: dpi / 72 });
+      if (mode !== 'color') toGray(c, mode === 'bw');
+      const png = mode === 'bw';
+      const blob = await AT.toBlob(c, png ? 'image/png' : 'image/jpeg', q);
+      const buf = new Uint8Array(await blob.arrayBuffer());
+      const img = png ? await out.embedPng(buf) : await out.embedJpg(buf);
+      const p = out.addPage([vp.width, vp.height]); p.drawImage(img, { x: 0, y: 0, width: vp.width, height: vp.height });
+      if (i % 3 === 0) await AT.tick();
+    }
+    js.destroy();
+    return out;
+  }
+  function toGray(c, bw, threshold = 160) {
+    const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+    for (let i = 0; i < a.length; i += 4) { let g = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; if (bw) g = g > threshold ? 255 : 0; a[i] = a[i + 1] = a[i + 2] = g; }
+    x.putImageData(d, 0, 0);
+  }
+
+  // =========================================================== COMPRESS
+  AT.tool('compress-pdf', root => AT.fileTool(root, {
+    accept: PDF, label: 'PDF files', thumbs: 'pdf', action: 'Compress PDF', actionIcon: 'minimize-2', zipName: 'compressed-pdfs.zip',
+    fields: [
+      { n: 'level', t: 'seg', l: 'Compression level', v: 'rec', w: 1, o: [['basic', 'Basic · lossless'], ['rec', 'Recommended'], ['strong', 'Strong'], ['extreme', 'Extreme']] },
+      { n: 'gray', t: 'check', l: 'Convert images to grayscale', v: false, show: v => v.level !== 'basic' },
+      { n: 'meta', t: 'check', l: 'Remove metadata', v: true },
+    ],
+    note: `${ic('info')} <b>Recommended</b> keeps text sharp and only recompresses images. <b>Extreme</b> turns pages into images for the smallest size (text is no longer selectable).`,
+    async run(items, o, prog) {
+      const res = [];
+      for (const [k, it] of items.entries()) {
+        const step = (p, t) => prog.set((k + p) / items.length, `${it.file.name}: ${t}`);
+        const orig = await bytesOf(it.file); let outBytes;
+        if (o.level === 'extreme') {
+          const d = await rasterize(orig, { dpi: 96, q: 0.55, mode: o.gray ? 'gray' : 'color', prog: { set: (p, t) => step(p * 0.8, t) }, label: 'Compressing' });
+          outBytes = await d.save({ useObjectStreams: true });
+        } else {
+          let cur = orig;
+          if (o.level !== 'basic' || o.meta) {
+            const doc = await AT.pdfLib(orig);
+            if (o.level !== 'basic') {
+              const cfg = o.level === 'strong' ? { maxDim: 1100, q: 0.55 } : { maxDim: 1700, q: 0.72 };
+              await recompressImages(doc, { ...cfg, gray: o.gray }, (p, t) => step(p * 0.8, t));
+            }
+            if (o.meta) stripMeta(doc);
+            cur = await doc.save({ useObjectStreams: true });
+          }
+          step(0.85, 'optimizing structure…');
+          try { const q = await AT.qpdf(cur, ['--object-streams=generate', '--compress-streams=y', '--recompress-flate', '--compression-level=9', '--remove-unreferenced-resources=yes', 'IN', 'OUT']); if (q.length < cur.length) cur = q; } catch (e) { console.warn('qpdf pass skipped', e); }
+          outBytes = cur;
+        }
+        const better = outBytes.length < orig.length;
+        res.push({ name: base(it.file) + '-compressed.pdf', blob: pdfBlob(better ? outBytes : orig), orig: orig.length, note: better ? '' : 'already optimized — original kept' });
+      }
+      return res;
+    },
+  }));
+
+  function stripMeta(doc) {
+    const { PDFName } = PDFLib;
+    try { const info = doc.getInfoDict(); for (const k of info.keys()) info.delete(k); } catch { /* */ }
+    try { doc.catalog.delete(PDFName.of('Metadata')); } catch { /* */ }
+  }
+
+  /** Recompress embedded images (JPEG + 8-bit Flate) to JPEG at a capped size. Text & vectors untouched. */
+  async function recompressImages(doc, { maxDim, q, gray }, onProg) {
+    const { PDFName, PDFRawStream, PDFArray, PDFNumber, PDFDict, PDFBool } = PDFLib;
+    const ctx = doc.context, N = n => PDFName.of(n);
+    const imgs = ctx.enumerateIndirectObjects().filter(([, o]) => o instanceof PDFRawStream && String(o.dict.get(N('Subtype'))) === '/Image');
+    let done = 0;
+    for (const [ref, obj] of imgs) {
+      onProg(done++ / imgs.length, `optimizing image ${done} of ${imgs.length}…`);
+      try {
+        const d = obj.dict, look = k => d.lookup(N(k));
+        const w = look('Width')?.asNumber?.(), hgt = look('Height')?.asNumber?.();
+        if (!w || !hgt || w * hgt < 40000 || w * hgt > 40e6) continue;
+        if (look('ImageMask') instanceof PDFBool && look('ImageMask').asBoolean()) continue;
+        if (look('Decode') || look('Mask')) continue;
+        if ((look('BitsPerComponent')?.asNumber?.() ?? 8) !== 8) continue;
+        let filter = look('Filter'); if (filter instanceof PDFArray) { if (filter.size() !== 1) continue; filter = filter.lookup(0); }
+        filter = String(filter || '');
+        const comps = colorComps(look('ColorSpace'), ctx); if (!comps) continue;
+        const s = Math.min(1, maxDim / Math.max(w, hgt)); const tw = Math.max(1, Math.round(w * s)), th = Math.max(1, Math.round(hgt * s));
+        let canvas;
+        if (filter === '/DCTDecode') {
+          if (comps === 4) continue;
+          const bmp = await createImageBitmap(new Blob([obj.contents], { type: 'image/jpeg' }), { resizeWidth: tw, resizeHeight: th, resizeQuality: 'high' });
+          canvas = AT.canvas(tw, th); canvas.getContext('2d').drawImage(bmp, 0, 0); bmp.close?.();
+        } else if (filter === '/FlateDecode') {
+          await AT.load('pako');
+          let raw = window.pako.inflate(obj.contents);
+          const parms = look('DecodeParms'); const pred = parms instanceof PDFDict ? parms.lookup(N('Predictor'))?.asNumber?.() || 1 : 1;
+          if (pred >= 10) raw = unpredict(raw, comps, w); else if (pred !== 1) continue;
+          if (raw.length < w * hgt * comps) continue;
+          const full = AT.canvas(w, hgt), fx = full.getContext('2d'), id = fx.createImageData(w, hgt), px = id.data;
+          for (let i = 0, j = 0; i < w * hgt; i++, j += comps) {
+            let r, g, b;
+            if (comps === 1) r = g = b = raw[j];
+            else if (comps === 3) { r = raw[j]; g = raw[j + 1]; b = raw[j + 2]; }
+            else { const k = raw[j + 3] / 255; r = 255 * (1 - raw[j] / 255) * (1 - k); g = 255 * (1 - raw[j + 1] / 255) * (1 - k); b = 255 * (1 - raw[j + 2] / 255) * (1 - k); }
+            px[i * 4] = r; px[i * 4 + 1] = g; px[i * 4 + 2] = b; px[i * 4 + 3] = 255;
+          }
+          fx.putImageData(id, 0, 0);
+          canvas = s < 1 ? AT.scaleImage(full, tw, th) : full;
+        } else continue;
+        if (gray) toGray(canvas, false);
+        const jpg = new Uint8Array(await (await AT.toBlob(canvas, 'image/jpeg', q)).arrayBuffer());
+        if (jpg.length >= obj.contents.length * 0.9) continue;
+        const nd = d.clone(ctx);
+        nd.set(N('Filter'), N('DCTDecode')); nd.set(N('ColorSpace'), N('DeviceRGB')); nd.set(N('BitsPerComponent'), PDFNumber.of(8));
+        nd.set(N('Width'), PDFNumber.of(canvas.width)); nd.set(N('Height'), PDFNumber.of(canvas.height));
+        nd.delete(N('DecodeParms')); nd.delete(N('Length'));
+        ctx.assign(ref, PDFRawStream.of(nd, jpg));
+      } catch (e) { console.warn('image skipped', e); }
+      if (done % 4 === 0) await AT.tick();
+    }
+  }
+  function colorComps(cs, ctx) {
+    const { PDFArray, PDFName } = PDFLib;
+    if (!cs) return 0;
+    const name = String(cs instanceof PDFArray ? cs.lookup(0) : cs);
+    if (name === '/DeviceRGB' || name === '/CalRGB') return 3;
+    if (name === '/DeviceGray' || name === '/CalGray') return 1;
+    if (name === '/DeviceCMYK') return 4;
+    if (name === '/ICCBased' && cs instanceof PDFArray) { const st = cs.lookup(1); const n = st?.dict?.lookup(PDFName.of('N'))?.asNumber?.(); return n === 1 || n === 3 || n === 4 ? n : 0; }
+    return 0;
+  }
+  function unpredict(data, colors, columns) {
+    const bpp = colors, rl = colors * columns, rows = Math.floor(data.length / (rl + 1));
+    const out = new Uint8Array(rows * rl); let prev = new Uint8Array(rl);
+    for (let r = 0; r < rows; r++) {
+      const f = data[r * (rl + 1)], row = data.subarray(r * (rl + 1) + 1, (r + 1) * (rl + 1)), cur = out.subarray(r * rl, (r + 1) * rl);
+      for (let i = 0; i < rl; i++) {
+        const a = i >= bpp ? cur[i - bpp] : 0, b = prev[i], c = i >= bpp ? prev[i - bpp] : 0;
+        let v = row[i];
+        if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1;
+        else if (f === 4) { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+        cur[i] = v & 255;
+      }
+      prev = cur;
+    }
+    return out;
+  }
+
+  // =========================================================== GRAYSCALE
+  AT.tool('grayscale-pdf', root => AT.fileTool(root, {
+    accept: PDF, label: 'PDF files', thumbs: 'pdf', action: 'Convert to grayscale', actionIcon: 'contrast',
+    fields: [
+      { n: 'mode', t: 'seg', l: 'Color mode', v: 'gray', o: [['gray', 'Grayscale'], ['bw', 'Black & white']] },
+      { n: 'dpi', t: 'select', l: 'Quality', v: '150', o: [['100', 'Small file (100 DPI)'], ['150', 'Balanced (150 DPI)'], ['200', 'High (200 DPI)'], ['300', 'Print (300 DPI)']] },
+    ],
+    note: `${ic('info')} Pages are re-rendered in grayscale, so the output is image-based.`,
+    async run(items, o, prog) {
+      const res = [];
+      for (const [k, it] of items.entries()) {
+        const doc = await rasterize(await bytesOf(it.file), { dpi: +o.dpi, q: 0.8, mode: o.mode, prog: { set: (p, t) => prog.set((k + p) / items.length, t) }, label: 'Converting' });
+        res.push({ name: `${base(it.file)}-${o.mode === 'bw' ? 'bw' : 'grayscale'}.pdf`, blob: await AT.savePdf(doc) });
+      }
+      return res;
+    },
+  }));
+
+  // =========================================================== REPAIR
+  AT.tool('repair-pdf', root => AT.fileTool(root, {
+    accept: PDF, label: 'PDF files', action: 'Repair PDF', actionIcon: 'wrench',
+    async run(items, o, prog) {
+      const res = [];
+      for (const [k, it] of items.entries()) {
+        prog.set(k / items.length, `Repairing ${it.file.name}…`);
+        const bytes = await bytesOf(it.file); let out, how;
+        try { out = await AT.qpdf(bytes, ['IN', 'OUT']); how = 'structure rebuilt'; } catch (e) { console.warn('qpdf', e); }
+        if (!out) {
+          try { await AT.load('pdflib'); const d = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true, throwOnInvalidObject: false, updateMetadata: false }); if (!d.getPageCount()) throw new Error('no pages'); out = await d.save(); how = 'objects recovered'; } catch (e) { console.warn('pdf-lib', e); }
+        }
+        if (!out) {
+          try { out = await (await rasterize(bytes, { dpi: 150, prog })).save(); how = 'pages re-rendered'; } catch (e) { console.warn('render', e); }
+        }
+        if (!out) throw new AT.UserError(`“${it.file.name}” is too damaged to recover — no readable pages were found.`);
+        res.push({ name: base(it.file) + '-repaired.pdf', blob: pdfBlob(out), note: how });
+      }
+      return res;
+    },
+  }));
+
+  // =========================================================== OCR
+  AT.tool('ocr-pdf', root => AT.fileTool(root, {
+    accept: PDF, label: 'a PDF file', multiple: false, thumbs: 'pdf', action: 'Run OCR', actionIcon: 'scan-text',
+    fields: [
+      { n: 'lang', t: 'select', l: 'Document language', v: 'eng', o: AT.OCR_LANGS },
+      { n: 'lang2', t: 'select', l: 'Second language (optional)', v: '', o: [['', 'None'], ...AT.OCR_LANGS] },
+      { n: 'dpi', t: 'select', l: 'Accuracy', v: '200', o: [['150', 'Fast'], ['200', 'Balanced'], ['300', 'Best (slower)']] },
+      { n: 'pages', t: 'text', l: 'Pages', v: '', ph: 'all' },
+      { n: 'skip', t: 'check', l: 'Skip pages that already have text', v: true },
+      { n: 'txt', t: 'check', l: 'Also download recognized text (.txt)', v: false },
+    ],
+    note: `${ic('info')} OCR runs on your device. The first run downloads the OCR engine (~4 MB); other languages download their data when chosen.`,
+    async run([it], o, prog) {
+      const bytes = await bytesOf(it.file);
+      const js = await AT.openPdf(bytes); const doc = await AT.pdfLib(bytes);
+      const pages = AT.parsePages(o.pages, js.numPages);
+      const lang = [o.lang, o.lang2].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join('+');
+      let cur = 0;
+      prog.set(0, 'Loading OCR engine…');
+      const worker = await AT.ocrWorker(lang, m => { if (m.status === 'recognizing text') prog.set((cur + m.progress) / pages.length, `Reading page ${pages[cur]} (${cur + 1}/${pages.length})…`); else if (m.status) prog.set(null, m.status.replace(/^\w/, c => c.toUpperCase()) + '…'); });
+      let text = '', done = 0;
+      try {
+        for (const [k, n] of pages.entries()) {
+          cur = k;
+          const pg = await js.getPage(n);
+          if (o.skip) { const tc = await pg.getTextContent(); if (tc.items.filter(i => i.str.trim()).length > 5) { text += `\n\n--- Page ${n} ---\n` + tc.items.map(i => i.str + (i.hasEOL ? '\n' : ' ')).join(''); continue; } }
+          const c = await AT.renderPage(js, n, { scale: +o.dpi / 72 });
+          const { data } = await worker.recognize(c, { pdfTitle: it.file.name, pdfTextOnly: true }, { pdf: true, text: true });
+          text += `\n\n--- Page ${n} ---\n` + (data.text || '');
+          const [emb] = await doc.embedPdf(new Uint8Array(data.pdf));
+          const page = doc.getPage(n - 1), box = page.getCropBox(), rot = page.getRotation().angle % 360;
+          drawOver(page, emb, rot, box);
+          done++;
+        }
+      } finally { await worker.terminate(); js.destroy(); }
+      prog.set(1, 'Saving searchable PDF…');
+      const out = [{ name: base(it.file) + '-ocr.pdf', blob: await AT.savePdf(doc), note: `${done} page${done === 1 ? '' : 's'} recognized` }];
+      if (o.txt) out.push({ name: base(it.file) + '-ocr.txt', blob: new Blob([text.trim()], { type: 'text/plain;charset=utf-8' }) });
+      return out;
+    },
+  }));
+  /** Overlay a display-oriented layer onto a (possibly rotated) page so it lines up after the viewer applies /Rotate. */
+  function drawOver(page, emb, rot, box) {
+    const { degrees } = PDFLib; const W = box.width, H = box.height;
+    const r = (360 - rot) % 360; // counter-rotate
+    const side = r % 180 !== 0; const sx = (side ? H : W) / emb.width, sy = (side ? W : H) / emb.height;
+    const o = { xScale: sx, yScale: sy };
+    if (r === 0) Object.assign(o, { x: box.x, y: box.y });
+    else if (r === 90) Object.assign(o, { x: box.x, y: box.y + H, rotate: degrees(-90) });
+    else if (r === 180) Object.assign(o, { x: box.x + W, y: box.y + H, rotate: degrees(180) });
+    else Object.assign(o, { x: box.x + W, y: box.y, rotate: degrees(90) });
+    page.drawPage(emb, o);
+  }
+
+  // =========================================================== FLATTEN
+  AT.tool('flatten-pdf', root => AT.fileTool(root, {
+    accept: PDF, label: 'PDF files', thumbs: 'pdf', action: 'Flatten PDF', actionIcon: 'layers',
+    fields: [
+      { n: 'mode', t: 'seg', l: 'What to flatten', v: 'forms', w: 1, o: [['forms', 'Form fields (keeps text selectable)'], ['all', 'Everything (image-based)']] },
+      { n: 'dpi', t: 'select', l: 'Quality', v: '200', o: [['150', '150 DPI'], ['200', '200 DPI'], ['300', '300 DPI']], show: v => v.mode === 'all' },
+    ],
+    async run(items, o, prog) {
+      const res = [];
+      for (const [k, it] of items.entries()) {
+        prog.set(k / items.length, `Flattening ${it.file.name}…`);
+        const bytes = await bytesOf(it.file); let doc, note = '';
+        if (o.mode === 'all') doc = await rasterize(bytes, { dpi: +o.dpi, q: 0.85, prog: { set: (p, t) => prog.set((k + p) / items.length, t) }, label: 'Flattening' });
+        else {
+          doc = await AT.pdfLib(bytes); const form = doc.getForm(); const n = form.getFields().length;
+          if (!n) note = 'no form fields found';
+          else {
+            try { form.updateFieldAppearances(await doc.embedFont(PDFLib.StandardFonts.Helvetica)); } catch { /* keep existing appearances */ }
+            form.flatten({ updateFieldAppearances: false }); note = `${n} field${n === 1 ? '' : 's'} flattened`;
+          }
+        }
+        res.push({ name: base(it.file) + '-flattened.pdf', blob: await AT.savePdf(doc), note });
+      }
+      return res;
+    },
+  }));
+
+  // =========================================================== COMPARE
+  AT.tool('compare-pdf', root => {
+    const slots = [null, null];
+    const pick = i => {
+      const lab = h('div', { class: 'fname', text: 'No file chosen' });
+      const dz = AT.dropzone({ accept: PDF, multiple: false, label: i ? 'the new version' : 'the original PDF', button: i ? 'Choose new PDF' : 'Choose original PDF', hint: i ? 'Version B' : 'Version A', onFiles: ([f]) => { slots[i] = f; lab.textContent = f.name; dz.el.classList.add('compact'); ready(); } });
+      return h('div', null, h('p', { class: 'lbl' }, i ? 'B · Changed version' : 'A · Original'), dz.el, lab);
+    };
+    const go = h('button', { class: 'btn btn-p btn-lg', type: 'button', disabled: true, html: ic('git-compare') + ' Compare PDFs' });
+    const work = h('div');
+    root.append(h('div', { class: 'cmp' }, pick(0), pick(1)), h('div', { class: 'actbar' }, go), work);
+    const ready = () => { go.disabled = !(slots[0] && slots[1]); };
+    go.addEventListener('click', async () => {
+      work.replaceChildren(); go.disabled = true; const prog = AT.progress(work);
+      try {
+        await AT.load('diff');
+        const [A, B] = await Promise.all(slots.map(async f => AT.openPdf(await bytesOf(f))));
+        prog.set(0.2, 'Extracting text…');
+        const [ta, tb] = await Promise.all([A, B].map(allText));
+        const parts = window.Diff.diffWordsWithSpace(ta, tb);
+        let add = 0, del = 0; parts.forEach(p => { const n = p.value.trim().split(/\s+/).filter(Boolean).length; if (p.added) add += n; else if (p.removed) del += n; });
+        prog.done();
+        const left = h('div', { class: 'diffbox' }), right = h('div', { class: 'diffbox' });
+        for (const p of parts) {
+          if (!p.added) left.append(p.removed ? h('del', { class: 'del' }, p.value) : document.createTextNode(p.value));
+          if (!p.removed) right.append(p.added ? h('ins', { class: 'add' }, p.value) : document.createTextNode(p.value));
+        }
+        const tabs = h('div', { class: 'tabs' }); const textView = h('div', null, h('div', { class: 'cmp' }, h('div', null, h('p', { class: 'lbl' }, 'A · ' + slots[0].name), left), h('div', null, h('p', { class: 'lbl' }, 'B · ' + slots[1].name), right)));
+        const visView = h('div', { hidden: true });
+        const t1 = h('button', { class: 'on', type: 'button', onclick: () => sw(0) }, 'Text differences'), t2 = h('button', { type: 'button', onclick: () => sw(1) }, 'Visual differences');
+        tabs.append(t1, t2);
+        const sw = i => { t1.classList.toggle('on', !i); t2.classList.toggle('on', !!i); textView.hidden = !!i; visView.hidden = !i; if (i && !visView.childElementCount) visual(A, B, visView); };
+        work.append(h('div', { class: 'stats' },
+          h('div', { class: 'stat' }, h('b', null, `${A.numPages} / ${B.numPages}`), h('span', null, 'Pages (A / B)')),
+          h('div', { class: 'stat hl' }, h('b', { style: { color: 'var(--ok)' } }, '+' + add), h('span', null, 'Words added')),
+          h('div', { class: 'stat hl' }, h('b', { style: { color: 'var(--err)' } }, '−' + del), h('span', null, 'Words removed')),
+          h('div', { class: 'stat' }, h('b', null, add + del ? 'Changed' : 'Identical'), h('span', null, 'Text result'))), tabs, textView, visView);
+        AT.track();
+      } catch (e) { prog.done(); AT.showError(work, e); } finally { ready(); }
+    });
+    async function allText(pdf) {
+      let s = '';
+      for (let i = 1; i <= pdf.numPages; i++) { const tc = await (await pdf.getPage(i)).getTextContent(); s += tc.items.map(x => x.str + (x.hasEOL ? '\n' : '')).join(' ').replace(/ +/g, ' ') + '\n\n'; }
+      return s;
+    }
+    async function visual(A, B, box) {
+      const n = Math.max(A.numPages, B.numPages); let i = 1;
+      const cv = h('canvas', { style: { maxWidth: '100%' } }), info = h('span', { class: 'muted' });
+      const prev = h('button', { class: 'btn btn-s', type: 'button', html: ic('chevron-left'), 'aria-label': 'Previous page', onclick: () => { if (i > 1) { i--; draw(); } } });
+      const next = h('button', { class: 'btn btn-s', type: 'button', html: ic('chevron-right'), 'aria-label': 'Next page', onclick: () => { if (i < n) { i++; draw(); } } });
+      box.append(h('div', { class: 'pager' }, prev, info, next), h('p', { class: 'note' }, 'Changed pixels are shown in red on top of version B.'), h('div', { class: 'stage' }, cv));
+      async function draw() {
+        info.textContent = `Page ${i} of ${n} …`;
+        const W = 900;
+        const ca = i <= A.numPages ? await AT.renderPage(A, i, { width: W }) : AT.canvas(W, W * 1.414);
+        const cb = i <= B.numPages ? await AT.renderPage(B, i, { width: W }) : AT.canvas(W, W * 1.414);
+        const w = Math.max(ca.width, cb.width), hh = Math.max(ca.height, cb.height);
+        const get = c => { const t = AT.canvas(w, hh), x = t.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, hh); x.drawImage(c, 0, 0); return x.getImageData(0, 0, w, hh); };
+        const da = get(ca), db = get(cb), out = new ImageData(w, hh); let changed = 0;
+        for (let p = 0; p < da.data.length; p += 4) {
+          const diff = Math.abs(da.data[p] - db.data[p]) + Math.abs(da.data[p + 1] - db.data[p + 1]) + Math.abs(da.data[p + 2] - db.data[p + 2]);
+          const g = 0.3 * db.data[p] + 0.59 * db.data[p + 1] + 0.11 * db.data[p + 2];
+          if (diff > 60) { out.data[p] = 230; out.data[p + 1] = 30; out.data[p + 2] = 50; changed++; } else { out.data[p] = out.data[p + 1] = out.data[p + 2] = 160 + g * 0.37; }
+          out.data[p + 3] = 255;
+        }
+        cv.width = w; cv.height = hh; cv.getContext('2d').putImageData(out, 0, 0);
+        info.textContent = `Page ${i} of ${n} · ${(changed / (w * hh) * 100).toFixed(2)}% changed`;
+      }
+      draw();
+    }
+  });
+
+  // =========================================================== PROTECT
+  AT.tool('protect-pdf', root => AT.fileTool(root, {
+    accept: PDF, label: 'PDF files', action: 'Protect PDF', actionIcon: 'lock',
+    fields: [
+      { n: 'pw', t: 'password', l: 'Password to open the PDF', v: '', ph: 'Enter a strong password' },
+      { n: 'pw2', t: 'password', l: 'Repeat password', v: '' },
+      { n: 'owner', t: 'password', l: 'Permissions password (optional)', v: '', ph: 'Random if empty', hint: 'Needed to change permissions later.' },
+      { n: 'print', t: 'check', l: 'Allow printing', v: true },
+      { n: 'copy', t: 'check', l: 'Allow copying text & images', v: true },
+      { n: 'modify', t: 'check', l: 'Allow editing', v: false },
+      { n: 'annot', t: 'check', l: 'Allow comments & form filling', v: true },
+    ],
+    note: `${ic('shield-check')} Uses AES-256 encryption — the strongest standard PDF encryption. Keep your password safe: it cannot be recovered.`,
+    async run(items, o, prog) {
+      if (!o.pw) throw new AT.UserError('Please enter a password.');
+      if (o.pw !== o.pw2) throw new AT.UserError('The two passwords do not match.');
+      const owner = o.owner || crypto.getRandomValues(new Uint32Array(4)).join('-');
+      const res = [];
+      for (const [k, it] of items.entries()) {
+        prog.set(k / items.length, `Encrypting ${it.file.name}…`);
+        let bytes = await bytesOf(it.file);
+        try { await AT.load('pdflib'); await PDFLib.PDFDocument.load(bytes, { updateMetadata: false }); } catch (e) { if (/encrypt/i.test(e.message)) bytes = await AT.decryptPdf(bytes); }
+        const out = await AT.qpdf(bytes, ['--encrypt', o.pw, owner, '256', `--print=${o.print ? 'full' : 'none'}`, `--extract=${o.copy ? 'y' : 'n'}`,
+          `--modify=${o.modify ? 'all' : o.annot ? 'annotate' : 'none'}`, `--annotate=${o.annot ? 'y' : 'n'}`, '--', 'IN', 'OUT']);
+        res.push({ name: base(it.file) + '-protected.pdf', blob: pdfBlob(out) });
+      }
+      return res;
+    },
+  }));
+
+  // =========================================================== UNLOCK
+  AT.tool('unlock-pdf', root => AT.fileTool(root, {
+    accept: PDF, label: 'PDF files', action: 'Unlock PDF', actionIcon: 'lock-open',
+    fields: [{ n: 'pw', t: 'password', l: 'PDF password (leave empty if it opens without one)', v: '', w: 1 }],
+    note: `${ic('info')} Removes the open password and printing/copying restrictions. Only unlock files you are allowed to access.`,
+    async run(items, o, prog) {
+      const res = [];
+      for (const [k, it] of items.entries()) {
+        prog.set(k / items.length, `Unlocking ${it.file.name}…`);
+        const bytes = await bytesOf(it.file); let out;
+        try { out = await AT.qpdf(bytes, o.pw ? ['--decrypt', '--password=' + o.pw, 'IN', 'OUT'] : ['--decrypt', 'IN', 'OUT']); }
+        catch { out = await AT.decryptPdf(bytes); }
+        res.push({ name: base(it.file) + '-unlocked.pdf', blob: pdfBlob(out) });
+      }
+      return res;
+    },
+  }));
+})();

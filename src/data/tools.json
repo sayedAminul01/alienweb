@@ -1,0 +1,4116 @@
+[
+ {
+  "slug": "merge-pdf",
+  "cat": "pdf",
+  "top": true,
+  "name": "Merge PDF",
+  "icon": "combine",
+  "kind": "file",
+  "script": "pdf-pages",
+  "appCat": "BusinessApplication",
+  "title": "Merge PDF Online Free – Combine PDF Files in Seconds",
+  "meta": "Combine multiple PDF files into one document in any order. Free, unlimited, no signup and no watermark — your files never leave your device.",
+  "lead": "Combine multiple PDF files into one document in any order. Free, unlimited, no signup and no watermark — your files never leave your device.",
+  "desc": "Combine multiple PDF files into one document in any order",
+  "k": "combine join append pdf together",
+  "about": "<p>Drop as many PDFs as you like, drag them into the right order and merge them into a single clean PDF. Pick page ranges from each file to merge only the pages you need. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Merge PDF” and download your result instantly."
+  ],
+  "faqs": [
+   {
+    "q": "Can I merge only some pages of each PDF?",
+    "a": "Yes. Type a page range such as 1-3,7 next to any file and only those pages are merged."
+   },
+   {
+    "q": "Is there a limit on the number of files?",
+    "a": "No. You can merge as many files as your device memory allows — there are no daily limits."
+   }
+  ],
+  "related": [
+   "split-pdf",
+   "remove-pdf-pages",
+   "extract-pdf-pages",
+   "organize-pdf",
+   "rotate-pdf",
+   "reverse-pdf",
+   "n-up-pdf",
+   "alternate-mix-pdf"
+  ]
+ },
+ {
+  "slug": "split-pdf",
+  "cat": "pdf",
+  "top": true,
+  "name": "Split PDF",
+  "icon": "scissors",
+  "kind": "file",
+  "script": "pdf-pages",
+  "appCat": "BusinessApplication",
+  "title": "Split PDF Online Free – Separate PDF Pages Instantly",
+  "meta": "Split a PDF by custom page ranges, every N pages or into single pages. Download as separate files in one ZIP. Free, fast and private.",
+  "lead": "Split a PDF by custom page ranges, every N pages or into single pages. Download as separate files in one ZIP. Free, fast and private.",
+  "desc": "Split a PDF by custom page ranges, every N pages or into single pages",
+  "k": "separate divide cut pdf pages burst",
+  "about": "<p>Split a large PDF into smaller documents: by custom ranges (e.g. 1-5, 6-10), into fixed chunks of N pages, or into one file per page. All parts download together in a single ZIP. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Split PDF” and download your result instantly."
+  ],
+  "faqs": [
+   {
+    "q": "How do I split every page into its own PDF?",
+    "a": "Choose “Every page” and click Split PDF. You get one PDF per page inside a ZIP file."
+   }
+  ],
+  "related": [
+   "merge-pdf",
+   "remove-pdf-pages",
+   "extract-pdf-pages",
+   "organize-pdf",
+   "rotate-pdf",
+   "reverse-pdf",
+   "n-up-pdf",
+   "alternate-mix-pdf"
+  ]
+ },
+ {
+  "slug": "remove-pdf-pages",
+  "cat": "pdf",
+  "name": "Remove PDF Pages",
+  "icon": "file-minus",
+  "kind": "file",
+  "script": "pdf-pages",
+  "appCat": "BusinessApplication",
+  "title": "Remove Pages from PDF Online Free – Delete PDF Pages",
+  "meta": "Delete unwanted pages from a PDF by clicking page thumbnails or typing ranges. Free, no signup, works on phone and desktop.",
+  "lead": "Delete unwanted pages from a PDF by clicking page thumbnails or typing ranges. Free, no signup, works on phone and desktop.",
+  "desc": "Delete unwanted pages from a PDF by clicking page thumbnails or typing ranges",
+  "k": "delete pages pdf erase drop",
+  "about": "<p>See every page as a thumbnail, tap the pages you do not want and download a new PDF without them. You can also type ranges like 2,5-8 for long documents. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Remove PDF Pages” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "merge-pdf",
+   "split-pdf",
+   "extract-pdf-pages",
+   "organize-pdf",
+   "rotate-pdf",
+   "reverse-pdf",
+   "n-up-pdf",
+   "alternate-mix-pdf"
+  ]
+ },
+ {
+  "slug": "extract-pdf-pages",
+  "cat": "pdf",
+  "name": "Extract PDF Pages",
+  "icon": "file-output",
+  "kind": "file",
+  "script": "pdf-pages",
+  "appCat": "BusinessApplication",
+  "title": "Extract Pages from PDF Online Free – Save Selected Pages",
+  "meta": "Select pages visually and extract them into a new PDF or separate files. Free online PDF page extractor with no limits.",
+  "lead": "Select pages visually and extract them into a new PDF or separate files. Free online PDF page extractor with no limits.",
+  "desc": "Select pages visually and extract them into a new PDF or separate files",
+  "k": "select save pages pdf pull out",
+  "about": "<p>Pick exactly the pages you need — with thumbnails or ranges — and save them as one new PDF, or as one file per page. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Extract PDF Pages” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages",
+   "organize-pdf",
+   "rotate-pdf",
+   "reverse-pdf",
+   "n-up-pdf",
+   "alternate-mix-pdf"
+  ]
+ },
+ {
+  "slug": "organize-pdf",
+  "cat": "pdf",
+  "top": true,
+  "name": "Organize PDF",
+  "icon": "layout-grid",
+  "kind": "file",
+  "script": "pdf-pages",
+  "appCat": "BusinessApplication",
+  "title": "Organize PDF Online Free – Reorder, Rotate & Delete Pages",
+  "meta": "Drag and drop PDF pages to reorder them, rotate or delete pages, insert blank pages and add more PDFs. Free visual PDF organizer.",
+  "lead": "Drag and drop PDF pages to reorder them, rotate or delete pages, insert blank pages and add more PDFs. Free visual PDF organizer.",
+  "desc": "Drag and drop PDF pages to reorder them, rotate or delete pages, insert blank pages and add more PDFs",
+  "k": "reorder rearrange sort move pages pdf",
+  "about": "<p>A visual page editor for PDFs: drag pages to reorder, rotate individual pages, delete pages, insert blank pages and append more files — then save one tidy PDF. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Organize PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages",
+   "extract-pdf-pages",
+   "rotate-pdf",
+   "reverse-pdf",
+   "n-up-pdf",
+   "alternate-mix-pdf"
+  ]
+ },
+ {
+  "slug": "rotate-pdf",
+  "cat": "pdf",
+  "name": "Rotate PDF",
+  "icon": "rotate-cw",
+  "kind": "file",
+  "script": "pdf-pages",
+  "appCat": "BusinessApplication",
+  "title": "Rotate PDF Online Free – Rotate All or Selected Pages",
+  "meta": "Rotate PDF pages 90°, 180° or 270°. Rotate every page at once or only the pages you choose, then save permanently. Free and private.",
+  "lead": "Rotate PDF pages 90°, 180° or 270°. Rotate every page at once or only the pages you choose, then save permanently. Free and private.",
+  "desc": "Rotate PDF pages 90°, 180° or 270°",
+  "k": "turn flip orientation landscape portrait pdf",
+  "about": "<p>Fix sideways or upside-down scans in seconds. Rotate the whole document or click individual pages to rotate them separately; the rotation is saved permanently. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Rotate PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages",
+   "extract-pdf-pages",
+   "organize-pdf",
+   "reverse-pdf",
+   "n-up-pdf",
+   "alternate-mix-pdf"
+  ]
+ },
+ {
+  "slug": "reverse-pdf",
+  "cat": "pdf",
+  "name": "Reverse PDF",
+  "icon": "arrow-down-up",
+  "kind": "file",
+  "script": "pdf-pages",
+  "appCat": "BusinessApplication",
+  "title": "Reverse PDF Page Order Online Free",
+  "meta": "Reverse the page order of any PDF with one click — perfect for scans fed back-to-front. Free, instant and private.",
+  "lead": "Reverse the page order of any PDF with one click — perfect for scans fed back-to-front. Free, instant and private.",
+  "desc": "Reverse the page order of any PDF with one click",
+  "k": "backwards invert order pages pdf",
+  "about": "<p>Scanned your document in the wrong order? Reverse all pages, or only a page range, with a single click. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Reverse PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages",
+   "extract-pdf-pages",
+   "organize-pdf",
+   "rotate-pdf",
+   "n-up-pdf",
+   "alternate-mix-pdf"
+  ]
+ },
+ {
+  "slug": "n-up-pdf",
+  "cat": "pdf",
+  "name": "N-up PDF",
+  "h1": "N-up PDF (Pages per Sheet)",
+  "navName": "N-up PDF (Pages per Sheet)",
+  "cardName": "N-up PDF (Pages per Sheet)",
+  "icon": "layout-panel-left",
+  "kind": "file",
+  "script": "pdf-pages",
+  "appCat": "BusinessApplication",
+  "title": "N-up PDF Online Free – Put 2, 4, 6 or 9 Pages per Sheet",
+  "meta": "Print-saving tool that places 2, 4, 6, 9 or 16 PDF pages on one sheet (A4 or Letter, portrait or landscape). Free and private.",
+  "lead": "Print-saving tool that places 2, 4, 6, 9 or 16 PDF pages on one sheet (A4 or Letter, portrait or landscape). Free and private.",
+  "desc": "Print-saving tool that places 2, 4, 6, 9 or 16 PDF pages on one sheet (A4 or Letter, portrait or landscape)",
+  "k": "multiple pages per sheet handout print booklet imposition",
+  "about": "<p>Save paper by putting several pages on each sheet. Choose the layout, paper size, orientation, margins and borders, then print or share the compact PDF. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “N-up PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages",
+   "extract-pdf-pages",
+   "organize-pdf",
+   "rotate-pdf",
+   "reverse-pdf",
+   "alternate-mix-pdf"
+  ]
+ },
+ {
+  "slug": "alternate-mix-pdf",
+  "cat": "pdf",
+  "name": "Alternate & Mix PDF",
+  "icon": "shuffle",
+  "kind": "file",
+  "script": "pdf-pages",
+  "appCat": "BusinessApplication",
+  "title": "Alternate & Mix PDF Pages Online Free – Interleave Scans",
+  "meta": "Interleave pages from two PDFs (odd and even scans) into one correctly ordered document. Optional reverse for back-side scans.",
+  "lead": "Interleave pages from two PDFs (odd and even scans) into one correctly ordered document. Optional reverse for back-side scans.",
+  "desc": "Interleave pages from two PDFs (odd and even scans) into one correctly ordered document",
+  "k": "interleave odd even duplex collate mix pdf",
+  "about": "<p>Scanned front sides and back sides separately? Mix the two PDFs page-by-page (1A, 1B, 2A, 2B…) and optionally reverse the second file so duplex scans come out in order. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Alternate & Mix PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages",
+   "extract-pdf-pages",
+   "organize-pdf",
+   "rotate-pdf",
+   "reverse-pdf",
+   "n-up-pdf"
+  ]
+ },
+ {
+  "slug": "resize-pdf",
+  "cat": "pdf",
+  "name": "Resize PDF Pages",
+  "icon": "scaling",
+  "kind": "file",
+  "script": "pdf-pages",
+  "appCat": "BusinessApplication",
+  "title": "Resize PDF Pages Online Free – Change Page Size to A4, Letter",
+  "meta": "Change PDF page size to A4, Letter, Legal, A3, A5 or a custom size. Content is scaled to fit and centered. Free and private.",
+  "lead": "Change PDF page size to A4, Letter, Legal, A3, A5 or a custom size. Content is scaled to fit and centered. Free and private.",
+  "desc": "Change PDF page size to A4, Letter, Legal, A3, A5 or a custom size",
+  "k": "page size a4 letter scale fit pdf",
+  "about": "<p>Make every page the same paper size for printing or submissions. Content is scaled proportionally and centered, with optional margins. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Resize PDF Pages” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages",
+   "extract-pdf-pages",
+   "organize-pdf",
+   "rotate-pdf",
+   "reverse-pdf",
+   "n-up-pdf"
+  ]
+ },
+ {
+  "slug": "compress-pdf",
+  "cat": "pdf",
+  "top": true,
+  "name": "Compress PDF",
+  "icon": "minimize-2",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "title": "Compress PDF Online Free – Reduce PDF File Size",
+  "meta": "Reduce PDF file size while keeping text sharp. Three compression levels, batch support, before/after size report. Free and private.",
+  "lead": "Reduce PDF file size while keeping text sharp. Three compression levels, batch support, before/after size report. Free and private.",
+  "desc": "Reduce PDF file size while keeping text sharp",
+  "k": "reduce shrink smaller size optimize pdf",
+  "about": "<p>Shrink PDFs for email and upload forms. “Recommended” recompresses only the images so your text stays crisp and searchable; “Extreme” converts pages to optimized images for the smallest possible file. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Compress PDF” and download your result instantly."
+  ],
+  "faqs": [
+   {
+    "q": "Will compression make my text blurry?",
+    "a": "No — the Basic and Recommended levels keep text and vector graphics untouched and only recompress images. Only the Extreme level converts pages to images."
+   },
+   {
+    "q": "Can I compress several PDFs at once?",
+    "a": "Yes. Drop multiple files and they are compressed in one go; download them individually or as a ZIP."
+   }
+  ],
+  "related": [
+   "grayscale-pdf",
+   "repair-pdf",
+   "ocr-pdf",
+   "flatten-pdf",
+   "compare-pdf",
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages"
+  ]
+ },
+ {
+  "slug": "grayscale-pdf",
+  "cat": "pdf",
+  "name": "Grayscale PDF",
+  "icon": "contrast",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "title": "Convert PDF to Grayscale Online Free – Black & White PDF",
+  "meta": "Convert a color PDF to grayscale or black & white to save printer ink and reduce size. Free online tool, no upload.",
+  "lead": "Convert a color PDF to grayscale or black & white to save printer ink and reduce size. Free online tool, no upload.",
+  "desc": "Convert a color PDF to grayscale or black & white to save printer ink and reduce size",
+  "k": "black white monochrome gray pdf print",
+  "about": "<p>Turn colorful PDFs into grayscale or high-contrast black &amp; white — ideal for printing and archiving. Choose the output quality to balance clarity and size. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Grayscale PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "compress-pdf",
+   "repair-pdf",
+   "ocr-pdf",
+   "flatten-pdf",
+   "compare-pdf",
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages"
+  ]
+ },
+ {
+  "slug": "repair-pdf",
+  "cat": "pdf",
+  "name": "Repair PDF",
+  "icon": "wrench",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "title": "Repair PDF Online Free – Fix Corrupted or Damaged PDF",
+  "meta": "Fix damaged, corrupted or unreadable PDF files by rebuilding their internal structure. Free PDF repair tool that runs in your browser.",
+  "lead": "Fix damaged, corrupted or unreadable PDF files by rebuilding their internal structure. Free PDF repair tool that runs in your browser.",
+  "desc": "Fix damaged, corrupted or unreadable PDF files by rebuilding their internal structure",
+  "k": "fix broken corrupt damaged recover pdf",
+  "about": "<p>Rebuilds broken cross-reference tables and object streams using the proven qPDF engine. If the structure cannot be recovered, it falls back to re-rendering every readable page. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Repair PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "compress-pdf",
+   "grayscale-pdf",
+   "ocr-pdf",
+   "flatten-pdf",
+   "compare-pdf",
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages"
+  ]
+ },
+ {
+  "slug": "ocr-pdf",
+  "cat": "pdf",
+  "top": true,
+  "name": "OCR PDF",
+  "icon": "scan-text",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "title": "OCR PDF Online Free – Make Scanned PDF Searchable",
+  "meta": "Turn scanned PDFs into searchable, selectable text with OCR. Supports 15+ languages. Free, private, runs in your browser.",
+  "lead": "Turn scanned PDFs into searchable, selectable text with OCR. Supports 15+ languages. Free, private, runs in your browser.",
+  "desc": "Turn scanned PDFs into searchable, selectable text with OCR",
+  "k": "searchable scanned text recognition pdf",
+  "about": "<p>Optical character recognition adds an invisible text layer to scanned pages so you can search, select and copy text — while the page keeps its original look. You can also export the recognized text. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “OCR PDF” and download your result instantly."
+  ],
+  "faqs": [
+   {
+    "q": "Which languages are supported?",
+    "a": "English is built in. Spanish, French, German, Portuguese, Italian, Hindi, Arabic, Russian, Chinese, Japanese and more download automatically when selected."
+   }
+  ],
+  "related": [
+   "compress-pdf",
+   "grayscale-pdf",
+   "repair-pdf",
+   "flatten-pdf",
+   "compare-pdf",
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages"
+  ]
+ },
+ {
+  "slug": "flatten-pdf",
+  "cat": "pdf",
+  "name": "Flatten PDF",
+  "icon": "layers",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "title": "Flatten PDF Online Free – Flatten Forms & Annotations",
+  "meta": "Flatten fillable PDF forms and annotations so they cannot be edited. Keep the filled values visible everywhere. Free and private.",
+  "lead": "Flatten fillable PDF forms and annotations so they cannot be edited. Keep the filled values visible everywhere. Free and private.",
+  "desc": "Flatten fillable PDF forms and annotations so they cannot be edited",
+  "k": "form fields lock annotations pdf",
+  "about": "<p>Locks the filled-in values of form fields into the page so they display identically in every viewer and cannot be changed. Optionally flatten everything (comments, stamps, signatures) into an image-based PDF. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Flatten PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "compress-pdf",
+   "grayscale-pdf",
+   "repair-pdf",
+   "ocr-pdf",
+   "compare-pdf",
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages"
+  ]
+ },
+ {
+  "slug": "compare-pdf",
+  "cat": "pdf",
+  "name": "Compare PDF",
+  "icon": "git-compare",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "title": "Compare PDF Files Online Free – Find Differences",
+  "meta": "Compare two PDF documents side by side: highlight changed text and visual differences page by page. Free, private PDF diff tool.",
+  "lead": "Compare two PDF documents side by side: highlight changed text and visual differences page by page. Free, private PDF diff tool.",
+  "desc": "Compare two PDF documents side by side",
+  "k": "diff difference versions changes pdf",
+  "about": "<p>Spot every change between two versions of a document. The text view highlights added and removed words; the visual view overlays pages and marks changed pixels in red. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Compare PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "compress-pdf",
+   "grayscale-pdf",
+   "repair-pdf",
+   "ocr-pdf",
+   "flatten-pdf",
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages"
+  ]
+ },
+ {
+  "slug": "jpg-to-pdf",
+  "cat": "pdf",
+  "top": true,
+  "name": "JPG to PDF",
+  "icon": "image-plus",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "JPG to PDF Converter Online Free – Images to PDF",
+  "meta": "Convert JPG, PNG, WebP, GIF, BMP and HEIC images to PDF. Set page size, orientation and margins; one PDF or one per image.",
+  "lead": "Convert JPG, PNG, WebP, GIF, BMP and HEIC images to PDF. Set page size, orientation and margins; one PDF or one per image.",
+  "desc": "Convert JPG, PNG, WebP, GIF, BMP and HEIC images to PDF",
+  "k": "image to pdf photo picture jpeg convert",
+  "about": "<p>Combine photos and scans into a PDF in seconds. Drag images into order, pick A4, Letter or “fit to image”, set margins and download one combined PDF or separate files. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your JPG files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “JPG to PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "png-to-pdf",
+   "word-to-pdf",
+   "excel-to-pdf",
+   "powerpoint-to-pdf",
+   "html-to-pdf",
+   "text-to-pdf",
+   "markdown-to-pdf",
+   "scan-to-pdf"
+  ]
+ },
+ {
+  "slug": "png-to-pdf",
+  "cat": "pdf",
+  "name": "PNG to PDF",
+  "icon": "file-image",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "PNG to PDF Converter Online Free – Keep Transparency Quality",
+  "meta": "Convert PNG images to a PDF document without quality loss. Batch convert, reorder and choose page size. Free and private.",
+  "lead": "Convert PNG images to a PDF document without quality loss. Batch convert, reorder and choose page size. Free and private.",
+  "desc": "Convert PNG images to a PDF document without quality loss",
+  "k": "screenshot image to pdf convert",
+  "about": "<p>Turn screenshots and PNG graphics into a crisp PDF — PNGs are embedded losslessly. Reorder files, choose a page size and merge them into one PDF. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PNG files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “PNG to PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "jpg-to-pdf",
+   "word-to-pdf",
+   "excel-to-pdf",
+   "powerpoint-to-pdf",
+   "html-to-pdf",
+   "text-to-pdf",
+   "markdown-to-pdf",
+   "scan-to-pdf"
+  ]
+ },
+ {
+  "slug": "word-to-pdf",
+  "cat": "pdf",
+  "top": true,
+  "name": "Word to PDF",
+  "icon": "file-type",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "Word to PDF Converter Online Free – DOCX to PDF",
+  "meta": "Convert Word documents (DOCX) to PDF online with headings, lists, tables and images preserved. Free, no signup, no upload.",
+  "lead": "Convert Word documents (DOCX) to PDF online with headings, lists, tables and images preserved. Free, no signup, no upload.",
+  "desc": "Convert Word documents (DOCX) to PDF online with headings, lists, tables and images preserved",
+  "k": "docx doc microsoft word convert pdf",
+  "about": "<p>Converts .docx files to PDF directly in your browser, keeping headings, bold/italic text, lists, tables and embedded images. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your Word files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Word to PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "jpg-to-pdf",
+   "png-to-pdf",
+   "excel-to-pdf",
+   "powerpoint-to-pdf",
+   "html-to-pdf",
+   "text-to-pdf",
+   "markdown-to-pdf",
+   "scan-to-pdf"
+  ]
+ },
+ {
+  "slug": "excel-to-pdf",
+  "cat": "pdf",
+  "name": "Excel to PDF",
+  "icon": "file-spreadsheet",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "Excel to PDF Converter Online Free – XLSX & CSV to PDF",
+  "meta": "Convert Excel spreadsheets (XLSX, XLS, CSV, ODS) to clean, printable PDF tables. Choose sheets and orientation. Free and private.",
+  "lead": "Convert Excel spreadsheets (XLSX, XLS, CSV, ODS) to clean, printable PDF tables. Choose sheets and orientation. Free and private.",
+  "desc": "Convert Excel spreadsheets (XLSX, XLS, CSV, ODS) to clean, printable PDF tables",
+  "k": "xlsx xls csv spreadsheet sheet convert pdf",
+  "about": "<p>Turns every sheet of a workbook into a neatly formatted PDF table with gridlines and headers. Landscape mode keeps wide tables readable. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your Excel files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Excel to PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "jpg-to-pdf",
+   "png-to-pdf",
+   "word-to-pdf",
+   "powerpoint-to-pdf",
+   "html-to-pdf",
+   "text-to-pdf",
+   "markdown-to-pdf",
+   "scan-to-pdf"
+  ]
+ },
+ {
+  "slug": "powerpoint-to-pdf",
+  "cat": "pdf",
+  "name": "PowerPoint to PDF",
+  "icon": "presentation",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "PowerPoint to PDF Converter Online Free – PPTX to PDF",
+  "meta": "Convert PowerPoint presentations (PPTX) to PDF with slide text, images and backgrounds. Free online converter, no upload.",
+  "lead": "Convert PowerPoint presentations (PPTX) to PDF with slide text, images and backgrounds. Free online converter, no upload.",
+  "desc": "Convert PowerPoint presentations (PPTX) to PDF with slide text, images and backgrounds",
+  "k": "pptx ppt slides presentation convert pdf",
+  "about": "<p>Renders each slide of a .pptx file — text boxes, pictures, shapes and background colors — into a PDF page. Best for text and image slides. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PowerPoint files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “PowerPoint to PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "jpg-to-pdf",
+   "png-to-pdf",
+   "word-to-pdf",
+   "excel-to-pdf",
+   "html-to-pdf",
+   "text-to-pdf",
+   "markdown-to-pdf",
+   "scan-to-pdf"
+  ]
+ },
+ {
+  "slug": "html-to-pdf",
+  "cat": "pdf",
+  "name": "HTML to PDF",
+  "icon": "code",
+  "kind": "instant",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "HTML to PDF Converter Online Free – Code or File to PDF",
+  "meta": "Paste HTML code or upload an .html file and convert it to a PDF with styles. Choose page size and margins. Free and private.",
+  "lead": "Paste HTML code or upload an .html file and convert it to a PDF with styles. Choose page size and margins. Free and private.",
+  "desc": "Paste HTML code or upload an .html file and convert it to a PDF with styles",
+  "k": "web page html code convert pdf",
+  "about": "<p>Paste HTML (with inline or embedded CSS) or open an .html file, preview the result and save it as a PDF. Scripts are removed for safety. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Paste your HTML code or open an .html file.",
+   "Check the live preview and choose page size and margins.",
+   "Click “Convert to PDF” and download the file."
+  ],
+  "faqs": [],
+  "related": [
+   "jpg-to-pdf",
+   "png-to-pdf",
+   "word-to-pdf",
+   "excel-to-pdf",
+   "powerpoint-to-pdf",
+   "text-to-pdf",
+   "markdown-to-pdf",
+   "scan-to-pdf"
+  ]
+ },
+ {
+  "slug": "text-to-pdf",
+  "cat": "pdf",
+  "name": "Text to PDF",
+  "icon": "file-text",
+  "kind": "instant",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "Text to PDF Converter Online Free – TXT to PDF",
+  "meta": "Convert plain text or .txt files to PDF with your choice of font, size, margins and page size. Free, instant and private.",
+  "lead": "Convert plain text or .txt files to PDF with your choice of font, size, margins and page size. Free, instant and private.",
+  "desc": "Convert plain text or .txt files to PDF with your choice of font, size, margins and page size",
+  "k": "txt notepad plain text convert pdf",
+  "about": "<p>Type, paste or open a .txt file and convert it to a clean, searchable PDF. Long lines wrap automatically and pages are added as needed. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Type or paste your text, or open a .txt file.",
+   "Choose font, size, page size and margins.",
+   "Click “Convert to PDF” and download it."
+  ],
+  "faqs": [],
+  "related": [
+   "jpg-to-pdf",
+   "png-to-pdf",
+   "word-to-pdf",
+   "excel-to-pdf",
+   "powerpoint-to-pdf",
+   "html-to-pdf",
+   "markdown-to-pdf",
+   "scan-to-pdf"
+  ]
+ },
+ {
+  "slug": "markdown-to-pdf",
+  "cat": "pdf",
+  "name": "Markdown to PDF",
+  "icon": "file-code",
+  "kind": "instant",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "Markdown to PDF Converter Online Free – MD to PDF",
+  "meta": "Convert Markdown (.md) to a beautifully styled PDF with headings, tables, code blocks and lists. Live preview. Free and private.",
+  "lead": "Convert Markdown (.md) to a beautifully styled PDF with headings, tables, code blocks and lists. Live preview. Free and private.",
+  "desc": "Convert Markdown (.md) to a beautifully styled PDF with headings, tables, code blocks and lists",
+  "k": "md readme markdown convert pdf",
+  "about": "<p>Write or paste Markdown, see a live preview and export a nicely typeset PDF — great for README files, notes and documentation. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Write or paste Markdown, or open a .md file.",
+   "Check the live preview on the right.",
+   "Click “Convert to PDF” to download a styled document."
+  ],
+  "faqs": [],
+  "related": [
+   "jpg-to-pdf",
+   "png-to-pdf",
+   "word-to-pdf",
+   "excel-to-pdf",
+   "powerpoint-to-pdf",
+   "html-to-pdf",
+   "text-to-pdf",
+   "scan-to-pdf"
+  ]
+ },
+ {
+  "slug": "scan-to-pdf",
+  "cat": "pdf",
+  "name": "Scan to PDF",
+  "icon": "camera",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "Scan to PDF Online Free – Phone Camera Document Scanner",
+  "meta": "Use your phone camera to scan documents into a PDF. Auto-enhance, black & white filter, rotate and reorder. Free, no app needed.",
+  "lead": "Use your phone camera to scan documents into a PDF. Auto-enhance, black & white filter, rotate and reorder. Free, no app needed.",
+  "desc": "Use your phone camera to scan documents into a PDF",
+  "k": "camera phone document scanner photo pdf",
+  "about": "<p>Snap pages with your phone camera (or upload photos), enhance them with document filters, reorder and save as one PDF — no app installation needed. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Tap “Scan with camera” to take a photo of each page, or upload existing photos.",
+   "Apply the Document or B&W filter, rotate and drag pages into order.",
+   "Tap “Create PDF” and download your scanned document."
+  ],
+  "faqs": [],
+  "related": [
+   "jpg-to-pdf",
+   "png-to-pdf",
+   "word-to-pdf",
+   "excel-to-pdf",
+   "powerpoint-to-pdf",
+   "html-to-pdf",
+   "text-to-pdf",
+   "markdown-to-pdf"
+  ]
+ },
+ {
+  "slug": "pdf-to-jpg",
+  "cat": "pdf",
+  "top": true,
+  "name": "PDF to JPG",
+  "icon": "image-down",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "PDF to JPG Converter Online Free – High Quality Images",
+  "meta": "Convert PDF pages to high-quality JPG images. Choose resolution up to 300 DPI and page ranges; download all as ZIP. Free.",
+  "lead": "Convert PDF pages to high-quality JPG images. Choose resolution up to 300 DPI and page ranges; download all as ZIP. Free.",
+  "desc": "Convert PDF pages to high-quality JPG images",
+  "k": "pdf to image jpeg picture convert",
+  "about": "<p>Render every page (or selected pages) of a PDF as sharp JPG images at the resolution you choose. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “PDF to JPG” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "pdf-to-png",
+   "pdf-to-word",
+   "pdf-to-excel",
+   "pdf-to-powerpoint",
+   "pdf-to-text",
+   "extract-images-from-pdf",
+   "merge-pdf",
+   "split-pdf"
+  ]
+ },
+ {
+  "slug": "pdf-to-png",
+  "cat": "pdf",
+  "name": "PDF to PNG",
+  "icon": "file-image",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "PDF to PNG Converter Online Free – Lossless Images",
+  "meta": "Convert PDF pages to lossless PNG images with optional transparent background. Choose DPI and pages. Free and private.",
+  "lead": "Convert PDF pages to lossless PNG images with optional transparent background. Choose DPI and pages. Free and private.",
+  "desc": "Convert PDF pages to lossless PNG images with optional transparent background",
+  "k": "pdf to image png convert transparent",
+  "about": "<p>Export PDF pages as crisp, lossless PNG files — ideal for slides, diagrams and documentation. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “PDF to PNG” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "pdf-to-jpg",
+   "pdf-to-word",
+   "pdf-to-excel",
+   "pdf-to-powerpoint",
+   "pdf-to-text",
+   "extract-images-from-pdf",
+   "merge-pdf",
+   "split-pdf"
+  ]
+ },
+ {
+  "slug": "pdf-to-word",
+  "cat": "pdf",
+  "top": true,
+  "name": "PDF to Word",
+  "icon": "file-type",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "PDF to Word Converter Online Free – Editable DOCX",
+  "meta": "Convert PDF to an editable Word document (DOCX). Keeps paragraphs, headings and bold text, or an exact-look image mode. Free.",
+  "lead": "Convert PDF to an editable Word document (DOCX). Keeps paragraphs, headings and bold text, or an exact-look image mode. Free.",
+  "desc": "Convert PDF to an editable Word document (DOCX)",
+  "k": "pdf to docx doc editable convert word",
+  "about": "<p>Extracts the text of your PDF into an editable .docx file with paragraphs, headings and font sizes. Choose “Exact layout” to place each page as an image instead. Scanned PDF? Run OCR PDF first. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “PDF to Word” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "pdf-to-jpg",
+   "pdf-to-png",
+   "pdf-to-excel",
+   "pdf-to-powerpoint",
+   "pdf-to-text",
+   "extract-images-from-pdf",
+   "merge-pdf",
+   "split-pdf"
+  ]
+ },
+ {
+  "slug": "pdf-to-excel",
+  "cat": "pdf",
+  "name": "PDF to Excel",
+  "icon": "sheet",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "PDF to Excel Converter Online Free – Extract Tables to XLSX",
+  "meta": "Extract tables from PDF into an Excel spreadsheet (XLSX) or CSV. Columns are detected automatically. Free and private.",
+  "lead": "Extract tables from PDF into an Excel spreadsheet (XLSX) or CSV. Columns are detected automatically. Free and private.",
+  "desc": "Extract tables from PDF into an Excel spreadsheet (XLSX) or CSV",
+  "k": "pdf to xlsx csv table spreadsheet convert",
+  "about": "<p>Detects rows and columns from the text positions in your PDF and writes them to an .xlsx workbook — one sheet per page, or everything in one sheet. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “PDF to Excel” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "pdf-to-jpg",
+   "pdf-to-png",
+   "pdf-to-word",
+   "pdf-to-powerpoint",
+   "pdf-to-text",
+   "extract-images-from-pdf",
+   "merge-pdf",
+   "split-pdf"
+  ]
+ },
+ {
+  "slug": "pdf-to-powerpoint",
+  "cat": "pdf",
+  "name": "PDF to PowerPoint",
+  "icon": "presentation",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "PDF to PowerPoint Converter Online Free – PDF to PPTX",
+  "meta": "Turn every PDF page into a PowerPoint slide (PPTX) in high quality. Present or edit around your pages. Free and private.",
+  "lead": "Turn every PDF page into a PowerPoint slide (PPTX) in high quality. Present or edit around your pages. Free and private.",
+  "desc": "Turn every PDF page into a PowerPoint slide (PPTX) in high quality",
+  "k": "pdf to pptx ppt slides presentation convert",
+  "about": "<p>Each page becomes a full-quality slide in a .pptx presentation that opens in PowerPoint, Google Slides and Keynote. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “PDF to PowerPoint” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "pdf-to-jpg",
+   "pdf-to-png",
+   "pdf-to-word",
+   "pdf-to-excel",
+   "pdf-to-text",
+   "extract-images-from-pdf",
+   "merge-pdf",
+   "split-pdf"
+  ]
+ },
+ {
+  "slug": "pdf-to-text",
+  "cat": "pdf",
+  "name": "PDF to Text",
+  "icon": "text-quote",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "PDF to Text Converter Online Free – Extract Text from PDF",
+  "meta": "Extract all text from a PDF to copy or download as TXT. Keep layout or plain paragraphs. Free, instant, private.",
+  "lead": "Extract all text from a PDF to copy or download as TXT. Keep layout or plain paragraphs. Free, instant, private.",
+  "desc": "Extract all text from a PDF to copy or download as TXT",
+  "k": "extract copy text txt from pdf",
+  "about": "<p>Pulls the text out of any text-based PDF so you can copy it, search it or save it as a .txt file. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “PDF to Text” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "pdf-to-jpg",
+   "pdf-to-png",
+   "pdf-to-word",
+   "pdf-to-excel",
+   "pdf-to-powerpoint",
+   "extract-images-from-pdf",
+   "merge-pdf",
+   "split-pdf"
+  ]
+ },
+ {
+  "slug": "extract-images-from-pdf",
+  "cat": "pdf",
+  "name": "Extract Images from PDF",
+  "icon": "images",
+  "kind": "file",
+  "script": "pdf-convert",
+  "appCat": "BusinessApplication",
+  "title": "Extract Images from PDF Online Free – Save All Pictures",
+  "meta": "Extract every embedded image from a PDF in original resolution and download them as PNG files in a ZIP. Free and private.",
+  "lead": "Extract every embedded image from a PDF in original resolution and download them as PNG files in a ZIP. Free and private.",
+  "desc": "Extract every embedded image from a PDF in original resolution and download them as PNG files in a ZIP",
+  "k": "save pictures photos from pdf extract",
+  "about": "<p>Finds all pictures embedded in the PDF and saves them at their original resolution — no screenshots needed. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Extract Images from PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "pdf-to-jpg",
+   "pdf-to-png",
+   "pdf-to-word",
+   "pdf-to-excel",
+   "pdf-to-powerpoint",
+   "pdf-to-text",
+   "merge-pdf",
+   "split-pdf"
+  ]
+ },
+ {
+  "slug": "edit-pdf",
+  "cat": "pdf",
+  "top": true,
+  "name": "Edit PDF",
+  "icon": "pen-line",
+  "kind": "file",
+  "script": "pdf-edit",
+  "appCat": "BusinessApplication",
+  "title": "Edit PDF Online Free – Add Text, Images, Shapes & Drawings",
+  "meta": "Free online PDF editor: add text, images, rectangles, highlights, white-out and freehand drawings to any page. No signup.",
+  "lead": "Free online PDF editor: add text, images, rectangles, highlights, white-out and freehand drawings to any page. No signup.",
+  "desc": "Free online PDF editor",
+  "k": "annotate write add text pdf editor modify",
+  "about": "<p>Click on any page to add text, images, shapes, highlights, white-out boxes or freehand drawings. Move and resize everything, then save a new PDF. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Edit PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "sign-pdf",
+   "watermark-pdf",
+   "add-page-numbers",
+   "header-footer-pdf",
+   "crop-pdf",
+   "redact-pdf",
+   "pdf-metadata-editor",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "sign-pdf",
+  "cat": "pdf",
+  "top": true,
+  "name": "Sign PDF",
+  "icon": "signature",
+  "kind": "file",
+  "script": "pdf-edit",
+  "appCat": "BusinessApplication",
+  "title": "Sign PDF Online Free – Add Electronic Signature",
+  "meta": "Draw, type or upload your signature and place it on any PDF page. Add initials and date. Free e-signature, no account needed.",
+  "lead": "Draw, type or upload your signature and place it on any PDF page. Add initials and date. Free e-signature, no account needed.",
+  "desc": "Draw, type or upload your signature and place it on any PDF page",
+  "k": "esign signature electronic sign fill pdf",
+  "about": "<p>Create your signature by drawing, typing or uploading an image, then place, resize and repeat it on any page along with initials and the date. Your signature is saved only on your device. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Sign PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "edit-pdf",
+   "watermark-pdf",
+   "add-page-numbers",
+   "header-footer-pdf",
+   "crop-pdf",
+   "redact-pdf",
+   "pdf-metadata-editor",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "watermark-pdf",
+  "cat": "pdf",
+  "name": "Watermark PDF",
+  "icon": "stamp",
+  "kind": "file",
+  "script": "pdf-edit",
+  "appCat": "BusinessApplication",
+  "title": "Add Watermark to PDF Online Free – Text or Image",
+  "meta": "Stamp a text or image watermark on PDF pages. Control position, tiling, rotation, opacity, size and pages. Free and private.",
+  "lead": "Stamp a text or image watermark on PDF pages. Control position, tiling, rotation, opacity, size and pages. Free and private.",
+  "desc": "Stamp a text or image watermark on PDF pages",
+  "k": "stamp logo confidential draft pdf",
+  "about": "<p>Protect documents with “CONFIDENTIAL”, “DRAFT” or your logo. Place the watermark centered, in a corner or tiled across the page with your chosen opacity and angle. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Watermark PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "edit-pdf",
+   "sign-pdf",
+   "add-page-numbers",
+   "header-footer-pdf",
+   "crop-pdf",
+   "redact-pdf",
+   "pdf-metadata-editor",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "add-page-numbers",
+  "cat": "pdf",
+  "name": "Add Page Numbers",
+  "icon": "list-ordered",
+  "kind": "file",
+  "script": "pdf-edit",
+  "appCat": "BusinessApplication",
+  "title": "Add Page Numbers to PDF Online Free",
+  "meta": "Insert page numbers into a PDF: choose position, format (1, Page 1 of N), start number, font size and pages. Free and private.",
+  "lead": "Insert page numbers into a PDF: choose position, format (1, Page 1 of N), start number, font size and pages. Free and private.",
+  "desc": "Insert page numbers into a PDF",
+  "k": "numbering pagination page numbers pdf",
+  "about": "<p>Number your pages in six positions and multiple formats such as “1”, “Page 1”, “Page 1 of 10” or “1/10”. Skip the cover page or start from any number. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Add Page Numbers” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "edit-pdf",
+   "sign-pdf",
+   "watermark-pdf",
+   "header-footer-pdf",
+   "crop-pdf",
+   "redact-pdf",
+   "pdf-metadata-editor",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "header-footer-pdf",
+  "cat": "pdf",
+  "name": "Header & Footer PDF",
+  "icon": "panel-top",
+  "kind": "file",
+  "script": "pdf-edit",
+  "appCat": "BusinessApplication",
+  "title": "Add Header and Footer to PDF Online Free",
+  "meta": "Add custom header and footer text to every PDF page with variables for page number, total pages, date and file name.",
+  "lead": "Add custom header and footer text to every PDF page with variables for page number, total pages, date and file name.",
+  "desc": "Add custom header and footer text to every PDF page with variables for page number, total pages, date and file name",
+  "k": "header footer bates text top bottom pdf",
+  "about": "<p>Add a title, company name, date or Bates-style numbering to the top and bottom of every page using variables like {page}, {total}, {date} and {file}. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Header & Footer PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "edit-pdf",
+   "sign-pdf",
+   "watermark-pdf",
+   "add-page-numbers",
+   "crop-pdf",
+   "redact-pdf",
+   "pdf-metadata-editor",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "crop-pdf",
+  "cat": "pdf",
+  "name": "Crop PDF",
+  "icon": "crop",
+  "kind": "file",
+  "script": "pdf-edit",
+  "appCat": "BusinessApplication",
+  "title": "Crop PDF Online Free – Trim PDF Margins",
+  "meta": "Visually crop PDF pages or trim margins. Apply the crop to all pages or only the current page. Free, precise and private.",
+  "lead": "Visually crop PDF pages or trim margins. Apply the crop to all pages or only the current page. Free, precise and private.",
+  "desc": "Visually crop PDF pages or trim margins",
+  "k": "trim margins cut area pdf",
+  "about": "<p>Drag a crop box on the page preview to trim white margins or cut out a region. Apply it to every page or just one. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Crop PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "edit-pdf",
+   "sign-pdf",
+   "watermark-pdf",
+   "add-page-numbers",
+   "header-footer-pdf",
+   "redact-pdf",
+   "pdf-metadata-editor",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "redact-pdf",
+  "cat": "pdf",
+  "name": "Redact PDF",
+  "icon": "eye-off",
+  "kind": "file",
+  "script": "pdf-edit",
+  "appCat": "BusinessApplication",
+  "title": "Redact PDF Online Free – Permanently Black Out Text",
+  "meta": "Permanently remove sensitive text and images from PDFs. Draw boxes or search & redact words. Real redaction, not just a cover.",
+  "lead": "Permanently remove sensitive text and images from PDFs. Draw boxes or search & redact words. Real redaction, not just a cover.",
+  "desc": "Permanently remove sensitive text and images from PDFs",
+  "k": "black out hide censor sensitive pdf",
+  "about": "<p>Draw redaction boxes or search for words, emails and numbers to redact automatically. Redacted pages are re-rendered so the hidden content is truly removed, not just covered. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Redact PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "edit-pdf",
+   "sign-pdf",
+   "watermark-pdf",
+   "add-page-numbers",
+   "header-footer-pdf",
+   "crop-pdf",
+   "pdf-metadata-editor",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "pdf-metadata-editor",
+  "cat": "pdf",
+  "name": "PDF Metadata Editor",
+  "icon": "info",
+  "kind": "file",
+  "script": "pdf-edit",
+  "appCat": "BusinessApplication",
+  "title": "PDF Metadata Editor Online Free – Edit or Remove Properties",
+  "meta": "View, edit or remove PDF metadata: title, author, subject, keywords, creator, producer and dates. Free and private.",
+  "lead": "View, edit or remove PDF metadata: title, author, subject, keywords, creator, producer and dates. Free and private.",
+  "desc": "View, edit or remove PDF metadata",
+  "k": "properties title author info remove metadata pdf",
+  "about": "<p>Change the document properties that appear in viewers and search engines, or strip all metadata for privacy before sharing. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “PDF Metadata Editor” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "edit-pdf",
+   "sign-pdf",
+   "watermark-pdf",
+   "add-page-numbers",
+   "header-footer-pdf",
+   "crop-pdf",
+   "redact-pdf",
+   "merge-pdf"
+  ]
+ },
+ {
+  "slug": "protect-pdf",
+  "cat": "pdf",
+  "top": true,
+  "name": "Protect PDF",
+  "icon": "lock",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "title": "Protect PDF with Password Online Free – AES-256 Encryption",
+  "meta": "Encrypt a PDF with a password using strong AES-256. Optionally restrict printing, copying and editing. Free and private.",
+  "lead": "Encrypt a PDF with a password using strong AES-256. Optionally restrict printing, copying and editing. Free and private.",
+  "desc": "Encrypt a PDF with a password using strong AES-256",
+  "k": "password encrypt secure lock pdf",
+  "about": "<p>Add an open password with AES-256 encryption and choose permissions such as printing, copying and editing. Encryption runs locally with the qPDF engine. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Protect PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "unlock-pdf",
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages",
+   "extract-pdf-pages",
+   "organize-pdf",
+   "rotate-pdf",
+   "reverse-pdf"
+  ]
+ },
+ {
+  "slug": "unlock-pdf",
+  "cat": "pdf",
+  "name": "Unlock PDF",
+  "icon": "lock-open",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "title": "Unlock PDF Online Free – Remove PDF Password",
+  "meta": "Remove the password and restrictions from a PDF you have the right to open. Free, instant and processed on your device.",
+  "lead": "Remove the password and restrictions from a PDF you have the right to open. Free, instant and processed on your device.",
+  "desc": "Remove the password and restrictions from a PDF you have the right to open",
+  "k": "remove password decrypt unprotect pdf",
+  "about": "<p>Enter the password once and save an unlocked copy, or remove printing/copying restrictions from owner-protected PDFs. Only use it on documents you are authorized to open. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Unlock PDF” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "protect-pdf",
+   "merge-pdf",
+   "split-pdf",
+   "remove-pdf-pages",
+   "extract-pdf-pages",
+   "organize-pdf",
+   "rotate-pdf",
+   "reverse-pdf"
+  ]
+ },
+ {
+  "slug": "compress-image",
+  "cat": "image",
+  "top": true,
+  "name": "Compress Image",
+  "icon": "minimize-2",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Compress Image Online Free – Reduce JPG, PNG, WebP Size",
+  "meta": "Reduce image file size up to 90% with a quality slider, max-width option and batch support. JPG, PNG and WebP. Free and private.",
+  "lead": "Reduce image file size up to 90% with a quality slider, max-width option and batch support. JPG, PNG and WebP. Free and private.",
+  "desc": "Reduce image file size up to 90% with a quality slider, max-width option and batch support",
+  "k": "reduce size optimize shrink jpg png webp photo kb",
+  "about": "<p>Shrink photos for websites, email and forms. Set the quality, cap the width and pick the output format; see the saved percentage for every image. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Compress Image” and download your result instantly."
+  ],
+  "faqs": [
+   {
+    "q": "Are my images uploaded to any server during compression?",
+    "a": "No. Every resize and format conversion runs directly inside your browser using HTML5 Canvas. Once the page loads, you can even compress images completely offline."
+   },
+   {
+    "q": "Why didn't PNG shrink as much as WebP or JPEG?",
+    "a": "PNG is a lossless format designed for flat graphics and screenshots with sharp edges. For photographs and product images, choose WebP or JPEG for dramatic file-size savings."
+   },
+   {
+    "q": "Does resizing preserve the original aspect ratio?",
+    "a": "Yes. Setting a Max Width (e.g., 1600px) scales both width and height proportionally and never upscales smaller images."
+   },
+   {
+    "q": "What happens to transparent backgrounds when converting PNG to JPEG?",
+    "a": "JPEG does not support transparency, so transparent pixels are filled cleanly with a white background. Choose WebP or PNG if you need to keep transparency."
+   }
+  ],
+  "related": [
+   "resize-image",
+   "crop-image",
+   "exif-remover",
+   "image-converter",
+   "jpg-to-png",
+   "png-to-jpg",
+   "webp-to-jpg",
+   "heic-to-jpg"
+  ]
+ },
+ {
+  "slug": "resize-image",
+  "cat": "image",
+  "top": true,
+  "name": "Resize Image",
+  "icon": "scaling",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Resize Image Online Free – Change Size in Pixels or %",
+  "meta": "Resize images by pixels, percentage or social-media presets. Keep aspect ratio, batch resize and download as ZIP. Free.",
+  "lead": "Resize images by pixels, percentage or social-media presets. Keep aspect ratio, batch resize and download as ZIP. Free.",
+  "desc": "Resize images by pixels, percentage or social-media presets",
+  "k": "dimensions pixels scale photo resize instagram",
+  "about": "<p>Resize one or many images to exact pixel dimensions, a percentage, or presets for Instagram, YouTube, Facebook and passport photos. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Resize Image” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "compress-image",
+   "crop-image",
+   "exif-remover",
+   "image-converter",
+   "jpg-to-png",
+   "png-to-jpg",
+   "webp-to-jpg",
+   "heic-to-jpg"
+  ]
+ },
+ {
+  "slug": "crop-image",
+  "cat": "image",
+  "name": "Crop Image",
+  "icon": "crop",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Crop Image Online Free – Free or Fixed Aspect Ratio",
+  "meta": "Crop photos with free selection or fixed ratios (1:1, 4:5, 16:9, 3:2). Precise pixel inputs. Free and private.",
+  "lead": "Crop photos with free selection or fixed ratios (1:1, 4:5, 16:9, 3:2). Precise pixel inputs. Free and private.",
+  "desc": "Crop photos with free selection or fixed ratios (1:1, 4:5, 16:9, 3:2)",
+  "k": "cut trim photo square aspect ratio",
+  "about": "<p>Drag to select the area you want or lock an aspect ratio for social posts and thumbnails, then download the cropped image. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Crop Image” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "compress-image",
+   "resize-image",
+   "exif-remover",
+   "image-converter",
+   "jpg-to-png",
+   "png-to-jpg",
+   "webp-to-jpg",
+   "heic-to-jpg"
+  ]
+ },
+ {
+  "slug": "exif-remover",
+  "cat": "image",
+  "name": "EXIF Viewer & Remover",
+  "icon": "fingerprint",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Remove EXIF Data Online Free – View & Strip Photo Metadata",
+  "meta": "See hidden photo metadata (camera, GPS location, date) and remove it before sharing. Batch support. Free and private.",
+  "lead": "See hidden photo metadata (camera, GPS location, date) and remove it before sharing. Batch support. Free and private.",
+  "desc": "See hidden photo metadata (camera, GPS location, date) and remove it before sharing",
+  "k": "metadata gps location privacy photo strip",
+  "about": "<p>Photos can reveal where and when they were taken. View EXIF data including GPS coordinates and save clean copies with all metadata removed. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “EXIF Viewer & Remover” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "compress-image",
+   "resize-image",
+   "crop-image",
+   "image-converter",
+   "jpg-to-png",
+   "png-to-jpg",
+   "webp-to-jpg",
+   "heic-to-jpg"
+  ]
+ },
+ {
+  "slug": "image-converter",
+  "cat": "image",
+  "top": true,
+  "name": "Image Converter",
+  "icon": "refresh-cw",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Image Converter Online Free – JPG, PNG, WebP, BMP, ICO",
+  "meta": "Convert images between JPG, PNG, WebP, BMP, GIF (first frame), AVIF and ICO. Batch convert with quality control. Free.",
+  "lead": "Convert images between JPG, PNG, WebP, BMP, GIF (first frame), AVIF and ICO. Batch convert with quality control. Free.",
+  "desc": "Convert images between JPG, PNG, WebP, BMP, GIF (first frame), AVIF and ICO",
+  "k": "convert format jpg png webp bmp ico",
+  "about": "<p>One converter for every common format: drop any images, pick the target format and quality, and download them all at once. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Image Converter” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "jpg-to-png",
+   "png-to-jpg",
+   "webp-to-jpg",
+   "heic-to-jpg",
+   "svg-to-png",
+   "image-to-base64",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "jpg-to-png",
+  "cat": "image",
+  "name": "JPG to PNG",
+  "icon": "repeat",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "JPG to PNG Converter Online Free – Batch Convert",
+  "meta": "Convert JPG/JPEG images to lossless PNG in bulk. Fast, free and private — no upload, no watermark.",
+  "lead": "Convert JPG/JPEG images to lossless PNG in bulk. Fast, free and private — no upload, no watermark.",
+  "desc": "Convert JPG/JPEG images to lossless PNG in bulk",
+  "k": "jpeg to png convert",
+  "about": "<p>Convert JPEG photos into PNG files without any further quality loss. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your JPG images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “JPG to PNG” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "image-converter",
+   "png-to-jpg",
+   "webp-to-jpg",
+   "heic-to-jpg",
+   "svg-to-png",
+   "image-to-base64",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "png-to-jpg",
+  "cat": "image",
+  "name": "PNG to JPG",
+  "icon": "repeat",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "PNG to JPG Converter Online Free – Smaller Files",
+  "meta": "Convert PNG to JPG with adjustable quality and a background color for transparent areas. Batch, free and private.",
+  "lead": "Convert PNG to JPG with adjustable quality and a background color for transparent areas. Batch, free and private.",
+  "desc": "Convert PNG to JPG with adjustable quality and a background color for transparent areas",
+  "k": "png to jpeg convert",
+  "about": "<p>Turn heavy PNG files into compact JPGs. Transparent areas are filled with the background color you pick. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your PNG images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “PNG to JPG” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "image-converter",
+   "jpg-to-png",
+   "webp-to-jpg",
+   "heic-to-jpg",
+   "svg-to-png",
+   "image-to-base64",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "webp-to-jpg",
+  "cat": "image",
+  "name": "WebP to JPG",
+  "icon": "repeat",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "WebP to JPG Converter Online Free",
+  "meta": "Convert WebP images to JPG (or PNG) so they open everywhere. Batch convert, adjustable quality. Free and private.",
+  "lead": "Convert WebP images to JPG (or PNG) so they open everywhere. Batch convert, adjustable quality. Free and private.",
+  "desc": "Convert WebP images to JPG (or PNG) so they open everywhere",
+  "k": "webp to jpeg png convert",
+  "about": "<p>Downloaded a .webp image that will not open? Convert it to a universally supported JPG in one click. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your WebP images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “WebP to JPG” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "image-converter",
+   "jpg-to-png",
+   "png-to-jpg",
+   "heic-to-jpg",
+   "svg-to-png",
+   "image-to-base64",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "heic-to-jpg",
+  "cat": "image",
+  "top": true,
+  "name": "HEIC to JPG",
+  "icon": "smartphone",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "HEIC to JPG Converter Online Free – iPhone Photos",
+  "meta": "Convert iPhone HEIC/HEIF photos to JPG or PNG in bulk. Works on Windows, Android and any browser. Free and private.",
+  "lead": "Convert iPhone HEIC/HEIF photos to JPG or PNG in bulk. Works on Windows, Android and any browser. Free and private.",
+  "desc": "Convert iPhone HEIC/HEIF photos to JPG or PNG in bulk",
+  "k": "heif iphone apple photo convert jpeg",
+  "about": "<p>iPhone photos are saved as HEIC, which many apps cannot open. Convert them to JPG or PNG in bulk — right in your browser. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your HEIC images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “HEIC to JPG” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "image-converter",
+   "jpg-to-png",
+   "png-to-jpg",
+   "webp-to-jpg",
+   "svg-to-png",
+   "image-to-base64",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "svg-to-png",
+  "cat": "image",
+  "name": "SVG to PNG",
+  "icon": "file-image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "SVG to PNG Converter Online Free – Any Resolution",
+  "meta": "Convert SVG vector graphics to PNG (or JPG/WebP) at any size or scale with transparent background. Free and private.",
+  "lead": "Convert SVG vector graphics to PNG (or JPG/WebP) at any size or scale with transparent background. Free and private.",
+  "desc": "Convert SVG vector graphics to PNG (or JPG/WebP) at any size or scale with transparent background",
+  "k": "vector svg to png raster convert",
+  "about": "<p>Rasterize SVG icons, logos and illustrations at exactly the resolution you need, with transparency preserved. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your SVG images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “SVG to PNG” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "image-converter",
+   "jpg-to-png",
+   "png-to-jpg",
+   "webp-to-jpg",
+   "heic-to-jpg",
+   "image-to-base64",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "image-to-base64",
+  "cat": "image",
+  "name": "Image to Base64",
+  "icon": "binary",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Image to Base64 Converter Online Free (and Base64 to Image)",
+  "meta": "Encode images as Base64 data URIs for HTML/CSS, or decode Base64 back to an image. Copy-ready snippets. Free and private.",
+  "lead": "Encode images as Base64 data URIs for HTML/CSS, or decode Base64 back to an image. Copy-ready snippets. Free and private.",
+  "desc": "Encode images as Base64 data URIs for HTML/CSS, or decode Base64 back to an image",
+  "k": "data uri base64 encode decode image",
+  "about": "<p>Get a Base64 data URI plus ready-to-paste HTML &lt;img&gt; and CSS background snippets — or paste Base64 to preview and download the image. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your Image images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Image to Base64” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "image-converter",
+   "jpg-to-png",
+   "png-to-jpg",
+   "webp-to-jpg",
+   "heic-to-jpg",
+   "svg-to-png",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "rotate-image",
+  "cat": "image",
+  "name": "Rotate & Flip Image",
+  "icon": "rotate-cw",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Rotate Image Online Free – Rotate & Flip Photos",
+  "meta": "Rotate images 90°, 180° or any angle and flip horizontally or vertically. Batch support. Free and private.",
+  "lead": "Rotate images 90°, 180° or any angle and flip horizontally or vertically. Batch support. Free and private.",
+  "desc": "Rotate images 90°, 180° or any angle and flip horizontally or vertically",
+  "k": "turn flip mirror photo angle",
+  "about": "<p>Straighten or mirror photos: rotate by 90° steps or any custom angle and flip horizontally or vertically. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Rotate & Flip Image” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "watermark-image",
+   "photo-editor",
+   "blur-image",
+   "remove-background-color",
+   "combine-images",
+   "meme-generator",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "watermark-image",
+  "cat": "image",
+  "name": "Watermark Image",
+  "icon": "stamp",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Add Watermark to Image Online Free – Text or Logo",
+  "meta": "Add a text or logo watermark to photos in bulk. Control position, tiling, opacity, size and color. Free and private.",
+  "lead": "Add a text or logo watermark to photos in bulk. Control position, tiling, opacity, size and color. Free and private.",
+  "desc": "Add a text or logo watermark to photos in bulk",
+  "k": "logo copyright protect photo stamp",
+  "about": "<p>Protect your photos with a text or logo watermark. Place it in a corner, center it or tile it across the image — for one image or a whole batch. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Watermark Image” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "rotate-image",
+   "photo-editor",
+   "blur-image",
+   "remove-background-color",
+   "combine-images",
+   "meme-generator",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "photo-editor",
+  "cat": "image",
+  "name": "Photo Filters & Editor",
+  "icon": "sliders-horizontal",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Online Photo Editor Free – Brightness, Contrast & Filters",
+  "meta": "Adjust brightness, contrast, saturation, blur, hue and apply grayscale, sepia or vintage filters with live preview. Free.",
+  "lead": "Adjust brightness, contrast, saturation, blur, hue and apply grayscale, sepia or vintage filters with live preview. Free.",
+  "desc": "Adjust brightness, contrast, saturation, blur, hue and apply grayscale, sepia or vintage filters with live preview",
+  "k": "filter brightness contrast adjust edit photo",
+  "about": "<p>Quick photo fixes with live preview: brightness, contrast, saturation, warmth, blur and one-click filters like grayscale, sepia and vintage. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Photo Filters & Editor” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "rotate-image",
+   "watermark-image",
+   "blur-image",
+   "remove-background-color",
+   "combine-images",
+   "meme-generator",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "blur-image",
+  "cat": "image",
+  "name": "Blur & Pixelate Image",
+  "icon": "eye-off",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Blur Image Online Free – Blur Faces, Pixelate Text",
+  "meta": "Blur or pixelate faces, license plates and private details by drawing boxes, or blur the whole image. Free and private.",
+  "lead": "Blur or pixelate faces, license plates and private details by drawing boxes, or blur the whole image. Free and private.",
+  "desc": "Blur or pixelate faces, license plates and private details by drawing boxes, or blur the whole image",
+  "k": "pixelate censor hide face privacy",
+  "about": "<p>Hide sensitive details before sharing: draw boxes over faces, names or numbers and blur, pixelate or black them out. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Blur & Pixelate Image” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "rotate-image",
+   "watermark-image",
+   "photo-editor",
+   "remove-background-color",
+   "combine-images",
+   "meme-generator",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "remove-background-color",
+  "cat": "image",
+  "name": "Remove Background Color",
+  "icon": "wand-sparkles",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Make Image Background Transparent Online Free",
+  "meta": "Remove a solid background color (white, green screen, any color) and save a transparent PNG. Adjustable tolerance. Free.",
+  "lead": "Remove a solid background color (white, green screen, any color) and save a transparent PNG. Adjustable tolerance. Free.",
+  "desc": "Remove a solid background color (white, green screen, any color) and save a transparent PNG",
+  "k": "transparent background remove white png logo",
+  "about": "<p>Click the background color to remove it and get a transparent PNG — perfect for logos, signatures and product shots on plain backgrounds. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Remove Background Color” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "rotate-image",
+   "watermark-image",
+   "photo-editor",
+   "blur-image",
+   "combine-images",
+   "meme-generator",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "combine-images",
+  "cat": "image",
+  "name": "Combine Images",
+  "icon": "layout-grid",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Combine Images Online Free – Merge Photos Side by Side",
+  "meta": "Join multiple photos horizontally, vertically or in a grid with spacing and background color. Free collage maker.",
+  "lead": "Join multiple photos horizontally, vertically or in a grid with spacing and background color. Free collage maker.",
+  "desc": "Join multiple photos horizontally, vertically or in a grid with spacing and background color",
+  "k": "merge stitch collage join photos side by side",
+  "about": "<p>Stitch screenshots or photos side by side, stacked, or in a neat grid with custom spacing — ideal for comparisons and collages. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Combine Images” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "rotate-image",
+   "watermark-image",
+   "photo-editor",
+   "blur-image",
+   "remove-background-color",
+   "meme-generator",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "meme-generator",
+  "cat": "image",
+  "name": "Meme Generator",
+  "icon": "laugh",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Meme Generator Online Free – Add Text to Images",
+  "meta": "Make memes with classic top and bottom text on any image. Adjust font size and colors. No watermark, free and private.",
+  "lead": "Make memes with classic top and bottom text on any image. Adjust font size and colors. No watermark, free and private.",
+  "desc": "Make memes with classic top and bottom text on any image",
+  "k": "caption funny text on image",
+  "about": "<p>Upload any picture, add bold top and bottom captions in the classic meme style and download it — no watermark. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Meme Generator” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "rotate-image",
+   "watermark-image",
+   "photo-editor",
+   "blur-image",
+   "remove-background-color",
+   "combine-images",
+   "compress-image",
+   "resize-image"
+  ]
+ },
+ {
+  "slug": "image-to-text",
+  "cat": "image",
+  "top": true,
+  "name": "Image to Text",
+  "h1": "Image to Text (OCR)",
+  "navName": "Image to Text (OCR)",
+  "cardName": "Image to Text (OCR)",
+  "icon": "scan-text",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Image to Text Converter Online Free – OCR Extract Text",
+  "meta": "Extract text from images, screenshots and photos with OCR in 15+ languages. Copy or download as TXT. Free and private.",
+  "lead": "Extract text from images, screenshots and photos with OCR in 15+ languages. Copy or download as TXT. Free and private.",
+  "desc": "Extract text from images, screenshots and photos with OCR in 15+ languages",
+  "k": "ocr extract text from picture screenshot photo",
+  "about": "<p>Optical character recognition reads the text in screenshots, scanned documents and photos so you can copy and edit it. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your Image images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Image to Text” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "qr-code-generator",
+   "qr-code-scanner",
+   "barcode-generator",
+   "favicon-generator",
+   "image-color-picker",
+   "compress-image",
+   "resize-image",
+   "crop-image"
+  ]
+ },
+ {
+  "slug": "qr-code-generator",
+  "cat": "image",
+  "top": true,
+  "name": "QR Code Generator",
+  "icon": "qr-code",
+  "kind": "instant",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "QR Code Generator Free – URL, WiFi, vCard, With Logo",
+  "meta": "Create QR codes for links, text, WiFi, email, phone, SMS and contacts. Custom colors, logo, PNG/SVG download. Free, no expiry.",
+  "lead": "Create QR codes for links, text, WiFi, email, phone, SMS and contacts. Custom colors, logo, PNG/SVG download. Free, no expiry.",
+  "desc": "Create QR codes for links, text, WiFi, email, phone, SMS and contacts",
+  "k": "qr code create make wifi vcard url",
+  "about": "<p>Static QR codes that never expire: links, WiFi logins, contact cards, email, SMS and more. Customize colors and size, add a logo and download PNG or SVG. </p>",
+  "steps": [
+   "Choose a QR type: URL, text, WiFi, email, phone, SMS or contact card.",
+   "Enter your details and customize colors, size and logo — the preview updates live.",
+   "Download the QR code as PNG or SVG."
+  ],
+  "faqs": [
+   {
+    "q": "What can I encode in a QR code?",
+    "a": "A website link, plain text, a Wi-Fi login, a contact card (vCard), an email, a phone number, a text message or a map location. The code automatically sizes itself to fit what you enter."
+   },
+   {
+    "q": "Which error correction level should I choose?",
+    "a": "L is fine for clean digital use and M is a good default. Choose Q or H if the code will be printed small, placed on a curved surface or partly covered by a logo, since higher levels can recover more missing data."
+   },
+   {
+    "q": "Is the QR code generated locally or sent to a server?",
+    "a": "Entirely locally. The QR code is drawn in your browser, and the PNG, JPG or SVG download is created on your own device — nothing you type is uploaded anywhere."
+   }
+  ],
+  "related": [
+   "image-to-text",
+   "qr-code-scanner",
+   "barcode-generator",
+   "favicon-generator",
+   "image-color-picker",
+   "compress-image",
+   "resize-image",
+   "crop-image"
+  ]
+ },
+ {
+  "slug": "qr-code-scanner",
+  "cat": "image",
+  "name": "QR Code Scanner",
+  "icon": "scan-qr-code",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "QR Code Scanner Online Free – Scan with Camera or Image",
+  "meta": "Scan QR codes using your camera or from an uploaded image or screenshot. Shows the link safely before opening. Free.",
+  "lead": "Scan QR codes using your camera or from an uploaded image or screenshot. Shows the link safely before opening. Free.",
+  "desc": "Scan QR codes using your camera or from an uploaded image or screenshot",
+  "k": "read decode qr scan camera",
+  "about": "<p>Point your camera at a QR code or upload a screenshot — the content is decoded instantly and links are shown before you open them. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Start camera” and point it at a QR code, or upload an image/screenshot.",
+   "The code is decoded instantly.",
+   "Copy the content or open the link after checking it."
+  ],
+  "faqs": [],
+  "related": [
+   "image-to-text",
+   "qr-code-generator",
+   "barcode-generator",
+   "favicon-generator",
+   "image-color-picker",
+   "compress-image",
+   "resize-image",
+   "crop-image"
+  ]
+ },
+ {
+  "slug": "barcode-generator",
+  "cat": "image",
+  "name": "Barcode Generator",
+  "icon": "barcode",
+  "kind": "instant",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Barcode Generator Online Free – EAN, UPC, Code 128",
+  "meta": "Generate barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14 and more. Download PNG or SVG. Free.",
+  "lead": "Generate barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14 and more. Download PNG or SVG. Free.",
+  "desc": "Generate barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14 and more",
+  "k": "ean upc code128 code39 label product",
+  "about": "<p>Create printable barcodes for products, inventory and labels with full control over size, text and colors. </p>",
+  "steps": [
+   "Enter the value to encode and pick a format such as Code 128 or EAN-13.",
+   "Adjust size, colors and the text label — the preview updates live.",
+   "Download as PNG or SVG."
+  ],
+  "faqs": [],
+  "related": [
+   "image-to-text",
+   "qr-code-generator",
+   "qr-code-scanner",
+   "favicon-generator",
+   "image-color-picker",
+   "compress-image",
+   "resize-image",
+   "crop-image"
+  ]
+ },
+ {
+  "slug": "favicon-generator",
+  "cat": "image",
+  "name": "Favicon Generator",
+  "icon": "app-window",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Favicon Generator Online Free – ICO & PNG from Image or Text",
+  "meta": "Generate favicon.ico, Apple touch icon and Android PNG icons from an image, text or emoji, with HTML code. Free.",
+  "lead": "Generate favicon.ico, Apple touch icon and Android PNG icons from an image, text or emoji, with HTML code. Free.",
+  "desc": "Generate favicon.ico, Apple touch icon and Android PNG icons from an image, text or emoji, with HTML code",
+  "k": "ico icon website favicon apple touch",
+  "about": "<p>Make a complete favicon pack — favicon.ico, 16–512 px PNGs, apple-touch-icon and a web manifest — from an image, letters or an emoji. </p>",
+  "steps": [
+   "Upload a square image, or type letters/emoji and pick colors.",
+   "Preview your icon at every size.",
+   "Download the ZIP with favicon.ico, PNG icons, manifest and HTML code."
+  ],
+  "faqs": [],
+  "related": [
+   "image-to-text",
+   "qr-code-generator",
+   "qr-code-scanner",
+   "barcode-generator",
+   "image-color-picker",
+   "compress-image",
+   "resize-image",
+   "crop-image"
+  ]
+ },
+ {
+  "slug": "image-color-picker",
+  "cat": "image",
+  "name": "Image Color Picker",
+  "icon": "pipette",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "title": "Image Color Picker Online Free – Get HEX & RGB from Image",
+  "meta": "Pick any color from an image and get its HEX, RGB and HSL codes, plus the dominant color palette. Free and private.",
+  "lead": "Pick any color from an image and get its HEX, RGB and HSL codes, plus the dominant color palette. Free and private.",
+  "desc": "Pick any color from an image and get its HEX, RGB and HSL codes, plus the dominant color palette",
+  "k": "eyedropper hex rgb color from image palette",
+  "about": "<p>Click anywhere on your image to grab exact color codes with a magnifier, and get an automatic palette of the dominant colors. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "steps": [
+   "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “Image Color Picker” and download your result instantly."
+  ],
+  "faqs": [],
+  "related": [
+   "image-to-text",
+   "qr-code-generator",
+   "qr-code-scanner",
+   "barcode-generator",
+   "favicon-generator",
+   "compress-image",
+   "resize-image",
+   "crop-image"
+  ]
+ },
+ {
+  "slug": "word-counter",
+  "cat": "text",
+  "top": true,
+  "name": "Word Counter",
+  "icon": "whole-word",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Word Counter Online Free – Count Words & Characters",
+  "meta": "Count words, characters, sentences, paragraphs, reading and speaking time, plus keyword density. Instant and free.",
+  "lead": "Count words, characters, sentences, paragraphs, reading and speaking time, plus keyword density. Instant and free.",
+  "desc": "Count words, characters, sentences, paragraphs, reading and speaking time, plus keyword density",
+  "k": "character count letters essay length",
+  "about": "<p>Live statistics as you type: words, characters with and without spaces, sentences, paragraphs, reading time and top keywords — ideal for essays, SEO and social posts.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [
+   {
+    "q": "Does this word counter count spaces?",
+    "a": "We show both character count with spaces and without spaces, so you can see either number depending on what you need."
+   },
+   {
+    "q": "How is reading time calculated?",
+    "a": "Reading time is estimated at 238 words per minute, the average silent reading speed of adults found in research."
+   },
+   {
+    "q": "Is my text uploaded anywhere?",
+    "a": "No. Everything runs locally in your browser using JavaScript — your text never leaves your device."
+   }
+  ],
+  "related": [
+   "text-diff-checker",
+   "text-summarizer",
+   "case-converter",
+   "remove-duplicate-lines",
+   "sort-text-lines",
+   "find-and-replace",
+   "text-cleaner",
+   "fancy-text-generator"
+  ]
+ },
+ {
+  "slug": "text-diff-checker",
+  "cat": "text",
+  "name": "Text Diff Checker",
+  "icon": "file-diff",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Text Compare Online Free – Diff Checker",
+  "meta": "Compare two texts and highlight the differences by word, line or character. Side-by-side or inline view. Free and private.",
+  "lead": "Compare two texts and highlight the differences by word, line or character. Side-by-side or inline view. Free and private.",
+  "desc": "Compare two texts and highlight the differences by word, line or character",
+  "k": "compare difference diff two texts",
+  "about": "<p>Paste two versions of a text to see exactly what was added, removed or changed — by word, line or character.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [
+   {
+    "q": "How does the diff checker compare two texts?",
+    "a": "It finds the longest stretches of text that appear in both versions, then marks everything else as removed (only in the original) or added (only in the changed version)."
+   },
+   {
+    "q": "Does it compare word-by-word or line-by-line?",
+    "a": "Both. Choose Words for edited prose, Lines for code, lists and configuration files, or Characters for small changes such as typos and numbers."
+   },
+   {
+    "q": "Is my text stored or uploaded when comparing?",
+    "a": "No. The comparison runs entirely in your browser using JavaScript. Neither text box is ever sent to a server."
+   }
+  ],
+  "related": [
+   "word-counter",
+   "text-summarizer",
+   "case-converter",
+   "remove-duplicate-lines",
+   "sort-text-lines",
+   "find-and-replace",
+   "text-cleaner",
+   "fancy-text-generator"
+  ]
+ },
+ {
+  "slug": "text-summarizer",
+  "cat": "text",
+  "name": "Text Summarizer",
+  "icon": "sparkles",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Text Summarizer Online Free – Summarize Articles Instantly",
+  "meta": "Summarize long articles and essays into key sentences. Choose summary length. Works offline in your browser. Free.",
+  "lead": "Summarize long articles and essays into key sentences. Choose summary length. Works offline in your browser. Free.",
+  "desc": "Summarize long articles and essays into key sentences",
+  "k": "summary tldr shorten article key points",
+  "about": "<p>An extractive summarizer that scores every sentence and keeps the most important ones in their original order — fast, private and offline.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [],
+  "related": [
+   "word-counter",
+   "text-diff-checker",
+   "case-converter",
+   "remove-duplicate-lines",
+   "sort-text-lines",
+   "find-and-replace",
+   "text-cleaner",
+   "fancy-text-generator"
+  ]
+ },
+ {
+  "slug": "case-converter",
+  "cat": "text",
+  "top": true,
+  "name": "Case Converter",
+  "icon": "case-sensitive",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Case Converter Online Free – UPPER, lower, Title Case",
+  "meta": "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case and more. Free.",
+  "lead": "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case and more. Free.",
+  "desc": "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case and more",
+  "k": "uppercase lowercase title capitalize camelcase",
+  "about": "<p>Change the case of any text with one click, including programmer cases like camelCase, PascalCase, snake_case and kebab-case.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [
+   {
+    "q": "What text transformations does this tool support?",
+    "a": "UPPERCASE, lowercase, Title Case, Sentence case, Capitalize Each Word, aLtErNaTiNg and InVeRsE case, plus developer styles: camelCase, PascalCase, snake_case, CONSTANT_CASE, kebab-case and dot.case."
+   },
+   {
+    "q": "Does converting case change my original text?",
+    "a": "No. Your text stays in the input box and the converted version appears in a separate result box, so you can compare it and copy it."
+   },
+   {
+    "q": "Is this case converter free and private?",
+    "a": "Yes. It's completely free with no sign-up, and all conversion happens locally in your browser — nothing is uploaded or stored."
+   }
+  ],
+  "related": [
+   "remove-duplicate-lines",
+   "sort-text-lines",
+   "find-and-replace",
+   "text-cleaner",
+   "word-counter",
+   "text-diff-checker",
+   "text-summarizer",
+   "fancy-text-generator"
+  ]
+ },
+ {
+  "slug": "remove-duplicate-lines",
+  "cat": "text",
+  "name": "Remove Duplicate Lines",
+  "icon": "copy-minus",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Remove Duplicate Lines Online Free",
+  "meta": "Delete duplicate lines from lists and text. Options for case sensitivity, trimming and empty lines. Instant and free.",
+  "lead": "Delete duplicate lines from lists and text. Options for case sensitivity, trimming and empty lines. Instant and free.",
+  "desc": "Delete duplicate lines from lists and text",
+  "k": "dedupe unique lines list",
+  "about": "<p>Clean up email lists, keywords and logs by removing repeated lines while keeping the original order.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [],
+  "related": [
+   "case-converter",
+   "sort-text-lines",
+   "find-and-replace",
+   "text-cleaner",
+   "word-counter",
+   "text-diff-checker",
+   "text-summarizer",
+   "fancy-text-generator"
+  ]
+ },
+ {
+  "slug": "sort-text-lines",
+  "cat": "text",
+  "name": "Sort Text Lines",
+  "icon": "arrow-down-a-z",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Sort Lines Online Free – Alphabetical, Numeric, Random",
+  "meta": "Sort lines alphabetically, numerically, by length, reverse or shuffle randomly. Free online line sorter.",
+  "lead": "Sort lines alphabetically, numerically, by length, reverse or shuffle randomly. Free online line sorter.",
+  "desc": "Sort lines alphabetically, numerically, by length, reverse or shuffle randomly",
+  "k": "alphabetize order list shuffle random",
+  "about": "<p>Sort any list A–Z or Z–A, by number, by length, reverse its order or shuffle it randomly.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [],
+  "related": [
+   "case-converter",
+   "remove-duplicate-lines",
+   "find-and-replace",
+   "text-cleaner",
+   "word-counter",
+   "text-diff-checker",
+   "text-summarizer",
+   "fancy-text-generator"
+  ]
+ },
+ {
+  "slug": "find-and-replace",
+  "cat": "text",
+  "name": "Find and Replace",
+  "icon": "replace",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Find and Replace Text Online Free – Regex Support",
+  "meta": "Find and replace words in text with case-sensitive, whole-word and regular-expression options. Free and instant.",
+  "lead": "Find and replace words in text with case-sensitive, whole-word and regular-expression options. Free and instant.",
+  "desc": "Find and replace words in text with case-sensitive, whole-word and regular-expression options",
+  "k": "replace substitute regex search text",
+  "about": "<p>Replace words or patterns across a whole text in one go, with optional regular expressions and capture groups.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [],
+  "related": [
+   "case-converter",
+   "remove-duplicate-lines",
+   "sort-text-lines",
+   "text-cleaner",
+   "word-counter",
+   "text-diff-checker",
+   "text-summarizer",
+   "fancy-text-generator"
+  ]
+ },
+ {
+  "slug": "text-cleaner",
+  "cat": "text",
+  "name": "Text Cleaner",
+  "icon": "brush-cleaning",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Remove Line Breaks & Extra Spaces Online Free – Text Cleaner",
+  "meta": "Remove line breaks, extra spaces, tabs, empty lines, HTML tags and emojis from text. Fix copied PDF text instantly.",
+  "lead": "Remove line breaks, extra spaces, tabs, empty lines, HTML tags and emojis from text. Fix copied PDF text instantly.",
+  "desc": "Remove line breaks, extra spaces, tabs, empty lines, HTML tags and emojis from text",
+  "k": "remove line breaks spaces whitespace clean",
+  "about": "<p>Fix messy text copied from PDFs and emails: join broken lines, collapse spaces, strip HTML tags, emojis and non-printable characters.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [],
+  "related": [
+   "case-converter",
+   "remove-duplicate-lines",
+   "sort-text-lines",
+   "find-and-replace",
+   "word-counter",
+   "text-diff-checker",
+   "text-summarizer",
+   "fancy-text-generator"
+  ]
+ },
+ {
+  "slug": "fancy-text-generator",
+  "cat": "text",
+  "top": true,
+  "name": "Fancy Text Generator",
+  "icon": "wand",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Fancy Text Generator – Cool Fonts to Copy and Paste",
+  "meta": "Turn text into 𝐛𝐨𝐥𝐝, 𝑖𝑡𝑎𝑙𝑖𝑐, 𝓈𝒸𝓇𝒾𝓅𝓉, 𝔤𝔬𝔱𝔥𝔦𝔠, ⓑⓤⓑⓑⓛⓔ and 30+ stylish fonts for Instagram, WhatsApp and bios.",
+  "lead": "Turn text into 𝐛𝐨𝐥𝐝, 𝑖𝑡𝑎𝑙𝑖𝑐, 𝓈𝒸𝓇𝒾𝓅𝓉, 𝔤𝔬𝔱𝔥𝔦𝔠, ⓑⓤⓑⓑⓛⓔ and 30+ stylish fonts for Instagram, WhatsApp and bios.",
+  "desc": "Turn text into 𝐛𝐨𝐥𝐝, 𝑖𝑡𝑎𝑙𝑖𝑐, 𝓈𝒸𝓇𝒾𝓅𝓉, 𝔤𝔬𝔱𝔥𝔦𝔠, ⓑⓤⓑⓑⓛⓔ and 30+ stylish fonts for Instagram, WhatsApp and bios",
+  "k": "cool fonts instagram stylish unicode copy paste",
+  "about": "<p>Generate stylish Unicode text that works in Instagram bios, TikTok, WhatsApp, Discord and games. Tap any style to copy it.</p>",
+  "steps": [
+   "Type your text in the box.",
+   "Browse 30+ font styles generated instantly.",
+   "Tap any style to copy it and paste anywhere."
+  ],
+  "faqs": [],
+  "related": [
+   "lorem-ipsum-generator",
+   "text-to-speech",
+   "speech-to-text",
+   "word-counter",
+   "text-diff-checker",
+   "text-summarizer",
+   "case-converter",
+   "remove-duplicate-lines"
+  ]
+ },
+ {
+  "slug": "lorem-ipsum-generator",
+  "cat": "text",
+  "name": "Lorem Ipsum Generator",
+  "icon": "pilcrow",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Lorem Ipsum Generator – Placeholder Text",
+  "meta": "Generate lorem ipsum placeholder text by paragraphs, sentences or words, with optional HTML tags. Free.",
+  "lead": "Generate lorem ipsum placeholder text by paragraphs, sentences or words, with optional HTML tags. Free.",
+  "desc": "Generate lorem ipsum placeholder text by paragraphs, sentences or words, with optional HTML tags",
+  "k": "dummy placeholder filler text",
+  "about": "<p>Create dummy text for mockups and designs in exactly the amount you need — paragraphs, sentences, words or list items.</p>",
+  "steps": [
+   "Choose paragraphs, sentences, words or list items and the amount.",
+   "Optionally wrap the output in HTML tags.",
+   "Copy the placeholder text."
+  ],
+  "faqs": [
+   {
+    "q": "What is Lorem Ipsum text used for?",
+    "a": "Lorem Ipsum is scrambled, meaningless Latin-derived text used by designers and developers as placeholder copy so layouts can be reviewed without real content distracting from the design."
+   },
+   {
+    "q": "Can I generate lorem ipsum by words, sentences, or paragraphs?",
+    "a": "Yes. Choose Paragraphs, Sentences, Words or List items, set how many you need, and the text updates instantly."
+   },
+   {
+    "q": "Why does the text start with 'Lorem ipsum dolor sit amet'?",
+    "a": "That opening phrase is the traditional start of Lorem Ipsum text. Keep the “Start with Lorem ipsum dolor sit amet…” option on for the classic look, or turn it off for fully random text."
+   }
+  ],
+  "related": [
+   "fancy-text-generator",
+   "text-to-speech",
+   "speech-to-text",
+   "word-counter",
+   "text-diff-checker",
+   "text-summarizer",
+   "case-converter",
+   "remove-duplicate-lines"
+  ]
+ },
+ {
+  "slug": "text-to-speech",
+  "cat": "text",
+  "name": "Text to Speech",
+  "icon": "volume-2",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Text to Speech Online Free – Read Text Aloud",
+  "meta": "Read any text aloud with natural voices in many languages. Adjust speed and pitch. Free online TTS, no signup.",
+  "lead": "Read any text aloud with natural voices in many languages. Adjust speed and pitch. Free online TTS, no signup.",
+  "desc": "Read any text aloud with natural voices in many languages",
+  "k": "tts read aloud voice speak",
+  "about": "<p>Listen to articles, notes and documents. Choose from the voices available on your device and adjust speed and pitch.</p>",
+  "steps": [
+   "Paste or type the text you want to hear.",
+   "Pick a voice and adjust speed and pitch.",
+   "Click “Speak” — pause or stop at any time."
+  ],
+  "faqs": [],
+  "related": [
+   "fancy-text-generator",
+   "lorem-ipsum-generator",
+   "speech-to-text",
+   "word-counter",
+   "text-diff-checker",
+   "text-summarizer",
+   "case-converter",
+   "remove-duplicate-lines"
+  ]
+ },
+ {
+  "slug": "speech-to-text",
+  "cat": "text",
+  "name": "Speech to Text",
+  "icon": "mic",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "BusinessApplication",
+  "title": "Speech to Text Online Free – Voice Typing",
+  "meta": "Type with your voice: dictate in 30+ languages and get live text you can copy or download. Free online voice typing.",
+  "lead": "Type with your voice: dictate in 30+ languages and get live text you can copy or download. Free online voice typing.",
+  "desc": "Type with your voice",
+  "k": "voice typing dictation transcribe microphone",
+  "about": "<p>Dictate notes, emails and essays hands-free. Speak naturally and watch the text appear, then copy or download it.</p>",
+  "steps": [
+   "Choose your language and click “Start listening”.",
+   "Allow microphone access and speak naturally.",
+   "Copy or download the transcribed text."
+  ],
+  "faqs": [],
+  "related": [
+   "fancy-text-generator",
+   "lorem-ipsum-generator",
+   "text-to-speech",
+   "word-counter",
+   "text-diff-checker",
+   "text-summarizer",
+   "case-converter",
+   "remove-duplicate-lines"
+  ]
+ },
+ {
+  "slug": "json-formatter",
+  "cat": "dev",
+  "top": true,
+  "name": "JSON Formatter",
+  "icon": "braces",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "JSON Formatter & Validator Online Free – Beautify JSON",
+  "meta": "Format, validate, minify and sort JSON with error line numbers and a collapsible tree view. Free and private.",
+  "lead": "Format, validate, minify and sort JSON with error line numbers and a collapsible tree view. Free and private.",
+  "desc": "Format, validate, minify and sort JSON with error line numbers and a collapsible tree view",
+  "k": "beautify pretty print validate minify json",
+  "about": "<p>Paste JSON to pretty-print it, find syntax errors with exact line and column, minify it or sort keys — data never leaves your browser.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [
+   {
+    "q": "Does this JSON formatter validate my JSON?",
+    "a": "Yes. As you paste or type, the tool parses your input. If it is invalid you see a clear error with the line and column where the problem starts, and “Try to fix automatically” can repair common mistakes such as trailing commas or single quotes."
+   },
+   {
+    "q": "What's the difference between formatting and minifying?",
+    "a": "Formatting (beautifying) re-indents your JSON with 2 spaces, 4 spaces or tabs so it is easy to read. Minifying strips all unnecessary whitespace to produce the smallest possible output, useful for production payloads."
+   },
+   {
+    "q": "Is my JSON data uploaded anywhere?",
+    "a": "No. Parsing and formatting happen entirely in your browser using JavaScript. Your data is never sent to a server."
+   }
+  ],
+  "related": [
+   "base64-encoder-decoder",
+   "url-encoder-decoder",
+   "regex-tester",
+   "hash-generator",
+   "password-generator",
+   "uuid-generator",
+   "jwt-decoder",
+   "csv-to-json"
+  ]
+ },
+ {
+  "slug": "base64-encoder-decoder",
+  "cat": "dev",
+  "name": "Base64 Encode / Decode",
+  "icon": "binary",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "Base64 Encode and Decode Online Free",
+  "meta": "Encode text or files to Base64 and decode Base64 back to text or files. UTF-8 and URL-safe variants. Free.",
+  "lead": "Encode text or files to Base64 and decode Base64 back to text or files. UTF-8 and URL-safe variants. Free.",
+  "desc": "Encode text or files to Base64 and decode Base64 back to text or files",
+  "k": "base64 encode decode atob btoa",
+  "about": "<p>Convert text and files to Base64 and back, with full UTF-8 support and a URL-safe option.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [
+   {
+    "q": "Does this Base64 tool support Unicode and emoji?",
+    "a": "Yes. Text is UTF-8 encoded before Base64 conversion, so accented letters, non-Latin scripts, and emoji all round-trip correctly."
+   },
+   {
+    "q": "What happens if I try to decode invalid Base64?",
+    "a": "The tool tells you the input is not valid Base64 instead of failing silently or showing garbled text."
+   },
+   {
+    "q": "Is Base64 the same as encryption?",
+    "a": "No. Base64 is a reversible encoding, not encryption — anyone can decode it back to the original text. Don't use it to protect secrets or passwords."
+   }
+  ],
+  "related": [
+   "json-formatter",
+   "url-encoder-decoder",
+   "regex-tester",
+   "hash-generator",
+   "password-generator",
+   "uuid-generator",
+   "jwt-decoder",
+   "csv-to-json"
+  ]
+ },
+ {
+  "slug": "url-encoder-decoder",
+  "cat": "dev",
+  "name": "URL Encode / Decode",
+  "icon": "link",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "URL Encode and Decode Online Free",
+  "meta": "Percent-encode or decode URLs and query strings, and parse a URL into its parts and parameters. Free.",
+  "lead": "Percent-encode or decode URLs and query strings, and parse a URL into its parts and parameters. Free.",
+  "desc": "Percent-encode or decode URLs and query strings, and parse a URL into its parts and parameters",
+  "k": "percent encoding uri query string",
+  "about": "<p>Encode special characters for URLs, decode percent-encoded strings and break any URL into protocol, host, path and query parameters.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [
+   {
+    "q": "What's the difference between encoding a URL and a query parameter?",
+    "a": "Encoding a single value (encodeURIComponent) also converts characters such as &, ? and =, so the value can be dropped safely into a query string. Encoding a full URL (encodeURI) leaves the slashes, colons and question marks that give the URL its structure. Pick the one you need under “Encode as”."
+   },
+   {
+    "q": "What happens if I decode text that isn't URL-encoded?",
+    "a": "Plain text with no percent-encoding decodes back to itself unchanged. If the text contains a broken percent-sequence, you see an error message instead of garbled output."
+   },
+   {
+    "q": "Is my data sent anywhere when I use this tool?",
+    "a": "No. Encoding and decoding happen entirely in your browser with JavaScript's built-in functions. Nothing is uploaded or logged."
+   }
+  ],
+  "related": [
+   "json-formatter",
+   "base64-encoder-decoder",
+   "regex-tester",
+   "hash-generator",
+   "password-generator",
+   "uuid-generator",
+   "jwt-decoder",
+   "csv-to-json"
+  ]
+ },
+ {
+  "slug": "regex-tester",
+  "cat": "dev",
+  "name": "Regex Tester",
+  "icon": "regex",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "Regex Tester Online Free – Test Regular Expressions",
+  "meta": "Test JavaScript regular expressions with live match highlighting, capture groups and replace preview. Free.",
+  "lead": "Test JavaScript regular expressions with live match highlighting, capture groups and replace preview. Free.",
+  "desc": "Test JavaScript regular expressions with live match highlighting, capture groups and replace preview",
+  "k": "regular expression regexp match test",
+  "about": "<p>Write a pattern, set flags and see every match and capture group highlighted live, plus a replacement preview.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [],
+  "related": [
+   "json-formatter",
+   "base64-encoder-decoder",
+   "url-encoder-decoder",
+   "hash-generator",
+   "password-generator",
+   "uuid-generator",
+   "jwt-decoder",
+   "csv-to-json"
+  ]
+ },
+ {
+  "slug": "hash-generator",
+  "cat": "dev",
+  "name": "Hash Generator",
+  "icon": "hash",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "Hash Generator Online Free – MD5, SHA-1, SHA-256, SHA-512",
+  "meta": "Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files. Verify checksums. Free and private.",
+  "lead": "Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files. Verify checksums. Free and private.",
+  "desc": "Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files",
+  "k": "md5 sha256 checksum hash file verify",
+  "about": "<p>Calculate checksums for text or files of any size and compare them against an expected hash to verify downloads.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [],
+  "related": [
+   "password-generator",
+   "uuid-generator",
+   "jwt-decoder",
+   "json-formatter",
+   "base64-encoder-decoder",
+   "url-encoder-decoder",
+   "regex-tester",
+   "csv-to-json"
+  ]
+ },
+ {
+  "slug": "password-generator",
+  "cat": "dev",
+  "top": true,
+  "name": "Password Generator",
+  "icon": "key-round",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "Strong Password Generator Online Free",
+  "meta": "Generate strong, random passwords and passphrases with custom length and characters, plus a strength meter. Free.",
+  "lead": "Generate strong, random passwords and passphrases with custom length and characters, plus a strength meter. Free.",
+  "desc": "Generate strong, random passwords and passphrases with custom length and characters, plus a strength meter",
+  "k": "random secure strong password passphrase",
+  "about": "<p>Cryptographically secure passwords generated on your device — choose length, character sets, exclude look-alike characters or create memorable passphrases.</p>",
+  "steps": [
+   "Set the password length and character types.",
+   "A strong password is generated instantly — click regenerate for another.",
+   "Copy it with one click."
+  ],
+  "faqs": [
+   {
+    "q": "How random are these passwords?",
+    "a": "Passwords are generated with the Web Crypto API's crypto.getRandomValues, a cryptographically secure random number generator built into your browser — not Math.random, which isn't safe for security-sensitive use."
+   },
+   {
+    "q": "What does the strength meter measure?",
+    "a": "It estimates entropy from password length and the size of your selected character set (uppercase, lowercase, numbers, symbols). More length and more character variety both push the bar toward Strong."
+   },
+   {
+    "q": "Are generated passwords stored or sent anywhere?",
+    "a": "No. Passwords are generated and displayed entirely in your browser. Nothing is transmitted, logged, or saved — refresh the page and it's gone unless you've copied it."
+   }
+  ],
+  "related": [
+   "hash-generator",
+   "uuid-generator",
+   "jwt-decoder",
+   "json-formatter",
+   "base64-encoder-decoder",
+   "url-encoder-decoder",
+   "regex-tester",
+   "csv-to-json"
+  ]
+ },
+ {
+  "slug": "uuid-generator",
+  "cat": "dev",
+  "name": "UUID Generator",
+  "icon": "fingerprint",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "UUID Generator Online Free – Bulk v4 & v7 GUIDs",
+  "meta": "Generate random UUID v4 or time-ordered v7 GUIDs in bulk, with uppercase and no-hyphen options. Free.",
+  "lead": "Generate random UUID v4 or time-ordered v7 GUIDs in bulk, with uppercase and no-hyphen options. Free.",
+  "desc": "Generate random UUID v4 or time-ordered v7 GUIDs in bulk, with uppercase and no-hyphen options",
+  "k": "guid uuid unique id generator",
+  "about": "<p>Create one or thousands of unique identifiers for databases and APIs — random v4 or sortable v7.</p>",
+  "steps": [
+   "Choose the UUID version and how many you need.",
+   "Pick formatting options like uppercase or no hyphens.",
+   "Copy or download the list."
+  ],
+  "faqs": [
+   {
+    "q": "Are these UUIDs safe for production databases?",
+    "a": "Yes. Every UUID is created locally with the Web Crypto API’s secure random generator and never leaves your browser."
+   },
+   {
+    "q": "What is the difference between UUID and GUID?",
+    "a": "In practice, UUID (Universally Unique Identifier) and GUID (Microsoft's Globally Unique Identifier) follow the identical 128-bit 8-4-4-4-12 hexadecimal specification."
+   }
+  ],
+  "related": [
+   "hash-generator",
+   "password-generator",
+   "jwt-decoder",
+   "json-formatter",
+   "base64-encoder-decoder",
+   "url-encoder-decoder",
+   "regex-tester",
+   "csv-to-json"
+  ]
+ },
+ {
+  "slug": "jwt-decoder",
+  "cat": "dev",
+  "name": "JWT Decoder",
+  "icon": "shield-check",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "JWT Decoder Online Free – Decode JSON Web Tokens",
+  "meta": "Decode JWT header and payload, check expiry and issued-at times, and verify HS256 signatures. Private, offline.",
+  "lead": "Decode JWT header and payload, check expiry and issued-at times, and verify HS256 signatures. Private, offline.",
+  "desc": "Decode JWT header and payload, check expiry and issued-at times, and verify HS256 signatures",
+  "k": "json web token decode jwt",
+  "about": "<p>Inspect JSON Web Tokens safely in your browser: see the decoded header and claims, human-readable dates and expiry status, and verify HMAC signatures.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [],
+  "related": [
+   "hash-generator",
+   "password-generator",
+   "uuid-generator",
+   "json-formatter",
+   "base64-encoder-decoder",
+   "url-encoder-decoder",
+   "regex-tester",
+   "csv-to-json"
+  ]
+ },
+ {
+  "slug": "csv-to-json",
+  "cat": "dev",
+  "name": "CSV ⇄ JSON Converter",
+  "icon": "sheet",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "CSV to JSON Converter Online Free (and JSON to CSV)",
+  "meta": "Convert CSV to JSON and JSON to CSV with delimiter detection, headers and preview table. Free and private.",
+  "lead": "Convert CSV to JSON and JSON to CSV with delimiter detection, headers and preview table. Free and private.",
+  "desc": "Convert CSV to JSON and JSON to CSV with delimiter detection, headers and preview table",
+  "k": "csv json convert excel table",
+  "about": "<p>Turn spreadsheets into JSON arrays for APIs, or flatten JSON into CSV for Excel — with automatic delimiter detection.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [
+   {
+    "q": "Does it handle commas inside quoted CSV values?",
+    "a": "Yes. Our parser implements RFC-4180 quoting rules, so values like \"Austin, TX\" stay intact as a single field instead of splitting across columns."
+   },
+   {
+    "q": "Can I convert semicolon-delimited European CSV files?",
+    "a": "Yes. The Delimiter menu detects commas, semicolons, tabs and pipes automatically, or you can pick one yourself."
+   },
+   {
+    "q": "Is there a file size limit?",
+    "a": "Because conversion runs locally in your browser's memory, files up to several megabytes convert almost instantaneously with no server upload timeout."
+   }
+  ],
+  "related": [
+   "color-converter",
+   "json-formatter",
+   "base64-encoder-decoder",
+   "url-encoder-decoder",
+   "regex-tester",
+   "hash-generator",
+   "password-generator",
+   "uuid-generator"
+  ]
+ },
+ {
+  "slug": "color-converter",
+  "cat": "dev",
+  "name": "Color Converter",
+  "icon": "palette",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "Color Converter – HEX to RGB, HSL, CMYK & Palette",
+  "meta": "Convert colors between HEX, RGB, HSL, HSV and CMYK, check contrast and generate shades and palettes. Free.",
+  "lead": "Convert colors between HEX, RGB, HSL, HSV and CMYK, check contrast and generate shades and palettes. Free.",
+  "desc": "Convert colors between HEX, RGB, HSL, HSV and CMYK, check contrast and generate shades and palettes",
+  "k": "hex rgb hsl cmyk color picker palette",
+  "about": "<p>Pick or type any color to get every format, WCAG contrast ratios against white and black, and ready-made tints, shades and harmonies.</p>",
+  "steps": [
+   "Paste or type your input in the box (or open a file).",
+   "Pick the options you need — the output updates instantly.",
+   "Copy the result with one click or download it as a file."
+  ],
+  "faqs": [
+   {
+    "q": "How do I convert a HEX color to RGB?",
+    "a": "Type or paste a HEX code like #1F8181 into the color box. The RGB, HSL and other formats appear instantly, each ready to copy."
+   },
+   {
+    "q": "What's the difference between RGB and HSL?",
+    "a": "RGB describes a color as red, green, and blue light amounts (0-255 each). HSL describes the same color as hue (a position on the color wheel), saturation, and lightness, which is often more intuitive for adjusting a shade lighter, darker, or more muted."
+   },
+   {
+    "q": "Does this tool store or upload my colors?",
+    "a": "No. All conversion math runs locally in your browser with JavaScript. Nothing you enter is sent to a server or saved anywhere."
+   }
+  ],
+  "related": [
+   "csv-to-json",
+   "json-formatter",
+   "base64-encoder-decoder",
+   "url-encoder-decoder",
+   "regex-tester",
+   "hash-generator",
+   "password-generator",
+   "uuid-generator"
+  ]
+ },
+ {
+  "slug": "loan-emi-calculator",
+  "cat": "calc",
+  "top": true,
+  "name": "Loan EMI Calculator",
+  "icon": "landmark",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "Loan EMI Calculator – Monthly Payment & Amortization",
+  "meta": "Calculate monthly EMI for home, car and personal loans with total interest and a full amortization schedule. Free.",
+  "lead": "Calculate monthly EMI for home, car and personal loans with total interest and a full amortization schedule. Free.",
+  "desc": "Calculate monthly EMI for home, car and personal loans with total interest and a full amortization schedule",
+  "k": "emi mortgage loan monthly payment interest",
+  "about": "<p>Enter the loan amount, interest rate and tenure to get your monthly installment, total interest and a year-by-year amortization table you can download.</p>",
+  "steps": [
+   "Enter your values in the Loan EMI Calculator fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [
+   {
+    "q": "How is EMI calculated?",
+    "a": "EMI uses the standard reducing-balance formula: EMI = P x r x (1+r)^n / ((1+r)^n - 1), where P is the loan amount, r is the monthly interest rate (annual rate divided by 12 and by 100), and n is the number of monthly installments."
+   },
+   {
+    "q": "Does a longer loan tenure reduce my EMI?",
+    "a": "Yes, a longer tenure spreads the same principal over more installments, lowering the monthly EMI. However, it also increases the total interest you pay over the life of the loan, since interest accrues for longer."
+   },
+   {
+    "q": "Can I use this for home, car, and personal loans?",
+    "a": "Yes. The reducing-balance EMI formula used here applies to home loans, car loans, personal loans, and most other installment loans that charge interest on the outstanding balance."
+   }
+  ],
+  "related": [
+   "compound-interest-calculator",
+   "gst-vat-calculator",
+   "discount-calculator",
+   "percentage-calculator",
+   "age-calculator",
+   "bmi-calculator",
+   "date-difference-calculator"
+  ]
+ },
+ {
+  "slug": "compound-interest-calculator",
+  "cat": "calc",
+  "name": "Compound Interest Calculator",
+  "icon": "trending-up",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "Compound Interest Calculator with Monthly Contributions",
+  "meta": "Calculate compound interest with any compounding frequency and regular monthly deposits. Year-by-year growth table.",
+  "lead": "Calculate compound interest with any compounding frequency and regular monthly deposits. Year-by-year growth table.",
+  "desc": "Calculate compound interest with any compounding frequency and regular monthly deposits",
+  "k": "investment savings growth sip interest",
+  "about": "<p>See how your savings grow with compounding and regular contributions, with a clear yearly breakdown of deposits and interest.</p>",
+  "steps": [
+   "Enter your values in the Compound Interest Calculator fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [
+   {
+    "q": "What is the Rule of 72 for compound interest?",
+    "a": "Divide 72 by your annual return rate to estimate how many years it takes your money to double. At an 8% annual return, money doubles roughly every 72 / 8 = 9 years."
+   },
+   {
+    "q": "How do I see the inflation-adjusted (real) value?",
+    "a": "Divide the future balance by (1 + inflation rate) raised to the number of years. At 2.5% inflation, $343,780 in 20 years is worth about $209,800 in today’s money."
+   },
+   {
+    "q": "How much difference does daily vs. monthly compounding make?",
+    "a": "Very little compared to savings rate and return rate. On $10,000 at 5% for 10 years, monthly compounding yields $16,470 while daily compounding yields $16,487 — a $17 difference over a decade."
+   }
+  ],
+  "related": [
+   "loan-emi-calculator",
+   "gst-vat-calculator",
+   "discount-calculator",
+   "percentage-calculator",
+   "age-calculator",
+   "bmi-calculator",
+   "date-difference-calculator"
+  ]
+ },
+ {
+  "slug": "gst-vat-calculator",
+  "cat": "calc",
+  "name": "GST / VAT Calculator",
+  "icon": "receipt",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "GST / VAT / Sales Tax Calculator – Add or Remove Tax",
+  "meta": "Add or remove GST, VAT or sales tax from any amount. Shows net, tax and gross plus CGST/SGST split. Free.",
+  "lead": "Add or remove GST, VAT or sales tax from any amount. Shows net, tax and gross plus CGST/SGST split. Free.",
+  "desc": "Add or remove GST, VAT or sales tax from any amount",
+  "k": "gst vat sales tax inclusive exclusive",
+  "about": "<p>Works for GST in India, VAT in the UK and EU and sales tax anywhere: add tax to a net price or extract it from a gross price.</p>",
+  "steps": [
+   "Enter your values in the GST / VAT Calculator fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [],
+  "related": [
+   "loan-emi-calculator",
+   "compound-interest-calculator",
+   "discount-calculator",
+   "percentage-calculator",
+   "age-calculator",
+   "bmi-calculator",
+   "date-difference-calculator"
+  ]
+ },
+ {
+  "slug": "discount-calculator",
+  "cat": "calc",
+  "name": "Discount Calculator",
+  "icon": "tag",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "Discount Calculator – Sale Price & Savings",
+  "meta": "Calculate the sale price and savings for any discount, including double discounts and tax. Free and instant.",
+  "lead": "Calculate the sale price and savings for any discount, including double discounts and tax. Free and instant.",
+  "desc": "Calculate the sale price and savings for any discount, including double discounts and tax",
+  "k": "sale price percent off savings",
+  "about": "<p>Find the final price after a percentage or fixed discount, stack a second discount and add sales tax.</p>",
+  "steps": [
+   "Enter your values in the Discount Calculator fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [
+   {
+    "q": "How is the discounted price calculated?",
+    "a": "Multiply the original price by (1 - discount% / 100). For example, a $100 item at 20% off is 100 x (1 - 0.20) = $80. The amount saved is the original price minus the discounted price."
+   },
+   {
+    "q": "Does this work for multiple stacked discounts?",
+    "a": "Yes. Enter the second discount in “Extra discount %”. Stacked discounts are applied one after another, not added together: 30% off and then 10% off is 37% off in total, not 40%."
+   }
+  ],
+  "related": [
+   "loan-emi-calculator",
+   "compound-interest-calculator",
+   "gst-vat-calculator",
+   "percentage-calculator",
+   "age-calculator",
+   "bmi-calculator",
+   "date-difference-calculator"
+  ]
+ },
+ {
+  "slug": "percentage-calculator",
+  "cat": "calc",
+  "top": true,
+  "name": "Percentage Calculator",
+  "icon": "percent",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "Percentage Calculator – Percent Of, Change & Difference",
+  "meta": "Calculate X% of Y, what percent X is of Y, percentage increase/decrease and percentage difference. Free and instant.",
+  "lead": "Calculate X% of Y, what percent X is of Y, percentage increase/decrease and percentage difference. Free and instant.",
+  "desc": "Calculate X% of Y, what percent X is of Y, percentage increase/decrease and percentage difference",
+  "k": "percent percentage increase decrease change",
+  "about": "<p>Every common percentage calculation in one place with instant results as you type.</p>",
+  "steps": [
+   "Enter your values in the Percentage Calculator fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [
+   {
+    "q": "How do I calculate a percentage of a number?",
+    "a": "Divide the percentage by 100, then multiply by the number. For example, 20% of 150 is (20/100) x 150 = 30. The first calculator on this page does this automatically as you type."
+   },
+   {
+    "q": "What is the formula for percentage increase or decrease?",
+    "a": "Subtract the original value from the new value, divide by the original value, then multiply by 100: ((New - Old) / Old) x 100. A positive result is an increase, a negative result is a decrease."
+   },
+   {
+    "q": "Can I use decimals or negative numbers in this calculator?",
+    "a": "Yes. Every calculator on the page accepts decimals and negative numbers, so you can work with real-world figures like prices, discounts or year-over-year changes."
+   }
+  ],
+  "related": [
+   "age-calculator",
+   "bmi-calculator",
+   "date-difference-calculator",
+   "loan-emi-calculator",
+   "compound-interest-calculator",
+   "gst-vat-calculator",
+   "discount-calculator"
+  ]
+ },
+ {
+  "slug": "age-calculator",
+  "cat": "calc",
+  "name": "Age Calculator",
+  "icon": "cake",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "Age Calculator – Exact Age in Years, Months & Days",
+  "meta": "Find your exact age in years, months, days, weeks and hours, plus your next birthday countdown. Free.",
+  "lead": "Find your exact age in years, months, days, weeks and hours, plus your next birthday countdown. Free.",
+  "desc": "Find your exact age in years, months, days, weeks and hours, plus your next birthday countdown",
+  "k": "age birthday date of birth years old",
+  "about": "<p>Enter a date of birth to get the exact age on any date, total days lived and how long until the next birthday.</p>",
+  "steps": [
+   "Enter your values in the Age Calculator fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [
+   {
+    "q": "How is my exact age calculated?",
+    "a": "The calculator counts full years, then full months, then remaining days between your date of birth and the chosen date, correctly handling different month lengths and leap years rather than simply dividing total days by 365."
+   },
+   {
+    "q": "What is the “Age on this date” field for?",
+    "a": "It is set to today, so you see your current age. Change it to find someone’s age on any other date — useful for eligibility rules, forms, or working out how old someone was on a specific day."
+   },
+   {
+    "q": "Does this handle leap years correctly?",
+    "a": "Yes. The calculation is fully calendar-aware, so leap years, February's shorter length, and months of different lengths are all accounted for automatically."
+   }
+  ],
+  "related": [
+   "percentage-calculator",
+   "bmi-calculator",
+   "date-difference-calculator",
+   "loan-emi-calculator",
+   "compound-interest-calculator",
+   "gst-vat-calculator",
+   "discount-calculator"
+  ]
+ },
+ {
+  "slug": "bmi-calculator",
+  "cat": "calc",
+  "name": "BMI Calculator",
+  "icon": "heart-pulse",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "BMI Calculator – Body Mass Index (Metric & Imperial)",
+  "meta": "Calculate your Body Mass Index in kg/cm or lb/ft-in, see your category and healthy weight range. Free.",
+  "lead": "Calculate your Body Mass Index in kg/cm or lb/ft-in, see your category and healthy weight range. Free.",
+  "desc": "Calculate your Body Mass Index in kg/cm or lb/ft-in, see your category and healthy weight range",
+  "k": "body mass index weight health",
+  "about": "<p>Find your BMI and WHO weight category in metric or imperial units, with the healthy weight range for your height.</p>",
+  "steps": [
+   "Enter your values in the BMI Calculator fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [
+   {
+    "q": "What is BMI and how is it calculated?",
+    "a": "Body Mass Index is weight relative to height, calculated as weight in kilograms divided by height in meters squared (or 703 x weight in pounds divided by height in inches squared for imperial units)."
+   },
+   {
+    "q": "Is BMI accurate for everyone?",
+    "a": "BMI is a quick screening measure, not a diagnosis. It doesn't distinguish muscle from fat, so it can overestimate body fat in very muscular people and underestimate it in older adults who've lost muscle mass. Consult a doctor for a full health assessment."
+   },
+   {
+    "q": "What do the BMI categories mean?",
+    "a": "Under 18.5 is underweight, 18.5 to 24.9 is a healthy (normal) weight, 25 to 29.9 is overweight, and 30 or above is obese, based on World Health Organization thresholds."
+   }
+  ],
+  "related": [
+   "percentage-calculator",
+   "age-calculator",
+   "date-difference-calculator",
+   "loan-emi-calculator",
+   "compound-interest-calculator",
+   "gst-vat-calculator",
+   "discount-calculator"
+  ]
+ },
+ {
+  "slug": "date-difference-calculator",
+  "cat": "calc",
+  "name": "Date Difference Calculator",
+  "icon": "calendar-range",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "Days Between Dates Calculator – Date Difference",
+  "meta": "Count days, weeks, months and business days between two dates, or add/subtract days from a date. Free.",
+  "lead": "Count days, weeks, months and business days between two dates, or add/subtract days from a date. Free.",
+  "desc": "Count days, weeks, months and business days between two dates, or add/subtract days from a date",
+  "k": "days between dates count business days add days",
+  "about": "<p>Find the exact time between two dates — including working days — or calculate a date a number of days in the future or past.</p>",
+  "steps": [
+   "Enter your values in the Date Difference Calculator fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [],
+  "related": [
+   "percentage-calculator",
+   "age-calculator",
+   "bmi-calculator",
+   "loan-emi-calculator",
+   "compound-interest-calculator",
+   "gst-vat-calculator",
+   "discount-calculator"
+  ]
+ },
+ {
+  "slug": "unit-converter",
+  "cat": "convert",
+  "top": true,
+  "name": "Unit Converter",
+  "icon": "ruler",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "Unit Converter – Length, Weight, Temperature & More",
+  "meta": "Convert length, weight, temperature, area, volume, speed, time, data and pressure units instantly. Free.",
+  "lead": "Convert length, weight, temperature, area, volume, speed, time, data and pressure units instantly. Free.",
+  "desc": "Convert length, weight, temperature, area, volume, speed, time, data and pressure units instantly",
+  "k": "cm inch kg lb celsius fahrenheit km mile",
+  "about": "<p>Fast conversions across 10 categories and 100+ units, with every unit shown at once so you never need to convert twice.</p>",
+  "steps": [
+   "Enter your values in the Unit Converter fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [
+   {
+    "q": "Which units does this converter support?",
+    "a": "Twelve categories: length, weight, temperature, area, volume, speed, time, data size, pressure, energy, angle and fuel economy, each with metric and US/imperial units."
+   },
+   {
+    "q": "How accurate are the conversions?",
+    "a": "Length, weight and the other categories use exact, internationally recognized conversion factors (for example, 1 inch is exactly 2.54 cm). Temperature uses the exact Celsius, Fahrenheit and Kelvin formulas rather than a simple multiplier."
+   },
+   {
+    "q": "Why is temperature converted differently from length or weight?",
+    "a": "Celsius, Fahrenheit, and Kelvin don't share a common zero point, so temperature can't be converted with a simple multiplication like length or weight. This tool uses the correct offset formulas for each pair of units."
+   }
+  ],
+  "related": [
+   "time-zone-converter",
+   "timestamp-converter",
+   "number-base-converter"
+  ]
+ },
+ {
+  "slug": "time-zone-converter",
+  "cat": "convert",
+  "name": "Time Zone Converter",
+  "icon": "globe",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "Time Zone Converter – World Clock & Meeting Planner",
+  "meta": "Convert times between time zones worldwide with automatic daylight saving. Compare multiple cities at once. Free.",
+  "lead": "Convert times between time zones worldwide with automatic daylight saving. Compare multiple cities at once. Free.",
+  "desc": "Convert times between time zones worldwide with automatic daylight saving",
+  "k": "timezone world clock utc ist est pst gmt",
+  "about": "<p>Pick a date and time in one zone and see it in several cities simultaneously — daylight saving handled automatically.</p>",
+  "steps": [
+   "Enter your values in the Time Zone Converter fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [],
+  "related": [
+   "unit-converter",
+   "timestamp-converter",
+   "number-base-converter"
+  ]
+ },
+ {
+  "slug": "timestamp-converter",
+  "cat": "convert",
+  "name": "Unix Timestamp Converter",
+  "icon": "clock",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "Unix Timestamp Converter – Epoch to Date & Back",
+  "meta": "Convert Unix epoch timestamps (seconds or milliseconds) to human dates and back, in local time and UTC. Free.",
+  "lead": "Convert Unix epoch timestamps (seconds or milliseconds) to human dates and back, in local time and UTC. Free.",
+  "desc": "Convert Unix epoch timestamps (seconds or milliseconds) to human dates and back, in local time and UTC",
+  "k": "epoch unix time timestamp convert date",
+  "about": "<p>Translate epoch timestamps to readable dates in your time zone and UTC, or turn any date into a timestamp — with a live current-time clock.</p>",
+  "steps": [
+   "Enter your values in the Unix Timestamp Converter fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [
+   {
+    "q": "What is a Unix timestamp?",
+    "a": "A Unix timestamp is the number of seconds (sometimes milliseconds) that have elapsed since midnight UTC on January 1, 1970 — the Unix epoch. It's a compact, timezone-independent way to store a point in time."
+   },
+   {
+    "q": "How do I know if my timestamp is in seconds or milliseconds?",
+    "a": "Seconds-based timestamps for recent dates are 10 digits long and millisecond timestamps are 13 digits. The tool detects which one you pasted automatically."
+   },
+   {
+    "q": "Does this tool account for my timezone?",
+    "a": "Yes. Results are shown both in UTC and in your browser’s local time zone."
+   }
+  ],
+  "related": [
+   "unit-converter",
+   "time-zone-converter",
+   "number-base-converter"
+  ]
+ },
+ {
+  "slug": "number-base-converter",
+  "cat": "convert",
+  "name": "Number Base Converter",
+  "icon": "sigma",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "Binary, Decimal, Hex & Octal Converter",
+  "meta": "Convert numbers between binary, octal, decimal, hexadecimal and any base from 2 to 36, with big-number support.",
+  "lead": "Convert numbers between binary, octal, decimal, hexadecimal and any base from 2 to 36, with big-number support.",
+  "desc": "Convert numbers between binary, octal, decimal, hexadecimal and any base from 2 to 36, with big-number support",
+  "k": "binary hex decimal octal base convert",
+  "about": "<p>Type a number in any base and instantly see it in binary, octal, decimal, hexadecimal and a custom base — even very large numbers.</p>",
+  "steps": [
+   "Enter your values in the Number Base Converter fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ],
+  "faqs": [],
+  "related": [
+   "unit-converter",
+   "time-zone-converter",
+   "timestamp-converter"
+  ]
+ },
+ {
+  "slug": "etsy-fee-calculator",
+  "cat": "biz",
+  "top": true,
+  "name": "Etsy Fee Calculator",
+  "icon": "store",
+  "kind": "instant",
+  "script": "finance",
+  "appCat": "FinanceApplication",
+  "title": "Etsy Fee Calculator 2026 – Fees, Profit & Pricing",
+  "meta": "Free Etsy fee calculator for US, UK, CA, AU and EU sellers. See listing, 6.5% transaction, payment processing and Offsite Ads fees, plus your net profit.",
+  "lead": "Free Etsy fee calculator for US, UK, CA, AU and EU sellers. See listing, 6.5% transaction, payment processing and Offsite Ads fees, plus your net profit.",
+  "desc": "Listing, transaction, payment and Offsite Ads fees with net profit and break-even price",
+  "k": "etsy seller fees profit margin listing transaction offsite ads pricing",
+  "about": "<p>Enter your sale price, shipping, item cost and region to see every Etsy fee on an order: the per-item listing fee, the 6.5% transaction fee (on the item price and the shipping you charge), the payment processing fee for your country, Offsite Ads and, in the UK and EU, the regulatory operating fee. The calculator then shows your net profit, margin, break-even price and the price you need for a target margin.</p>",
+  "steps": [
+   "Pick your Etsy region and enter the sale price, the shipping you charge and your costs.",
+   "Choose whether the sale came from an Offsite Ad.",
+   "Read your net profit, fees and the price needed to reach your target margin."
+  ],
+  "faqs": [
+   {
+    "q": "How much does Etsy take per sale?",
+    "a": "In the US, Etsy charges a $0.20 listing fee per item, a 6.5% transaction fee on the item price plus the shipping you charge, and 3% + $0.25 for payment processing. On a $45 item with $6 shipping that is about $5.30 in fees, before any Offsite Ads fee."
+   },
+   {
+    "q": "Does Etsy charge the 6.5% transaction fee on shipping too?",
+    "a": "Yes. Etsy applies its 6.5% transaction fee and Etsy Payments processing percentage to the total order value, including both the item price and any shipping or gift-wrap fee you charge the buyer."
+   },
+   {
+    "q": "When are Etsy Offsite Ads mandatory?",
+    "a": "Shops that earn $10,000 USD or more in a trailing 12-month period are automatically enrolled at the reduced 12% Offsite Ads rate and cannot opt out. Shops under $10,000 can opt out, or stay enrolled at 15% per attributed order (capped at $100 per order)."
+   },
+   {
+    "q": "How much does an Etsy listing cost if a buyer purchases multiple quantities?",
+    "a": "Etsy charges $0.20 USD to publish the initial listing, plus an additional $0.20 multi-quantity renewal fee for each extra unit sold in the same order."
+   },
+   {
+    "q": "Why does my actual Etsy payout differ slightly by a few cents?",
+    "a": "When buyers live in a state or country with marketplace-facilitated sales tax or VAT, Etsy Payments calculates its payment processing percentage on the tax-inclusive total, which can add a small amount to the processing fee."
+   },
+   {
+    "q": "Is my Etsy shop pricing data stored anywhere?",
+    "a": "No. All calculations run locally in your web browser and are never uploaded or saved on our servers."
+   }
+  ],
+  "related": [
+   "ebay-fee-calculator",
+   "shopify-profit-calculator",
+   "paypal-fee-calculator",
+   "stripe-fee-calculator",
+   "discount-calculator",
+   "percentage-calculator",
+   "invoice-generator"
+  ]
+ },
+ {
+  "slug": "ebay-fee-calculator",
+  "cat": "biz",
+  "top": true,
+  "name": "eBay Fee Calculator",
+  "icon": "shopping-bag",
+  "kind": "instant",
+  "script": "finance",
+  "appCat": "FinanceApplication",
+  "title": "eBay Fee Calculator 2026 – Final Value Fee & Profit",
+  "meta": "Free eBay fee calculator for US, UK, CA and AU sellers. Estimate final value fees by category, per-order fees, sales tax, Promoted Listings and profit.",
+  "lead": "Free eBay fee calculator for US, UK, CA and AU sellers. Estimate final value fees by category, per-order fees, sales tax, Promoted Listings and profit.",
+  "desc": "Final value fee by category, Promoted Listings fee, profit, ROI and break-even price",
+  "k": "ebay seller fees final value fee promoted listings profit roi",
+  "about": "<p>eBay charges its final value fee on the whole order, including shipping and the sales tax the buyer pays, plus a small per-order fee. Pick your category rate, add any Promoted Listings ad rate and your costs, and the calculator shows your total eBay fees, net profit, margin, ROI and the lowest price that still breaks even.</p>",
+  "steps": [
+   "Enter the sold price, the shipping you charged and your item and shipping costs.",
+   "Pick the eBay category rate and add your Promoted Listings rate, if any.",
+   "Read your eBay fees, net profit, ROI and break-even price."
+  ],
+  "faqs": [
+   {
+    "q": "What is the eBay final value fee?",
+    "a": "For most categories it is 13.6% of the total amount of the sale (item, shipping and sales tax) plus $0.40 per order, or $0.30 for orders of $10 or less. Some categories, such as books, jewelry and guitars, use different rates."
+   },
+   {
+    "q": "Does eBay charge final value fees on sales tax?",
+    "a": "Yes. eBay calculates its Final Value Fee and Promoted Listings Standard percentage on the total transaction amount, including item price, shipping, handling, and any state or local sales tax collected from the buyer."
+   },
+   {
+    "q": "What is eBay's per-order fee in 2026?",
+    "a": "In the US, eBay charges $0.30 per order for orders $10.00 or less and $0.40 per order for orders over $10.00 (in addition to the category percentage)."
+   },
+   {
+    "q": "How does the Top Rated Plus discount work?",
+    "a": "Top Rated Sellers who offer same-day or 1-business-day handling and 30-day free returns receive a 10% discount on the percentage portion of their Final Value Fee (the discount does not apply to the $0.30/$0.40 per-order fee or Promoted Listings)."
+   },
+   {
+    "q": "How is ROI different from profit margin on eBay?",
+    "a": "Profit margin is Net Profit divided by Gross Revenue (selling price + shipping), while ROI is Net Profit divided by your actual cash cost (item COGS + shipping supplies). Resellers track ROI to measure how fast their inventory capital grows."
+   }
+  ],
+  "related": [
+   "etsy-fee-calculator",
+   "shopify-profit-calculator",
+   "paypal-fee-calculator",
+   "stripe-fee-calculator",
+   "discount-calculator",
+   "percentage-calculator"
+  ]
+ },
+ {
+  "slug": "paypal-fee-calculator",
+  "cat": "biz",
+  "top": true,
+  "name": "PayPal Fee Calculator",
+  "icon": "wallet",
+  "kind": "instant",
+  "script": "finance",
+  "appCat": "FinanceApplication",
+  "title": "PayPal Fee Calculator 2026 – With Reverse Mode",
+  "meta": "Free PayPal fee calculator: see what you keep after Goods & Services, invoice, card and international fees, or how much to ask for to receive an exact amount.",
+  "lead": "Free PayPal fee calculator: see what you keep after Goods & Services, invoice, card and international fees, or how much to ask for to receive an exact amount.",
+  "desc": "See what you keep after PayPal fees, or what to ask for to receive an exact amount",
+  "k": "paypal fees goods services invoice reverse international currency conversion",
+  "about": "<p>Choose the type of PayPal payment and where the payer is, then enter an amount. In normal mode you see the fee and what lands in your account. In reverse mode you enter the amount you want to receive, and the calculator tells you exactly how much to ask the payer to send so the fees are covered.</p>",
+  "steps": [
+   "Choose normal or reverse mode and enter the amount.",
+   "Pick the transaction type and whether the payer is abroad or pays in another currency.",
+   "Read the PayPal fee, your net amount and the effective fee rate."
+  ],
+  "faqs": [
+   {
+    "q": "What is the current US PayPal Goods & Services fee?",
+    "a": "For domestic US Goods & Services transactions, PayPal charges 2.99% plus a $0.49 fixed fee. PayPal Checkout and PayPal Invoicing are charged at 3.49% + $0.49."
+   },
+   {
+    "q": "How much extra does PayPal charge for international payments?",
+    "a": "PayPal adds a 1.50% international commercial transaction fee on top of domestic rates when the buyer's account is registered outside your country, plus a 3%–4% currency conversion markup if currency conversion is required."
+   },
+   {
+    "q": "Can I legally pass PayPal fees to my client?",
+    "a": "Instead of labeling a separate 'PayPal surcharge' (which can violate card network or regional rules), most freelancers build payment processing costs directly into their quoted project or invoice rate using our Reverse Mode."
+   },
+   {
+    "q": "Does PayPal refund fees when I issue a refund?",
+    "a": "No. Under PayPal's merchant policy, neither the percentage fee nor the fixed fee is refunded when you refund a customer's payment."
+   },
+   {
+    "q": "How do I calculate how much to charge to cover PayPal fees?",
+    "a": "Use reverse mode. It divides the amount you want to keep plus the fixed fee by (1 − the percentage fee). To keep $500 with a 2.99% + $0.49 fee, ask for $515.92."
+   }
+  ],
+  "related": [
+   "stripe-fee-calculator",
+   "freelance-fee-calculator",
+   "invoice-generator",
+   "etsy-fee-calculator",
+   "ebay-fee-calculator",
+   "percentage-calculator"
+  ]
+ },
+ {
+  "slug": "stripe-fee-calculator",
+  "cat": "biz",
+  "name": "Stripe Fee Calculator",
+  "icon": "credit-card",
+  "kind": "instant",
+  "script": "finance",
+  "appCat": "FinanceApplication",
+  "title": "Stripe Fee Calculator 2026 – US, UK, EU, CA & AU",
+  "meta": "Free Stripe fee calculator with US (2.9% + 30¢), UK, EU, Canada and Australia pricing, international cards, currency conversion, Billing and reverse mode.",
+  "lead": "Free Stripe fee calculator with US (2.9% + 30¢), UK, EU, Canada and Australia pricing, international cards, currency conversion, Billing and reverse mode.",
+  "desc": "Stripe fees per payment and per month, international cards and reverse pricing",
+  "k": "stripe fees card processing payment international billing reverse",
+  "about": "<p>Pick your Stripe account region, the card type and any add-on such as Billing or Invoicing. The calculator shows the Stripe fee per payment, your payout, the effective rate and your monthly fees at your transaction volume. Reverse mode tells you what to charge to receive a set amount.</p>",
+  "steps": [
+   "Choose your Stripe region and enter the amount and monthly number of payments.",
+   "Pick the card type and any Stripe add-on you use.",
+   "Read the fee per payment, your payout and your monthly Stripe costs."
+  ],
+  "faqs": [
+   {
+    "q": "What is Stripe's standard US credit card fee?",
+    "a": "Stripe's standard US online card processing rate is 2.9% + $0.30 per successful charge. International cards add 1.5%, and currency conversion adds another 1%."
+   },
+   {
+    "q": "Why is Stripe cheaper in the UK, EU, and Australia?",
+    "a": "Interchange fee caps in the UK, EEA, and Australia allow Stripe to offer lower domestic card rates (such as 1.5% + £0.20 in the UK and 1.75% + A$0.30 in Australia), though non-domestic cards incur higher international rates."
+   },
+   {
+    "q": "Does Stripe refund processing fees if I refund a customer?",
+    "a": "No. Like PayPal, Stripe does not return the original processing fee when you issue a full or partial refund."
+   },
+   {
+    "q": "How do I charge a customer so I receive an exact amount after Stripe fees?",
+    "a": "Choose “Charge needed for a net amount” above. The calculator applies (desired net + fixed fee) ÷ (1 − total percentage rate), so your payout equals your exact target."
+   }
+  ],
+  "related": [
+   "paypal-fee-calculator",
+   "shopify-profit-calculator",
+   "invoice-generator",
+   "freelance-fee-calculator",
+   "etsy-fee-calculator",
+   "percentage-calculator"
+  ]
+ },
+ {
+  "slug": "shopify-profit-calculator",
+  "cat": "biz",
+  "name": "Shopify Profit Calculator",
+  "icon": "shopping-cart",
+  "kind": "instant",
+  "script": "finance",
+  "appCat": "FinanceApplication",
+  "title": "Shopify Profit Calculator – Margin & Break-Even ROAS",
+  "meta": "Free Shopify profit calculator: net profit per order after Shopify Payments fees, product and shipping costs and ads, plus break-even ROAS and monthly profit.",
+  "lead": "Free Shopify profit calculator: net profit per order after Shopify Payments fees, product and shipping costs and ads, plus break-even ROAS and monthly profit.",
+  "desc": "Profit per order, break-even ROAS, max ad cost per order and monthly store profit",
+  "k": "shopify profit margin roas cpa ecommerce dropshipping ads break even",
+  "about": "<p>Enter your average order value, product and fulfilment costs, Shopify plan and ad cost per order. You get your net profit per order, the break-even ROAS your ads must reach, the most you can pay to acquire an order, and your monthly profit after the plan price and app costs.</p>",
+  "steps": [
+   "Enter your order price and your product and shipping costs.",
+   "Pick your Shopify plan and enter your ad cost per order, orders per month and app costs.",
+   "Read your profit per order, break-even ROAS and monthly net profit."
+  ],
+  "faqs": [
+   {
+    "q": "What is break-even ROAS?",
+    "a": "Break-even ROAS is the return on ad spend at which ads exactly pay for themselves. It equals your order revenue divided by your profit per order before ads. If an order earns $68 and leaves $40 before ads, you need a ROAS of 1.7× to break even."
+   },
+   {
+    "q": "What is a healthy Break-Even ROAS for a Shopify store?",
+    "a": "Most profitable DTC stores aim for a Break-Even ROAS under 1.6x–1.8x (meaning at least a 55%–65% gross margin after COGS, shipping, and card fees) so paid acquisition campaigns have room to stay profitable."
+   },
+   {
+    "q": "Does Shopify charge an extra transaction fee if I use PayPal or another gateway?",
+    "a": "If you use Shopify Payments, there is $0 extra Shopify transaction fee. If you disable Shopify Payments and use a third-party gateway, Shopify adds a 2% (Basic), 1% (Grow), or 0.6% (Advanced) transaction fee on top of your processor's rate."
+   },
+   {
+    "q": "Should I include return rate in my COGS?",
+    "a": "Yes. If 5% of orders are refunded or damaged in transit, adding 5% to your COGS or fulfillment cost gives a much more realistic monthly profit forecast."
+   }
+  ],
+  "related": [
+   "etsy-fee-calculator",
+   "ebay-fee-calculator",
+   "stripe-fee-calculator",
+   "paypal-fee-calculator",
+   "discount-calculator",
+   "percentage-calculator"
+  ]
+ },
+ {
+  "slug": "freelance-fee-calculator",
+  "cat": "biz",
+  "name": "Freelance Fee Calculator",
+  "h1": "Upwork & Fiverr Fee Calculator",
+  "navName": "Upwork & Fiverr Fees",
+  "icon": "hand-coins",
+  "kind": "instant",
+  "script": "finance",
+  "appCat": "FinanceApplication",
+  "title": "Upwork & Fiverr Fee Calculator – Freelancer Take-Home",
+  "meta": "Calculate Upwork (10% or 15%) and Fiverr (20%) freelancer fees, withdrawal costs and yearly fees, or the rate to quote to take home a set amount.",
+  "lead": "Calculate Upwork (10% or 15%) and Fiverr (20%) freelancer fees, withdrawal costs and yearly fees, or the rate to quote to take home a set amount.",
+  "desc": "Upwork, Fiverr and Freelancer.com fees, take-home pay and the rate to quote",
+  "k": "upwork fiverr freelancer fees service fee take home quote rate contra",
+  "about": "<p>Pick your platform and enter what the client pays to see the service fee, the withdrawal fee and what you actually take home, per project and per year. Switch to reverse mode to find the price to quote so you still receive the amount you want after fees.</p>",
+  "steps": [
+   "Pick your freelance platform and enter the project amount.",
+   "Add the withdrawal fee and how many similar projects you do a year.",
+   "Read your take-home pay, or switch to reverse mode to get the rate to quote."
+  ],
+  "faqs": [
+   {
+    "q": "How much does Upwork take from freelancers?",
+    "a": "Upwork charges freelancers a service fee on each payment, typically 10%, and up to 15% in some cases. On a $1,500 project at 10%, Upwork keeps $150 before any withdrawal fee."
+   },
+   {
+    "q": "How much does Fiverr take?",
+    "a": "Fiverr keeps 20% of every order, including tips. A $100 gig pays you $80 before withdrawal fees."
+   },
+   {
+    "q": "Are Upwork and Fiverr fees tax deductible?",
+    "a": "In the US, UK, Canada, and Australia, marketplace commissions and payment processing fees are generally deductible ordinary business expenses on Schedule C (or equivalent self-employment tax returns), reducing your taxable net income."
+   }
+  ],
+  "related": [
+   "freelance-tax-calculator",
+   "hourly-to-salary-calculator",
+   "invoice-generator",
+   "paypal-fee-calculator",
+   "stripe-fee-calculator",
+   "percentage-calculator"
+  ]
+ },
+ {
+  "slug": "invoice-generator",
+  "cat": "biz",
+  "top": true,
+  "name": "Invoice Generator",
+  "icon": "receipt",
+  "kind": "instant",
+  "script": "finance",
+  "appCat": "BusinessApplication",
+  "title": "Free Invoice Generator – PDF, No Signup, No Watermark",
+  "meta": "Create a professional invoice and download it as a PDF in seconds. Line items, tax, discount and any currency. No signup, no watermark, nothing uploaded.",
+  "lead": "Create a professional invoice and download it as a PDF in seconds. Line items, tax, discount and any currency. No signup, no watermark, nothing uploaded.",
+  "desc": "Make a professional PDF invoice with line items, tax and discount. No signup",
+  "k": "invoice maker template pdf bill receipt freelancer small business",
+  "about": "<p>Fill in your details and your client’s, add line items, and set tax and discount rates. The preview updates as you type, and one click downloads a clean PDF invoice with no watermark. Your business details and the next invoice number are remembered in your browser for next time, and nothing is uploaded to a server.</p>",
+  "steps": [
+   "Enter your business details, your client’s details and the invoice dates.",
+   "Add line items with quantity and rate, and set any tax or discount.",
+   "Check the preview, then download the PDF or print it."
+  ],
+  "faqs": [
+   {
+    "q": "Does this invoice generator add a watermark or require signup?",
+    "a": "No. Your exported PDF invoice has zero branding watermarks and requires no account or email address."
+   },
+   {
+    "q": "Are my client names and invoice totals stored on a server?",
+    "a": "Never. The invoice and the PDF are created entirely in your browser. Only your own business details and the next invoice number are remembered on your device, so the next invoice is quicker to make."
+   },
+   {
+    "q": "How do I save the invoice as a PDF file?",
+    "a": "Click “Download PDF”. The PDF is created instantly in your browser and saved to your downloads folder — no print dialog needed. Click “Print” if you want a paper copy instead."
+   },
+   {
+    "q": "Can I bill in British Pounds, Euros, Indian Rupees or other currencies?",
+    "a": "Yes. Pick any of 26 currencies, including USD, GBP, EUR, INR, CAD and AUD, from the Currency menu and every amount on the invoice is formatted in it."
+   },
+   {
+    "q": "What should an invoice include?",
+    "a": "An invoice number, the issue and due dates, your business name and contact details, the client’s details, a list of items or services with quantities and prices, any tax, the total due and how to pay."
+   }
+  ],
+  "related": [
+   "freelance-fee-calculator",
+   "paypal-fee-calculator",
+   "stripe-fee-calculator",
+   "freelance-tax-calculator",
+   "gst-vat-calculator",
+   "hourly-to-salary-calculator"
+  ]
+ },
+ {
+  "slug": "freelance-tax-calculator",
+  "cat": "calc",
+  "name": "Self-Employment Tax Calculator",
+  "h1": "US 1099 Self-Employment Tax Calculator (2026)",
+  "navName": "1099 Tax Calculator",
+  "icon": "landmark",
+  "kind": "instant",
+  "script": "finance",
+  "appCat": "FinanceApplication",
+  "title": "1099 Self-Employment Tax Calculator 2026 – Quarterly",
+  "meta": "Free 2026 US 1099 tax calculator: 15.3% self-employment tax, federal brackets, QBI deduction, state tax and your Q1–Q4 estimated payments.",
+  "lead": "Free 2026 US 1099 tax calculator: 15.3% self-employment tax, federal brackets, QBI deduction, state tax and your Q1–Q4 estimated payments.",
+  "desc": "2026 self-employment tax, federal and state income tax and quarterly payments",
+  "k": "1099 self employment tax freelancer quarterly estimated irs qbi 2026 us",
+  "about": "<p>Enter your 1099 income, business expenses and filing status to estimate your 2026 self-employment tax (Social Security and Medicare), federal income tax with the 2026 brackets and standard deduction, the 20% QBI deduction and an approximate state tax. You also get your four quarterly estimated payments and due dates.</p>",
+  "steps": [
+   "Enter your 2026 1099 income and deductible business expenses.",
+   "Pick your filing status, your state and any retirement contributions.",
+   "Read your total tax, effective rate and quarterly estimated payment."
+  ],
+  "faqs": [
+   {
+    "q": "What is the self-employment tax rate for 2026?",
+    "a": "It is 15.3% of 92.35% of your net self-employment earnings: 12.4% for Social Security on earnings up to $184,500 in 2026, and 2.9% for Medicare on all earnings. An extra 0.9% Medicare tax applies above $200,000 ($250,000 for married couples filing jointly)."
+   },
+   {
+    "q": "When are 2026 quarterly estimated taxes due?",
+    "a": "April 15, June 15 and September 15, 2026, and January 15, 2027. If a date falls on a weekend or holiday, the deadline moves to the next business day."
+   },
+   {
+    "q": "Is this tax estimate exact?",
+    "a": "No. It is a planning estimate based on 2026 federal figures and a simplified state rate. Credits, other income and local rules can change your bill, so check with a tax professional before you file."
+   },
+   {
+    "q": "Why is self-employment tax multiplied by 92.35%?",
+    "a": "92.35% equals 100% minus 7.65% (the employer half of FICA). The IRS reduces your net self-employment earnings by 7.65% before multiplying by 15.3% so freelancers aren't taxed on the employer-equivalent share."
+   },
+   {
+    "q": "What business expenses lower my 1099 taxes?",
+    "a": "Ordinary and necessary expenses on Schedule C — including software subscriptions, laptop/equipment, home office deduction, business insurance, freelance platform fees (Upwork/Fiverr/Stripe), accounting fees, and business mileage — lower both your federal income tax AND your 15.3% self-employment tax."
+   },
+   {
+    "q": "Does contributing to a Solo 401(k) or SEP-IRA reduce self-employment tax?",
+    "a": "Retirement contributions reduce your federal (and usually state) income tax, though they do not reduce the 15.3% self-employment tax calculated on Schedule SE."
+   }
+  ],
+  "related": [
+   "freelance-fee-calculator",
+   "hourly-to-salary-calculator",
+   "invoice-generator",
+   "compound-interest-calculator",
+   "percentage-calculator",
+   "loan-emi-calculator"
+  ]
+ },
+ {
+  "slug": "hourly-to-salary-calculator",
+  "cat": "calc",
+  "name": "Hourly to Salary Calculator",
+  "icon": "banknote",
+  "kind": "instant",
+  "script": "finance",
+  "appCat": "FinanceApplication",
+  "title": "Hourly to Salary Calculator – Annual, Monthly & Weekly",
+  "meta": "Convert an hourly wage to an annual salary, or a salary to an hourly rate, with overtime, paid weeks, take-home pay and bi-weekly and monthly paychecks.",
+  "lead": "Convert an hourly wage to an annual salary, or a salary to an hourly rate, with overtime, paid weeks, take-home pay and bi-weekly and monthly paychecks.",
+  "desc": "Convert hourly pay to salary or salary to hourly, with overtime and take-home pay",
+  "k": "hourly wage salary converter annual pay paycheck biweekly overtime",
+  "about": "<p>Convert between hourly pay and a yearly salary using your real hours per week, paid weeks per year and overtime at 1.5×. The calculator breaks the result down into daily, weekly, bi-weekly, semi-monthly and monthly pay, and estimates take-home pay at your tax rate.</p>",
+  "steps": [
+   "Choose hourly-to-salary or salary-to-hourly and enter the amount.",
+   "Set your hours per week, paid weeks per year and any overtime.",
+   "Read your pay per year, month, paycheck and hour, before and after tax."
+  ],
+  "faqs": [
+   {
+    "q": "How much is $35 an hour annually?",
+    "a": "At 40 hours per week and 52 paid weeks per year, $35 per hour equals $72,800 gross per year, $6,066.67 per month, or $2,800 bi-weekly before taxes."
+   },
+   {
+    "q": "What is the difference between bi-weekly and semi-monthly pay?",
+    "a": "Bi-weekly pay occurs every two weeks (26 paychecks per year, meaning two months have 3 paychecks), while semi-monthly pay occurs twice a month on fixed dates like the 1st and 15th (24 paychecks per year)."
+   },
+   {
+    "q": "How do I compare a W-2 salary against a 1099 freelance hourly rate?",
+    "a": "Contractors pay 15.3% self-employment tax, fund their own health insurance, and get no paid holidays or 401(k) match. As a rule of thumb, add 25%–35% to a W-2 hourly equivalent when setting a 1099 freelance rate."
+   }
+  ],
+  "related": [
+   "freelance-tax-calculator",
+   "freelance-fee-calculator",
+   "percentage-calculator",
+   "compound-interest-calculator",
+   "loan-emi-calculator",
+   "date-difference-calculator"
+  ]
+ },
+ {
+  "slug": "mortgage-calculator",
+  "cat": "calc",
+  "top": true,
+  "name": "Mortgage Calculator",
+  "icon": "house",
+  "kind": "instant",
+  "script": "finance",
+  "appCat": "FinanceApplication",
+  "title": "Mortgage Calculator – With Taxes, PMI & Extra Payments",
+  "meta": "Free mortgage calculator with property tax, insurance, HOA, PMI and extra payments. See your monthly payment, interest saved and a yearly amortization schedule.",
+  "lead": "Free mortgage calculator with property tax, insurance, HOA, PMI and extra payments. See your monthly payment, interest saved and a yearly amortization schedule.",
+  "desc": "Monthly payment with taxes, insurance, HOA and PMI, plus extra-payment savings",
+  "k": "mortgage home loan monthly payment piti pmi amortization extra payment house",
+  "about": "<p>Enter the home price, down payment, rate and term to get your full monthly payment: principal and interest, property tax, home insurance, HOA fees and PMI if you put down less than 20%. Add an extra monthly payment to see how much interest you save and how much sooner the loan is paid off. Download the yearly amortization schedule as a CSV file.</p>",
+  "steps": [
+   "Enter the home price, down payment, interest rate and loan term.",
+   "Add property tax, insurance, HOA fees and any extra monthly payment.",
+   "Read your monthly payment, interest saved and the amortization schedule."
+  ],
+  "faqs": [
+   {
+    "q": "How much house can I afford with the 28/36 rule?",
+    "a": "Under the classic US 28/36 guideline, your total monthly housing cost (PITI + HOA + PMI) should stay at or below 28% of gross monthly income, and all monthly debts combined (mortgage, auto, student loans, cards) should stay at or below 36%."
+   },
+   {
+    "q": "Is a 15-year or 30-year fixed mortgage better?",
+    "a": "A 15-year mortgage carries a lower interest rate and saves more than half the lifetime interest, but raises the required monthly payment significantly. Many homeowners choose a 30-year loan for flexibility and add voluntary extra principal payments each month."
+   },
+   {
+    "q": "Does making extra mortgage payments reduce my monthly payment?",
+    "a": "Extra principal payments do not lower your minimum monthly payment (unless you formally recast the loan), but they immediately reduce the principal balance so less interest accrues each month and your loan finishes years earlier."
+   },
+   {
+    "q": "Can I export the amortization table to Excel or Google Sheets?",
+    "a": "Yes. Click “Download schedule (CSV)” above the amortization table to save the complete year-by-year schedule as a CSV file that opens in Excel or Google Sheets."
+   },
+   {
+    "q": "How much do extra payments save?",
+    "a": "Extra principal payments reduce the balance that interest is charged on. On a $336,000, 30-year loan at 6.5%, paying $200 more each month saves over $100,000 in interest and pays the loan off more than 6 years sooner."
+   }
+  ],
+  "related": [
+   "loan-emi-calculator",
+   "auto-loan-calculator",
+   "compound-interest-calculator",
+   "percentage-calculator",
+   "hourly-to-salary-calculator",
+   "date-difference-calculator"
+  ]
+ },
+ {
+  "slug": "auto-loan-calculator",
+  "cat": "calc",
+  "name": "Auto Loan Calculator",
+  "icon": "car",
+  "kind": "instant",
+  "script": "finance",
+  "appCat": "FinanceApplication",
+  "title": "Auto Loan Calculator – Car Payment With Tax & Trade-In",
+  "meta": "Free car loan calculator with sales tax, fees, down payment and trade-in. Get your monthly car payment and compare 36- to 84-month loan terms.",
+  "lead": "Free car loan calculator with sales tax, fees, down payment and trade-in. Get your monthly car payment and compare 36- to 84-month loan terms.",
+  "desc": "Monthly car payment with tax, fees and trade-in, compared across loan terms",
+  "k": "auto loan car payment vehicle finance apr trade in sales tax",
+  "about": "<p>Enter the vehicle price, down payment, trade-in value, sales tax, fees and APR. The calculator works out the out-the-door price, the amount you finance, your monthly payment and total interest, and compares the same loan over 36, 48, 60, 72 and 84 months so you can see how a longer term raises the total cost.</p>",
+  "steps": [
+   "Enter the car price, down payment and trade-in value.",
+   "Add the sales tax rate, fees, APR and loan term.",
+   "Read your monthly payment and compare the total cost across terms."
+  ],
+  "faqs": [
+   {
+    "q": "Does a trade-in reduce sales tax on a car?",
+    "a": "In most US states (except California, Hawaii, Virginia, and a few others), sales tax is charged only on the net difference between the new vehicle price and your trade-in allowance — which can save hundreds of dollars."
+   },
+   {
+    "q": "How much extra does a 72-month vs. 48-month car loan cost?",
+    "a": "On a $30,000 loan at 6.5% APR, a 48-month loan costs about $4,150 in interest while a 72-month loan costs about $6,309 — over $2,150 more (often even more, because longer terms usually carry higher APRs)."
+   },
+   {
+    "q": "Should I get pre-approved before going to the dealership?",
+    "a": "Yes. Getting pre-approved by a bank or credit union gives you a baseline APR so the dealership finance office has to beat your rate to win your loan."
+   }
+  ],
+  "related": [
+   "loan-emi-calculator",
+   "mortgage-calculator",
+   "compound-interest-calculator",
+   "percentage-calculator",
+   "discount-calculator",
+   "hourly-to-salary-calculator"
+  ]
+ },
+ {
+  "slug": "random-number-generator",
+  "cat": "calc",
+  "name": "Random Number Generator",
+  "icon": "dices",
+  "kind": "instant",
+  "script": "calc",
+  "appCat": "UtilitiesApplication",
+  "title": "Random Number Generator – Pick Numbers in Any Range",
+  "meta": "Free random number generator. Pick one or many numbers in any range, with no repeats, sorting or decimals, using a cryptographically secure generator.",
+  "lead": "Free random number generator. Pick one or many numbers in any range, with no repeats, sorting or decimals, using a cryptographically secure generator.",
+  "desc": "Pick random numbers in any range, with no repeats, dice and lottery presets",
+  "k": "random number picker generator dice lottery raffle rng",
+  "about": "<p>Set a minimum and maximum and how many numbers you need. Turn on “no repeats” for raffles and lotteries, sort the results, or switch to decimals. Numbers come from your browser’s cryptographically secure random generator, with no bias toward any value.</p>",
+  "steps": [
+   "Enter the minimum, maximum and how many numbers you want.",
+   "Choose whether numbers can repeat, and whether to sort them.",
+   "Press Generate, then copy the results."
+  ],
+  "faqs": [
+   {
+    "q": "Is this random number generator truly random?",
+    "a": "Numbers are generated with the Web Crypto API's crypto.getRandomValues, a cryptographically secure random source built into your browser, using rejection sampling so every value in your range is equally likely — unlike naive uses of Math.random, which can be slightly biased."
+   },
+   {
+    "q": "Can I generate numbers without duplicates?",
+    "a": "Yes. Turn on “No repeats” and each number will be unique. If you ask for more numbers than the range can supply, the tool shows an error instead of guessing."
+   },
+   {
+    "q": "What's the maximum range or count supported?",
+    "a": "You can generate 1 to 1,000 numbers at a time, as whole numbers or with up to 3 decimal places. The minimum and maximum can be any numbers up to about ±4.5 quadrillion, as long as the minimum is not larger than the maximum."
+   }
+  ],
+  "related": [
+   "password-generator",
+   "uuid-generator",
+   "percentage-calculator",
+   "date-difference-calculator",
+   "age-calculator",
+   "unit-converter"
+  ]
+ },
+ {
+  "slug": "cron-expression-generator",
+  "cat": "dev",
+  "name": "Cron Expression Generator",
+  "icon": "calendar-clock",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "Cron Expression Generator & Explainer – Next Run Times",
+  "meta": "Build and decode cron expressions in plain English. Pick presets, edit each field and preview the next scheduled run times in your time zone or UTC.",
+  "lead": "Build and decode cron expressions in plain English. Pick presets, edit each field and preview the next scheduled run times in your time zone or UTC.",
+  "desc": "Build and explain cron schedules in plain English and preview the next run times",
+  "k": "cron crontab schedule expression job linux generator explainer",
+  "about": "<p>Type a cron expression or edit the five fields (minute, hour, day of month, month and day of week) and the tool explains the schedule in plain English, checks it for mistakes and lists the next run times in your time zone or in UTC. It understands ranges, lists, steps, month and weekday names and shortcuts such as @daily.</p>",
+  "steps": [
+   "Type a cron expression, pick a preset or edit the five fields.",
+   "Read the plain-English description and check for errors.",
+   "Check the next run times, then copy the expression."
+  ],
+  "faqs": [
+   {
+    "q": "What do the five cron fields mean?",
+    "a": "In order: minute (0–59), hour (0–23), day of month (1–31), month (1–12) and day of week (0–6, where 0 is Sunday). So 0 9 * * 1-5 means 9:00 AM, Monday to Friday."
+   },
+   {
+    "q": "What happens if I set both day of month and day of week?",
+    "a": "Standard cron runs the job when either one matches. For example, 0 0 1 * 1 runs at midnight on the 1st of every month and also every Monday."
+   },
+   {
+    "q": "What timezone does GitHub Actions or Cloudflare Cron Triggers use?",
+    "a": "Cloud cron schedulers like GitHub Actions, Cloudflare Workers, and Vercel Cron evaluate schedules in UTC, whereas a Linux server crontab uses the host machine's local timezone."
+   },
+   {
+    "q": "Is Sunday 0 or 7 in cron?",
+    "a": "In standard POSIX cron, 0 represents Sunday (and many parsers also accept 7 as Sunday), 1 is Monday, through 6 for Saturday."
+   }
+  ],
+  "related": [
+   "timestamp-converter",
+   "regex-tester",
+   "json-formatter",
+   "uuid-generator",
+   "time-zone-converter",
+   "date-difference-calculator"
+  ]
+ },
+ {
+  "slug": "markdown-previewer",
+  "cat": "dev",
+  "name": "Markdown Previewer",
+  "icon": "eye",
+  "kind": "instant",
+  "script": "dev",
+  "appCat": "DeveloperApplication",
+  "title": "Markdown Previewer – Live Markdown to HTML Editor",
+  "meta": "Free online Markdown editor with live preview. Supports GitHub tables, task lists and code blocks. Copy the HTML or download .html and .md files.",
+  "lead": "Free online Markdown editor with live preview. Supports GitHub tables, task lists and code blocks. Copy the HTML or download .html and .md files.",
+  "desc": "Write Markdown with a live preview, then copy the HTML or download the file",
+  "k": "markdown preview editor md html readme github gfm",
+  "about": "<p>Write or paste Markdown on the left and see the formatted result on the right as you type. GitHub-flavored Markdown is supported, including tables, task lists, strikethrough and fenced code blocks. Copy the clean, sanitized HTML, or download your work as an .html page or a .md file. Your text is saved in your browser so you can come back to it.</p>",
+  "steps": [
+   "Type or paste Markdown, or open a .md file.",
+   "Watch the live preview, or switch to the HTML tab to see the code.",
+   "Copy the HTML or download it as a .html or .md file."
+  ],
+  "faqs": [
+   {
+    "q": "What Markdown syntax does this previewer support?",
+    "a": "GitHub-flavored Markdown: headings, bold, italic, strikethrough, inline code, fenced code blocks, links, images, ordered and unordered lists, task lists, tables and blockquotes."
+   },
+   {
+    "q": "Is the rendered HTML safe from malicious code?",
+    "a": "Yes. The HTML is cleaned with DOMPurify before it is shown or copied, so script tags, event handlers and other unsafe code are removed."
+   },
+   {
+    "q": "Can I use this to write README files or blog posts?",
+    "a": "Yes. It's a great way to draft README files, blog posts, or documentation and see exactly how the formatting will look before publishing."
+   }
+  ],
+  "related": [
+   "word-counter",
+   "case-converter",
+   "json-formatter",
+   "text-to-slug",
+   "lorem-ipsum-generator",
+   "text-diff-checker"
+  ]
+ },
+ {
+  "slug": "text-to-slug",
+  "cat": "text",
+  "name": "Text to Slug Converter",
+  "navName": "Text to Slug",
+  "icon": "link",
+  "kind": "instant",
+  "script": "text",
+  "appCat": "UtilitiesApplication",
+  "title": "Text to Slug Converter – SEO-Friendly URL Slugs",
+  "meta": "Turn any title into a clean, SEO-friendly URL slug. Removes accents and symbols, with hyphen or underscore, length limit and bulk mode. Free and private.",
+  "lead": "Turn any title into a clean, SEO-friendly URL slug. Removes accents and symbols, with hyphen or underscore, length limit and bulk mode. Free and private.",
+  "desc": "Turn titles into clean, SEO-friendly URL slugs, one or many at a time",
+  "k": "slug url seo permalink slugify title converter",
+  "about": "<p>Paste a title and get a clean URL slug: lowercase, accents converted to plain letters (é → e, ß → ss), symbols removed and words joined with hyphens. Paste many titles, one per line, to make slugs in bulk. You can also set a maximum length and remove short stop words.</p>",
+  "steps": [
+   "Type a title or paste several titles, one per line.",
+   "Pick the separator and any options, such as a length limit.",
+   "Copy your slugs or download them as a text file."
+  ],
+  "faqs": [
+   {
+    "q": "What is a URL slug?",
+    "a": "A slug is the readable part of a URL that identifies a page, like the '/my-post-title' at the end of a blog link. Slugs are lowercase, use hyphens instead of spaces, and avoid special characters."
+   },
+   {
+    "q": "Does this tool remove accented characters?",
+    "a": "Yes. Accented letters like é, ñ, or ü are automatically converted to their plain ASCII equivalents (e, n, u) so the slug stays URL-safe."
+   },
+   {
+    "q": "Can I use underscores instead of hyphens?",
+    "a": "Yes. Use the Separator buttons to switch between hyphens (-), underscores (_) and dots (.) at any time."
+   },
+   {
+    "q": "What makes a good URL slug?",
+    "a": "Short, lowercase words separated by hyphens that describe the page, such as /merge-pdf-files. Avoid spaces, accents, symbols and long strings of filler words."
+   }
+  ],
+  "related": [
+   "case-converter",
+   "url-encoder-decoder",
+   "word-counter",
+   "text-cleaner",
+   "find-and-replace",
+   "markdown-previewer"
+  ]
+ }
+]

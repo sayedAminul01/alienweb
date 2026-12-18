@@ -1,0 +1,275 @@
+{
+ "popular": [
+  "merge-pdf",
+  "split-pdf",
+  "organize-pdf",
+  "compress-pdf",
+  "ocr-pdf",
+  "jpg-to-pdf",
+  "word-to-pdf",
+  "pdf-to-jpg",
+  "pdf-to-word",
+  "edit-pdf",
+  "sign-pdf",
+  "protect-pdf"
+ ],
+ "genericFaq": {
+  "file": [
+   {
+    "q": "Is {N} really free?",
+    "a": "Yes. {N} on {BRAND} is 100% free with no limits, no signup and no watermark. The site is supported by a few unobtrusive ads."
+   },
+   {
+    "q": "Are my files safe and private?",
+    "a": "Yes. Your files never leave your device — they are processed locally in your browser with JavaScript and WebAssembly. Nothing is uploaded to or stored on any server."
+   },
+   {
+    "q": "Does it work on my phone?",
+    "a": "Yes. It works in Chrome, Safari, Firefox, Edge and Samsung Internet on Android, iPhone, tablets and computers. Very large files are faster on a computer."
+   }
+  ],
+  "instant": [
+   {
+    "q": "Is the {N} free to use?",
+    "a": "Yes, completely free with unlimited use and no signup required."
+   },
+   {
+    "q": "Is my data stored anywhere?",
+    "a": "No. All calculations and conversions run locally in your browser; nothing you enter is sent to or saved on a server."
+   },
+   {
+    "q": "Does it work on mobile?",
+    "a": "Yes, the tool is fully responsive and works on phones, tablets and desktops."
+   }
+  ]
+ },
+ "home": {
+  "title": "{BRAND} – {COUNT} Free Online Tools: PDF, Image, Text & Calculators",
+  "meta": "{BRAND}: {COUNT} free online tools to merge, compress and convert PDF, edit images, format text and JSON, and calculate fees, taxes and loans. Private, no signup.",
+  "eyebrow": "{COUNT} tools · free · private",
+  "h1": "Every tool you need, <span class=\"grad\">one click away</span>",
+  "sub": "Merge, split, compress and convert PDFs, edit images, format text and work out fees, taxes and loans — right in your browser. No uploads, no signup, no limits.",
+  "searchPlaceholder": "What do you want to do? Try “compress pdf” or “qr”",
+  "badges": [
+   [
+    "shield-check",
+    "Files stay on your device"
+   ],
+   [
+    "gift",
+    "100% free"
+   ],
+   [
+    "zap",
+    "No upload wait"
+   ],
+   [
+    "wifi-off",
+    "Works offline"
+   ]
+  ],
+  "whyTitle": "Why people choose {BRAND}",
+  "faqs": [
+   {
+    "q": "What is {BRAND}?",
+    "a": "{BRAND} is a free collection of {COUNT} online utilities — PDF, image, text and developer tools, calculators, converters and business tools — built to finish any task in one or two clicks."
+   },
+   {
+    "q": "Are the tools really free?",
+    "a": "Yes. Every tool is free with no signup, no daily limits and no watermarks. The site is supported by a few non-intrusive ads on tool pages."
+   },
+   {
+    "q": "Do you upload my files?",
+    "a": "No. Tools run entirely inside your browser using JavaScript and WebAssembly, so your files never leave your device. That makes them faster and far more private than upload-based services."
+   },
+   {
+    "q": "Do I need to install anything?",
+    "a": "No installation needed. Optionally, you can install {BRAND} as an app from your browser menu to open it like a native app and use it offline."
+   },
+   {
+    "q": "Which devices are supported?",
+    "a": "Any modern browser on Android, iPhone, iPad, Windows, macOS, Linux and Chromebook."
+   }
+  ]
+ },
+ "feats": {
+  "file": [
+   [
+    "shield-check",
+    "Private by design",
+    "Processing happens on your own device. Files are never uploaded, stored or seen by anyone."
+   ],
+   [
+    "infinity",
+    "No limits, no watermark",
+    "Unlimited files and pages with no daily caps, no file-size paywall and no watermark."
+   ],
+   [
+    "zap",
+    "Fast — no upload wait",
+    "No upload or download queue: results are ready in seconds, even on slow connections."
+   ],
+   [
+    "monitor-smartphone",
+    "Works on every device",
+    "Android, iPhone, iPad, Windows, Mac and Linux — any modern browser."
+   ],
+   [
+    "gift",
+    "Free, no signup",
+    "No account, no email and no premium plan. Just open the tool and use it."
+   ],
+   [
+    "wifi-off",
+    "Works offline",
+    "Once the page has loaded, the tool keeps working without an internet connection."
+   ]
+  ],
+  "instant": [
+   [
+    "zap",
+    "Instant results",
+    "Output updates live as you type — no buttons to hunt for, no page reloads."
+   ],
+   [
+    "shield-check",
+    "Private",
+    "Everything runs in your browser. What you type is never sent to a server."
+   ],
+   [
+    "monitor-smartphone",
+    "Mobile friendly",
+    "Designed for touch screens as well as keyboards and large monitors."
+   ],
+   [
+    "gift",
+    "Free, no signup",
+    "Unlimited use with no account and no paywall."
+   ]
+  ]
+ },
+ "featsSmall": {
+  "file": [
+   [
+    "shield-check",
+    "Private by design",
+    "Processing happens on your own device. Files are never uploaded, stored or seen by anyone."
+   ],
+   [
+    "infinity",
+    "No limits, no watermark",
+    "Unlimited files and pages with no daily caps, no file-size paywall and no watermark."
+   ],
+   [
+    "zap",
+    "Fast — no upload wait",
+    "No upload or download queue: results are ready in seconds, even on slow connections."
+   ],
+   [
+    "monitor-smartphone",
+    "Works on every device",
+    "Android, iPhone, iPad, Windows, Mac and Linux — any modern browser."
+   ],
+   [
+    "gift",
+    "Free, no signup",
+    "No account, no email and no premium plan. Just open the tool and use it."
+   ],
+   [
+    "wifi-off",
+    "Works offline",
+    "Once the page has loaded, the tool keeps working without an internet connection."
+   ]
+  ],
+  "instant": [
+   [
+    "zap",
+    "Instant results",
+    "Output updates live as you type — no buttons to hunt for, no page reloads."
+   ],
+   [
+    "shield-check",
+    "Private",
+    "Everything runs in your browser. What you type is never sent to a server."
+   ],
+   [
+    "monitor-smartphone",
+    "Mobile friendly",
+    "Designed for touch screens as well as keyboards and large monitors."
+   ],
+   [
+    "gift",
+    "Free, no signup",
+    "Unlimited use with no account and no paywall."
+   ]
+  ]
+ },
+ "badges": {
+  "file": [
+   [
+    "shield-check",
+    "No upload — 100% private"
+   ],
+   [
+    "gift",
+    "Free & unlimited"
+   ],
+   [
+    "badge-check",
+    "No watermark"
+   ]
+  ],
+  "instant": [
+   [
+    "zap",
+    "Instant results"
+   ],
+   [
+    "shield-check",
+    "Private"
+   ],
+   [
+    "gift",
+    "Free, no signup"
+   ]
+  ]
+ },
+ "whyToolTitle": "Why use {BRAND} {N}?",
+ "pages": {
+  "about": {
+   "title": "About {BRAND}",
+   "meta": "{BRAND} is a free collection of {COUNT} fast, private online tools for PDF, images, text, developers, calculations and small businesses.",
+   "crumb": "About {BRAND}"
+  },
+  "privacy-policy": {
+   "title": "Privacy Policy | {BRAND}",
+   "meta": "How {BRAND} handles your data: files are processed locally in your browser and never uploaded. Information about cookies and advertising.",
+   "crumb": "Privacy Policy"
+  },
+  "terms": {
+   "title": "Terms of Use | {BRAND}",
+   "meta": "Terms of use for {BRAND} free online tools.",
+   "crumb": "Terms of Use"
+  },
+  "contact": {
+   "title": "Contact Us | {BRAND}",
+   "meta": "Contact the {BRAND} team for feedback, bug reports and tool suggestions.",
+   "crumb": "Contact Us"
+  }
+ },
+ "footerText": "{COUNT} free online tools for PDF, images, text, developers, business and everyday calculations. Fast, private and built to need only one or two clicks.",
+ "footerExtraLink": "",
+ "footerCopy": "© {YEAR} {BRAND} · alienweb.in",
+ "genericSteps": {
+  "file": [
+   "Click “Select files” or drag & drop your files into the box (or paste with Ctrl+V).",
+   "Adjust the options if needed — the defaults work great for most files.",
+   "Click “{N}” and download your result instantly."
+  ],
+  "instant": [
+   "Enter your values in the {N} fields.",
+   "Results update instantly as you type — no submit button needed.",
+   "Change any input to compare scenarios or copy the results."
+  ]
+ }
+}
