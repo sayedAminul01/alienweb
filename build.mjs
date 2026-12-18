@@ -49,10 +49,13 @@ const url = p => BASE + p;
 const ld = o => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
 const toolName = t => t.h1 || t.name;            // longer name for headings and cards
 const navName = t => t.navName || toolName(t);
+// Every tool lives at /tools/<slug> (alienweb.in's original address scheme); categories and info pages at /<slug>.
+const toolUrl = s => `/tools/${s}`, catUrl = c => `/${c.slug}`;
 const cardName = t => t.cardName || toolName(t);
 const AD_CLIENT = /^ca-pub-\d{10,20}$/.test(config.adsense.client) ? config.adsense.client : '';
 const AD_SLOTS = config.adsense.slots || {};
 const POPULAR = SITE.popular.filter(s => BY[s]);
+const HOME_SHOW = 8, HOME_SHOW_M = 6; // cards per category on the home page before "Show all" (desktop / phone)
 
 // ------------------------------------------------------------------ shared blocks
 const LOGO_TEXT = `<span>Alien<b>${esc(config.logoBold)}</b></span>`;
@@ -93,10 +96,10 @@ function header(curCat, curTool) {
   const items = CATS.map(c => {
     const cols = c.groups.map(g => `<div class="mcol">${g.name ? `<p class="mh">${esc(g.name)}</p>` : ''}${g.tools.map(s => {
       const t = BY[s], cur = s === curTool;
-      return `<a class="mlink${cur ? ' cur' : ''}" href="/${s}/" data-k="${esc(t.k)}" data-c="${t.cat}"${cur ? ' aria-current="page"' : ''}>${ic(t.icon)}<span>${esc(navName(t))}</span></a>`;
+      return `<a class="mlink${cur ? ' cur' : ''}" href="${toolUrl(s)}" data-k="${esc(t.k)}" data-c="${t.cat}"${cur ? ' aria-current="page"' : ''}>${ic(t.icon)}<span>${esc(navName(t))}</span></a>`;
     }).join('')}</div>`).join('');
     return `<li class="nitem${c.id === curCat ? ' cur' : ''}" style="--c:${c.color}"><button class="nbtn" type="button" aria-expanded="false">${ic(c.icon, 'i ni')}<span>${esc(c.label)}</span>${ic('chevron-down', 'i chev')}</button>
-<div class="mega"><div class="mega-in"><div class="mcols g${c.groups.length}">${cols}</div><a class="mall" href="/${c.slug}/">${esc(c.allLabel)} ${ic('arrow-right')}</a></div></div></li>`;
+<div class="mega"><div class="mega-in"><div class="mcols g${c.groups.length}">${cols}</div><a class="mall" href="${catUrl(c)}">${esc(c.allLabel)} ${ic('arrow-right')}</a></div></div></li>`;
   }).join('');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap hdr">
@@ -113,9 +116,9 @@ function footer(scripts = []) {
 <div class="fbrand"><a class="logo" href="/"><img src="/favicon.svg" width="32" height="32" alt="" loading="lazy">${LOGO_TEXT}</a>
 <p>${esc(fill(SITE.footerText))}</p>
 <p class="trust">${ic('shield-check')} Files never leave your device</p></div>
-<div><p class="fh">Categories</p>${CATS.map(c => `<a href="/${c.slug}/">${esc(c.name)}</a>`).join('')}</div>
-<div class="fpop"><p class="fh">Popular tools</p>${POPULAR.map(s => `<a href="/${s}/">${esc(toolName(BY[s]))}</a>`).join('')}</div>
-<div><p class="fh">Company</p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Use</a>${fill(SITE.footerExtraLink || '')}</div>
+<div><p class="fh">Categories</p>${CATS.map(c => `<a href="${catUrl(c)}">${esc(c.name)}</a>`).join('')}</div>
+<div class="fpop"><p class="fh">Popular tools</p>${POPULAR.map(s => `<a href="${toolUrl(s)}">${esc(toolName(BY[s]))}</a>`).join('')}</div>
+<div><p class="fh">Company</p><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a>${fill(SITE.footerExtraLink || '')}</div>
 </div><div class="wrap fbot"><span>${fill(SITE.footerCopy).replaceAll('{YEAR}', config.year)}</span><span>Made for speed &amp; privacy</span></div></footer>
 <div class="palette" id="palette" hidden><div class="pal-box" role="dialog" aria-modal="true" aria-label="Search tools">
 <div class="pal-in">${ic('search')}<input id="pal-q" type="search" placeholder="Search ${COUNT} tools… e.g. merge, compress, qr" autocomplete="off" spellcheck="false" aria-label="Search tools"><button class="ibtn pal-x" type="button" aria-label="Close">${ic('x')}</button></div>
@@ -136,8 +139,8 @@ ${main}
 ${footer(scripts)}`;
 }
 
-const card = t => `<div class="card" data-s="${t.slug}" data-c="${t.cat}" data-k="${esc((cardName(t) + ' ' + t.k).toLowerCase())}" style="--c:${CAT[t.cat].color}">
-<span class="cic">${ic(t.icon)}</span><a class="ct" href="/${t.slug}/">${esc(cardName(t))}</a><span class="cd">${esc(t.desc)}</span>
+const card = (t, cls = '') => `<div class="card${cls ? ' ' + cls : ''}" data-s="${t.slug}" data-c="${t.cat}" data-k="${esc((cardName(t) + ' ' + t.k).toLowerCase())}" style="--c:${CAT[t.cat].color}">
+<span class="cic">${ic(t.icon)}</span><a class="ct" href="${toolUrl(t.slug)}">${esc(cardName(t))}</a><span class="cd">${esc(t.desc)}</span>
 <button class="fav" type="button" aria-label="Add ${esc(cardName(t))} to favorites" aria-pressed="false">${ic('star')}</button></div>`;
 const feats = (list, cls = 'feats') => `<div class="${cls}">${list.map(([i, h3, p]) => `<div class="feat">${ic(i)}<h3>${esc(h3)}</h3><p>${esc(p)}</p></div>`).join('')}</div>`;
 const faqHTML = list => list.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
@@ -179,8 +182,13 @@ const addMap = (path, freq, prio) => sitemap.push(`<url><loc>${url(path)}</loc><
 <div class="wrap">
 <nav class="chips" aria-label="Filter by category"><button class="chip on" type="button" data-f="all">All <small>${COUNT}</small></button>${CATS.map(c => `<button class="chip" type="button" data-f="${c.id}" style="--c:${c.color}">${ic(c.icon)} ${esc(c.label)} <small>${counts[c.id]}</small></button>`).join('')}</nav>
 <section class="csec mine" id="mine" hidden><div class="csec-h"><h2>${ic('star')} Your tools</h2><button class="lnk" type="button" id="clear-recent">Clear recent</button></div><div class="grid" id="mine-grid"></div></section>
-${CATS.map(c => `<section class="csec" id="${c.id}" data-c="${c.id}" style="--c:${c.color}"><div class="csec-h"><h2>${ic(c.icon)} ${esc(c.name)} <small>${counts[c.id]}</small></h2><a href="/${c.slug}/">View all ${ic('arrow-right')}</a></div>
-<div class="grid">${c.groups.flatMap(g => g.tools).map(s => card(BY[s])).join('')}</div></section>`).join('')}
+${CATS.map(c => {
+    // Most-used tools first; the rest stay in the page (for search, filters and crawlers) behind "Show all".
+    const all = c.groups.flatMap(g => g.tools), list = [...all.filter(s => BY[s].top), ...all.filter(s => !BY[s].top)], n = list.length;
+    const more = n > HOME_SHOW_M ? `<button class="showmore${n <= HOME_SHOW ? ' m-only' : ''}" type="button" aria-expanded="false"><span>Show all ${n} ${esc(c.name)}</span>${ic('chevron-down')}</button>` : '';
+    return `<section class="csec" id="${c.id}" data-c="${c.id}" style="--c:${c.color}"><div class="csec-h"><h2>${ic(c.icon)} ${esc(c.name)} <small>${counts[c.id]}</small></h2><a href="${catUrl(c)}">View all ${ic('arrow-right')}</a></div>
+<div class="grid">${list.map((s, i) => card(BY[s], i >= HOME_SHOW ? 'more' : i >= HOME_SHOW_M ? 'm-more' : '')).join('')}</div>${more}</section>`;
+  }).join('')}
 <p class="noresults" id="noresults" hidden>No tool matches your search. Try another word like “pdf”, “image” or “convert”.</p>
 <section class="why"><h2>${esc(fill(h.whyTitle))}</h2>${feats(SITE.feats.home || SITE.feats.file)}</section>
 <section class="faq home-faq"><h2>Frequently asked questions</h2>${faqHTML(faqs)}</section>
@@ -189,7 +197,7 @@ ${CATS.map(c => `<section class="csec" id="${c.id}" data-c="${c.id}" style="--c:
     title: fill(h.title), desc: fill(h.meta), path: '/', bodyClass: 'home', main,
     ldList: [
       { '@type': 'WebSite', name: config.name, url: url('/'), description: fill(h.meta), inLanguage: 'en', publisher: { '@type': 'Organization', name: config.org.name, url: config.org.url, logo: { '@type': 'ImageObject', url: url('/img/icon-512.png') } } },
-      { '@type': 'ItemList', name: 'Free online tools', numberOfItems: COUNT, itemListElement: order.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: toolName(BY[s]), url: url(`/${s}/`) })) },
+      { '@type': 'ItemList', name: 'Free online tools', numberOfItems: COUNT, itemListElement: order.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: toolName(BY[s]), url: url(toolUrl(s)) })) },
       faqLD(faqs),
     ],
   }));
@@ -199,18 +207,18 @@ ${CATS.map(c => `<section class="csec" id="${c.id}" data-c="${c.id}" style="--c:
 // ---- category pages
 for (const c of CATS) {
   const list = c.groups.flatMap(g => g.tools);
-  const main = `<main id="main"><div class="wrap">${crumbs([['Home', '/'], [c.name, `/${c.slug}/`]])}
+  const main = `<main id="main"><div class="wrap">${crumbs([['Home', '/'], [c.name, catUrl(c)]])}
 <header class="cat-head" style="--c:${c.color}"><span class="tic">${ic(c.icon)}</span><div><h1>${esc(c.name)}</h1><p class="lead">${esc(c.lead)}</p></div></header>
 ${c.groups.map(g => `<section class="csec" style="--c:${c.color}"><div class="csec-h"><h2>${esc(g.name || c.name)}</h2></div><div class="grid">${g.tools.map(s => card(BY[s])).join('')}</div></section>`).join('')}
 <section class="why"><h2>${esc(fill(c.whyTitle))}</h2>${feats(SITE.feats[c.feats])}</section></div>
 </main>`;
-  write(`${c.slug}/index.html`, page({
-    title: `${c.title} | ${config.name}`, desc: c.meta, path: `/${c.slug}/`, curCat: c.id, main,
-    ldList: [crumbLD([['Home', '/'], [c.name, `/${c.slug}/`]]),
-      { '@type': 'CollectionPage', name: c.name, description: c.meta, url: url(`/${c.slug}/`), mainEntity: { '@type': 'ItemList', itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: toolName(BY[s]), url: url(`/${s}/`) })) } }],
+  write(`${c.slug}.html`, page({
+    title: `${c.title} | ${config.name}`, desc: c.meta, path: catUrl(c), curCat: c.id, main,
+    ldList: [crumbLD([['Home', '/'], [c.name, catUrl(c)]]),
+      { '@type': 'CollectionPage', name: c.name, description: c.meta, url: url(catUrl(c)), mainEntity: { '@type': 'ItemList', itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: toolName(BY[s]), url: url(`/${s}/`) })) } }],
   }));
 }
-for (const c of CATS) addMap(`/${c.slug}/`, 'monthly', '0.6');
+for (const c of CATS) addMap(catUrl(c), 'monthly', '0.6');
 
 // ---- tool pages
 for (const t of TOOLS) {
@@ -220,7 +228,9 @@ for (const t of TOOLS) {
   const faqs = [...(t.faqs || []), ...SITE.genericFaq[t.kind].filter((f, i) => !GEN_KEYS[i] || !GEN_KEYS[i].test(own)).map(f => ({ q: fillName(f.q, t.faqName || name), a: fillName(f.a, t.faqName || name) }))];
   const steps = t.steps && t.steps.length ? t.steps : SITE.genericSteps[t.kind].map(s => fillName(s, name));
   const article = existsSync(join(ROOT, 'src/content', t.slug + '.html')) ? iconTokens(fill(readFileSync(join(ROOT, 'src/content', t.slug + '.html'), 'utf8').trim())) : '';
-  const trail = [['Home', '/'], [c.name, `/${c.slug}/`], [toolName(t), `/${t.slug}/`]];
+  // an unbalanced <div> in an article breaks the page layout (content spills into the sidebar)
+  for (const tag of ['div', 'section', 'table', 'ul', 'ol']) if ((article.match(new RegExp(`<${tag}\\b`, 'g')) || []).length !== (article.match(new RegExp(`</${tag}>`, 'g')) || []).length) throw new Error(`src/content/${t.slug}.html: unbalanced <${tag}> tags`);
+  const trail = [['Home', '/'], [c.name, catUrl(c)], [toolName(t), toolUrl(t.slug)]];
   const main = `<main id="main"><div class="wrap">${crumbs(trail)}
 <div class="tlayout"><div class="tmain">
 <header class="thead" style="--c:${c.color}"><span class="tic">${ic(t.icon)}</span><div><h1>${esc(toolName(t))}</h1><p class="lead">${esc(t.lead)}</p></div></header>
@@ -236,28 +246,28 @@ ${adSlot('inArticle')}
 </article>
 <section class="related"><h2>Related tools</h2><div class="grid">${(t.related || []).map(s => card(BY[s])).join('')}</div></section>
 </div>
-<aside class="tside"><div class="sbox"><p class="sh">Popular tools</p>${POPULAR.filter(s => s !== t.slug).slice(0, 10).map(s => `<a href="/${s}/" style="--c:${CAT[BY[s].cat].color}">${ic(BY[s].icon)}<span>${esc(toolName(BY[s]))}</span></a>`).join('')}</div>${adSlot('sidebar')}</aside>
+<aside class="tside"><div class="sbox"><p class="sh">Popular tools</p>${POPULAR.filter(s => s !== t.slug).slice(0, 10).map(s => `<a href="${toolUrl(s)}" style="--c:${CAT[BY[s].cat].color}">${ic(BY[s].icon)}<span>${esc(toolName(BY[s]))}</span></a>`).join('')}</div>${adSlot('sidebar')}</aside>
 </div></div></main>`;
-  write(`${t.slug}/index.html`, page({
-    title: `${t.title} | ${config.name}`, desc: t.meta, path: `/${t.slug}/`, bodyClass: 'tool', curCat: t.cat, curTool: t.slug, main, scripts: [t.script], ads: true,
+  write(`tools/${t.slug}.html`, page({
+    title: `${t.title} | ${config.name}`, desc: t.meta, path: toolUrl(t.slug), bodyClass: 'tool', curCat: t.cat, curTool: t.slug, main, scripts: [t.script], ads: true,
     ldList: [crumbLD(trail),
-      { '@type': 'WebApplication', name: `${toolName(t)} – ${config.name}`, url: url(`/${t.slug}/`), description: t.meta, applicationCategory: t.appCat || 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript and a modern web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: config.org.name, url: config.org.url } },
+      { '@type': 'WebApplication', name: `${toolName(t)} – ${config.name}`, url: url(toolUrl(t.slug)), description: t.meta, applicationCategory: t.appCat || 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript and a modern web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: config.org.name, url: config.org.url } },
       faqLD(faqs),
       { '@type': 'HowTo', name: `How to use ${name}`, step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) }],
   }));
-  addMap(`/${t.slug}/`, 'monthly', t.top ? '0.9' : '0.8');
+  addMap(toolUrl(t.slug), 'monthly', t.top ? '0.9' : '0.8');
 }
 
 // ---- info pages
 for (const [slug, p] of Object.entries(SITE.pages)) {
   const crumb = fill(p.crumb);
   const body = iconTokens(fill(readFileSync(join(ROOT, 'src/pages', slug + '.html'), 'utf8').trim()));
-  write(`${slug}/index.html`, page({
-    title: fill(p.title), desc: fill(p.meta), path: `/${slug}/`,
-    ldList: [crumbLD([['Home', '/'], [crumb, `/${slug}/`]])],
-    main: `<main id="main"><div class="wrap narrow">${crumbs([['Home', '/'], [crumb, `/${slug}/`]])}<article class="prose page">${body}</article></div></main>`,
+  write(`${slug}.html`, page({
+    title: fill(p.title), desc: fill(p.meta), path: `/${slug}`,
+    ldList: [crumbLD([['Home', '/'], [crumb, `/${slug}`]])],
+    main: `<main id="main"><div class="wrap narrow">${crumbs([['Home', '/'], [crumb, `/${slug}`]])}<article class="prose page">${body}</article></div></main>`,
   }));
-  addMap(`/${slug}/`, 'monthly', '0.6');
+  addMap(`/${slug}`, 'monthly', '0.6');
 }
 
 // ---- 404 + offline
@@ -280,7 +290,7 @@ write('manifest.webmanifest', JSON.stringify({
   name: `${config.name} – ${COUNT} Free Online Tools`, short_name: config.name, description: fill(SITE.home.meta), start_url: '/?source=pwa', scope: '/', display: 'standalone',
   background_color: '#ffffff', theme_color: '#6d28d9', categories: ['productivity', 'utilities'],
   icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/img/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
-  shortcuts: ['merge-pdf', 'compress-pdf', 'compress-image', 'qr-code-generator'].filter(s => BY[s]).map(s => ({ name: toolName(BY[s]), url: `/${s}/` })),
+  shortcuts: ['merge-pdf', 'compress-pdf', 'image-compressor', 'qr-code-generator'].filter(s => BY[s]).map(s => ({ name: toolName(BY[s]), url: toolUrl(s) })),
 }, null, 2) + '\n');
 if (REDIRECTS.length) write('_redirects', REDIRECTS.map(r => `${r[0]} ${r[1]} ${r[2] || 301}`).join('\n') + '\n');
 const PRE = ['/', '/offline/', `/assets/css/app.css?v=${H['assets/css/app.css']}`, `/assets/js/core.js?v=${H['assets/js/core.js']}`, `/assets/js/theme.js?v=${H['assets/js/theme.js']}`, SPRITE, '/favicon.svg'];
@@ -306,7 +316,7 @@ self.addEventListener('fetch', e => {
 // every local redirect must land on a page that exists
 for (const [from, to] of REDIRECTS) {
   if (!to.startsWith('/')) continue;
-  const path = to.split(/[?#]/)[0], file = path.endsWith('/') ? join(OUT, path, 'index.html') : join(OUT, path);
+  const path = to.split(/[?#]/)[0], file = path.endsWith('/') ? join(OUT, path, 'index.html') : existsSync(join(OUT, path)) ? join(OUT, path) : join(OUT, path + '.html');
   if (!existsSync(file)) { console.error(`✖ Redirect ${from} → ${to}: target does not exist`); process.exitCode = 1; }
   if (REDIRECTS.some(r => r[0] === to)) { console.error(`✖ Redirect ${from} → ${to} chains into another redirect`); process.exitCode = 1; }
 }

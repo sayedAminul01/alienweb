@@ -97,7 +97,7 @@
       const unit = o.mode === 'lines' ? 'line' : o.mode === 'chars' ? 'char' : 'word';
       const count = p => o.mode === 'lines' ? (p.count || p.value.split('\n').filter(Boolean).length) : o.mode === 'chars' ? p.value.length : (p.value.match(/\S+/g) || []).length;
       let add = 0, del = 0; for (const p of parts) { if (p.added) add += count(p); else if (p.removed) del += count(p); }
-      if (!add && !del) { stats.append(h('div', { class: 'okmsg' }, ic('circle-check'), ' The texts are identical.')); }
+      if (!add && !del) { stats.append(h('div', { class: 'okmsg', html: ic('circle-check') + ' The texts are identical.' })); }
       else stats.append(h('span', { class: 'chip', style: { color: '#15803d' } }, `+${AT.fmt(add, 0)} ${unit}${add === 1 ? '' : 's'} added`), h('span', { class: 'chip', style: { color: '#b91c1c' } }, `−${AT.fmt(del, 0)} ${unit}${del === 1 ? '' : 's'} removed`));
       const span = (p, side) => p.added ? (side === 'L' ? null : h('ins', { class: 'add' }, p.value)) : p.removed ? (side === 'R' ? null : h('del', { class: 'del' }, p.value)) : document.createTextNode(p.value);
       if (o.view === 'inline') out.append(h('div', { class: 'diffbox' }, ...parts.map(p => span(p))));
@@ -365,7 +365,7 @@
     setState('stop'); addEventListener('pagehide', () => synth.cancel());
     root.append(ta, h('div', { class: 'opts' }, h('label', { class: 'field' }, h('span', null, 'Language'), langSel), h('label', { class: 'field' }, h('span', null, 'Voice'), voiceSel)), f.el,
       h('div', { class: 'actbar stick' }, bPlay, bPause, bStop), reader,
-      h('p', { class: 'note' }, ic('info'), ' Voices come from your device and browser — Edge and Chrome offer extra natural-sounding online voices. Browsers do not allow recording speech to an audio file.'));
+      h('p', { class: 'note', html: ic('info') + ' Voices come from your device and browser — Edge and Chrome offer extra natural-sounding online voices. Browsers do not allow recording speech to an audio file.' }));
   });
 
   // ================================================================ SPEECH TO TEXT
@@ -404,7 +404,7 @@
     addEventListener('pagehide', stopRec);
     root.append(f.el, h('div', { class: 'actbar' }, bStart), interim, ta,
       h('div', { class: 'row', style: { marginTop: '8px' } }, btn('Copy', 'copy', () => AT.copy(ta.value), 'btn btn-p'), btn('Download .txt', 'download', () => AT.download(new Blob([ta.value], { type: 'text/plain;charset=utf-8' }), 'transcript.txt')), btn('Clear', 'x', () => { ta.value = ''; }, 'btn btn-g')),
-      h('p', { class: 'note' }, ic('info'), ' Speech recognition is provided by your browser. In Chrome and Edge, audio is sent to the browser maker’s speech service to be transcribed; AlienWeb never receives or stores it.'));
+      h('p', { class: 'note', html: ic('info') + ' Speech recognition is provided by your browser. In Chrome and Edge, audio is sent to the browser maker’s speech service to be transcribed; AlienWeb never receives or stores it.' }));
   });
 
   // ================================================================ TEXT TO SLUG

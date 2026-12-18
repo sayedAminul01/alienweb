@@ -206,7 +206,7 @@
   }
 
   // ================================================================ COMPRESS
-  batch('compress-image', {
+  batch('image-compressor', {
     action: 'Compress images', icon: 'minimize-2',
     fields: [
       { n: 'q', t: 'range', l: 'Quality', v: 72, min: 10, max: 100, u: '%' },
@@ -722,7 +722,7 @@
       ov.addEventListener('pointermove', mv); ov.addEventListener('pointerup', up);
     });
     const work = h('div');
-    area.append(h('p', { class: 'note' }, ic('info'), ' Drag over faces, names, plates or numbers to hide them. Drag a box to move it.'), h('div', { class: 'stage' }, wrap),
+    area.append(h('p', { class: 'note', html: ic('info') + ' Drag over faces, names, plates or numbers to hide them. Drag a box to move it.' }), h('div', { class: 'stage' }, wrap),
       h('div', { class: 'row', style: { justifyContent: 'center', margin: '6px 0 10px' } }, btn('Whole image', 'maximize', () => { boxes = [{ x: 0, y: 0, w: 1, h: 1 }]; render(); }, 'btn btn-s'), btn('Clear all', 'x', () => { boxes = []; render(); }, 'btn btn-s')), f.el,
       h('div', { class: 'actbar stick' }, btn('Download image', 'download', async () => {
         work.replaceChildren(); if (!boxes.length) return AT.showError(work, new AT.UserError('Draw at least one area to blur first.'));
@@ -775,7 +775,7 @@
       const d = small.getContext('2d').getImageData(sx, sy, 1, 1).data; target = [d[0], d[1], d[2]]; seeds.push([fx, fy]); render();
     });
     const work = h('div');
-    area.append(h('p', { class: 'note' }, ic('pipette'), ' Click the background color you want to remove (we picked the most common edge color for you). Click more spots to remove enclosed areas.'),
+    area.append(h('p', { class: 'note', html: ic('pipette') + ' Click the background color you want to remove (we picked the most common edge color for you). Click more spots to remove enclosed areas.' }),
       h('div', { class: 'qrprev', style: { padding: '8px', background: CHECKER } }, view), h('p', null, 'Color being removed: ', sw, swTxt, ' ', btn('Reset clicks', 'rotate-ccw', () => { seeds = []; target = borderColor(small); render(); }, 'btn btn-s')), f.el,
       h('div', { class: 'actbar stick' }, btn('Download PNG', 'download', async () => {
         work.replaceChildren(); const prog = AT.progress(work); prog.set(0.4, 'Processing full resolution…'); await AT.tick();
@@ -1026,7 +1026,7 @@
       const kind = /^https?:\/\//i.test(t) ? 'url' : /^WIFI:/i.test(t) ? 'wifi' : /^BEGIN:VCARD/i.test(t) ? 'vcard' : /^mailto:/i.test(t) ? 'mail' : /^tel:/i.test(t) ? 'tel' : /^(SMSTO|sms):/i.test(t) ? 'sms' : 'text';
       box.append(h('div', { class: 'out', style: { minHeight: 0 } }, t));
       const row = h('div', { class: 'row', style: { marginTop: '10px' } }, btn('Copy', 'copy', () => AT.copy(t)));
-      if (kind === 'url') { let host = t; try { host = new URL(t).hostname; } catch { /* */ } row.prepend(h('a', { class: 'btn btn-p', href: t, target: '_blank', rel: 'noopener noreferrer nofollow', html: ic('external-link') + ' Open ' + AT.esc(host) })); box.append(h('p', { class: 'note' }, ic('shield-check'), ' Check the address before you open it — QR codes can lead to look-alike phishing sites.')); }
+      if (kind === 'url') { let host = t; try { host = new URL(t).hostname; } catch { /* */ } row.prepend(h('a', { class: 'btn btn-p', href: t, target: '_blank', rel: 'noopener noreferrer nofollow', html: ic('external-link') + ' Open ' + AT.esc(host) })); box.append(h('p', { class: 'note', html: ic('shield-check') + ' Check the address before you open it — QR codes can lead to look-alike phishing sites.' })); }
       if (kind === 'mail' || kind === 'tel') row.prepend(h('a', { class: 'btn btn-p', href: t.replace(/[\s]/g, ''), html: ic(kind === 'mail' ? 'mail' : 'phone') + (kind === 'mail' ? ' Write email' : ' Call') }));
       if (kind === 'wifi') { const f = {}; t.slice(5).replace(/([TSPH]):((?:\\.|[^;])*);/g, (_, k, v) => { f[k] = v.replace(/\\(.)/g, '$1'); return ''; }); box.append(h('dl', { class: 'kv', style: { marginTop: '10px' } }, h('dt', null, 'Network'), h('dd', null, f.S || '—'), h('dt', null, 'Password'), h('dd', null, f.P || '(none)'), h('dt', null, 'Security'), h('dd', null, f.T || 'open'))); if (f.P) row.prepend(btn('Copy password', 'key-round', () => AT.copy(f.P), 'btn btn-p')); }
       if (kind === 'vcard') row.prepend(btn('Save contact (.vcf)', 'contact', () => AT.download(new Blob([t], { type: 'text/vcard' }), 'contact.vcf'), 'btn btn-p'));

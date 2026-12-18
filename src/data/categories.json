@@ -98,7 +98,7 @@
    {
     "name": "Optimize",
     "tools": [
-     "compress-image",
+     "image-compressor",
      "resize-image",
      "crop-image",
      "exif-remover"
@@ -203,8 +203,8 @@
     "name": "Format & Encode",
     "tools": [
      "json-formatter",
-     "base64-encoder-decoder",
-     "url-encoder-decoder",
+     "base64-converter",
+     "url-encoder",
      "regex-tester"
     ]
    },
@@ -220,7 +220,7 @@
    {
     "name": "Data, Time & Docs",
     "tools": [
-     "csv-to-json",
+     "csv-to-json-converter",
      "color-converter",
      "cron-expression-generator",
      "markdown-previewer"

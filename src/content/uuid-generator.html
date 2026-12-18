@@ -1,3 +1,2 @@
 <h2>Why Web Crypto API matters for UUIDs &amp; API secrets</h2>
       <p>Never generate session tokens or API keys with <code>Math.random()</code>, which is predictable. This tool uses <code>crypto.randomUUID()</code> and <code>crypto.getRandomValues()</code> — the OS-backed cryptographically secure pseudo-random number generator (CSPRNG) built into modern browsers. A standard UUID v4 contains 122 bits of randomness, making collisions virtually impossible even across billions of records.</p>
-      </div>

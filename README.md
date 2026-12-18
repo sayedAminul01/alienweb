@@ -16,6 +16,16 @@ node build.mjs
 The finished site is written to `public/` (not committed). Open it with any static server,
 for example `npx serve public`.
 
+## Addresses
+
+- Tools: `alienweb.in/tools/<slug>` (the same addresses the site has always used)
+- Categories: `alienweb.in/pdf-tools`, `/image-tools`, `/business-tools` …
+- Pages: `/about`, `/contact`, `/privacy-policy`, `/terms`
+
+Old AlienTools addresses (`/merge-pdf/`, `/compress-image/` …) redirect to the matching
+`/tools/<slug>` page through `src/data/redirects.json`. Never rename a tool's slug without adding
+a redirect from the old one.
+
 ## Cloudflare Pages settings
 
 | Setting                | Value            |
@@ -44,7 +54,7 @@ static/assets/js/tools/*.js   the tools themselves, registered with AT.tool('<sl
 1. Write the tool in one of `static/assets/js/tools/*.js` with `AT.tool('my-tool', root => { ... })`.
 2. Add an entry to `src/data/tools.json` (copy a similar tool) with `"script"` set to that file's name.
 3. Add the slug to a group in `src/data/categories.json`.
-4. Optionally add `src/content/my-tool.html` with a longer explanation.
+4. Optionally add `src/content/my-tool.html` with a longer explanation (the build checks its tags are balanced).
 5. Run `node build.mjs`. It stops with a message if something is missing.
 
 Placeholders in texts: `{BRAND}` (site name), `{COUNT}` (number of tools), `{EMAIL}` (contact email),

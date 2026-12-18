@@ -36,7 +36,7 @@
 
 
   const C3 = '#e5484d';
-  const kv = pairs => h('dl', { class: 'kv', style: { marginTop: '14px' } }, ...pairs.filter(Boolean).flatMap(([k, v]) => [h('dt', null, k), h('dd', null, v)]));
+  const kv = pairs => h('dl', { class: 'kv nums', style: { marginTop: '14px' } }, ...pairs.filter(Boolean).flatMap(([k, v]) => [h('dt', null, k), h('dd', null, v)]));
   const pos = v => Math.max(0, +v || 0);
   const warn = text => h('div', { class: 'err', role: 'status', style: { marginTop: '12px' } }, h('span', { html: ic('triangle-alert') }), ' ', text);
   const REGION_SEG = (o, v) => ({ n: 'region', t: 'seg', l: 'Marketplace region', v, o, w: 1 });
@@ -55,7 +55,7 @@
       REGION_SEG([['US', 'US (USD)'], ['UK', 'UK (GBP)'], ['CA', 'Canada (CAD)'], ['AU', 'Australia (AUD)'], ['EU', 'EU (EUR)']], 'US'),
       { n: 'price', t: 'number', l: 'Item sale price', v: 45, min: 0, step: 'any' }, { n: 'ship', t: 'number', l: 'Shipping charged to buyer', v: 6, min: 0, step: 'any' },
       { n: 'cogs', t: 'number', l: 'Item / material cost per item', v: 12, min: 0, step: 'any' }, { n: 'shipCost', t: 'number', l: 'Your actual shipping & packaging', v: 5.5, min: 0, step: 'any' },
-      { n: 'offsite', t: 'select', l: 'Etsy Offsite Ads', v: '0', o: [['0', 'No Offsite Ads sale (0%)'], ['15', 'Offsite Ads sale – shop under $10k/yr (15%)'], ['12', 'Offsite Ads sale – shop over $10k/yr (12%)']] },
+      { n: 'offsite', t: 'select', l: 'Etsy Offsite Ads', w: true, v: '0', o: [['0', 'No Offsite Ads sale (0%)'], ['15', 'Offsite Ads sale – shop under $10k/yr (15%)'], ['12', 'Offsite Ads sale – shop over $10k/yr (12%)']] },
       { n: 'ads', t: 'number', l: 'Etsy Ads / other cost per order', v: 0, min: 0, step: 'any' },
       { n: 'qty', t: 'number', l: 'Quantity in order', v: 1, min: 1, step: 1 }, { n: 'tm', t: 'number', l: 'Target net margin (%) for the price finder', v: 35, min: 5, max: 85 },
     ],

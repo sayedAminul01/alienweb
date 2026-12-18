@@ -716,7 +716,7 @@
       { n: 'pages', t: 'text', l: 'Pages', v: '', ph: 'all' },
       { n: 'breaks', t: 'check', l: 'Keep page breaks', v: true, show: v => v.mode === 'text' },
     ],
-    note: `${ic('info')} Scanned PDF? Run <a href="/ocr-pdf/">OCR PDF</a> first so the text can be extracted.`,
+    note: `${ic('info')} Scanned PDF? Run <a href="/tools/ocr-pdf">OCR PDF</a> first so the text can be extracted.`,
     async run(items, o, prog) {
       const res = [];
       for (const [k, it] of items.entries()) {
@@ -732,7 +732,7 @@
         } else {
           let chars = 0; const all = [];
           for (const [j, n] of pages.entries()) { prog.set((k + j / pages.length) / items.length, `Reading page ${n}…`); const { lines } = await pageLines(await js.getPage(n)); const ps = paragraphs(lines); ps.forEach((p, i) => { p.pb = o.breaks && j > 0 && i === 0; }); all.push(...ps); chars += ps.reduce((s, p) => s + p.text.length, 0); }
-          if (chars < 20) throw new AT.UserError('No text was found in this PDF — it is probably scanned. Run OCR PDF first, or use “Exact layout” mode.', '/ocr-pdf/');
+          if (chars < 20) throw new AT.UserError('No text was found in this PDF — it is probably scanned. Run OCR PDF first, or use “Exact layout” mode.', '/tools/ocr-pdf');
           const sizes = all.flatMap(p => p.runs.map(r => [Math.round(r.size), r.t.length])); const cnt = {}; sizes.forEach(([s, l]) => { cnt[s] = (cnt[s] || 0) + l; });
           const body = +Object.entries(cnt).sort((a, b) => b[1] - a[1])[0][0] || 11;
           for (const p of all) {
@@ -782,7 +782,7 @@
           if (o.nums) rows = rows.map(r => r.map(toNum));
           if (o.sheets === 'page' && o.fmt === 'xlsx') X.utils.book_append_sheet(wb, sheet(rows), `Page ${n}`); else { if (all.length) all.push([]); all = all.concat(rows); }
         }
-        if (!(wb.SheetNames.length || all.length)) throw new AT.UserError('No text was found — this PDF may be scanned. Run OCR PDF first.', '/ocr-pdf/');
+        if (!(wb.SheetNames.length || all.length)) throw new AT.UserError('No text was found — this PDF may be scanned. Run OCR PDF first.', '/tools/ocr-pdf');
         if (o.fmt === 'csv') res.push({ name: base(it.file) + '.csv', blob: new Blob(['﻿' + X.utils.sheet_to_csv(X.utils.aoa_to_sheet(all))], { type: 'text/csv;charset=utf-8' }) });
         else { if (!wb.SheetNames.length) X.utils.book_append_sheet(wb, sheet(all), 'PDF data'); res.push({ name: base(it.file) + '.xlsx', blob: new Blob([X.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }) }); }
         js.destroy();
@@ -836,7 +836,7 @@
             else { const cw = 5.2; let prevY = null; t = lines.map(l => { let s = '', col = 0; for (const it2 of l.items) { const target = Math.round(it2.x / cw); if (target > col) { s += ' '.repeat(target - col); col = target; } s += it2.s; col += it2.s.length; } const blank = prevY != null && l.y - prevY > l.size * 2 ? '\n' : ''; prevY = l.y; return blank + s.trimEnd(); }).join('\n'); }
             txt += (o.sep ? `${j ? '\n\n' : ''}----- Page ${n} -----\n\n` : j ? '\n\n' : '') + t;
           }
-          if (!txt.replace(/-+ Page \d+ -+/g, '').trim()) throw new AT.UserError('No text found — this PDF is probably scanned. Use OCR PDF to recognize the text.', '/ocr-pdf/');
+          if (!txt.replace(/-+ Page \d+ -+/g, '').trim()) throw new AT.UserError('No text found — this PDF is probably scanned. Use OCR PDF to recognize the text.', '/tools/ocr-pdf');
           preview += (items.length > 1 ? `===== ${it.file.name} =====\n` : '') + txt + '\n';
           res.push({ name: base(it.file) + '.txt', blob: new Blob([txt], { type: 'text/plain;charset=utf-8' }) });
           js.destroy();
@@ -882,7 +882,7 @@
         }
         js.destroy();
       }
-      if (!res.length) throw new AT.UserError('No embedded images were found in this PDF. Try PDF to JPG to save whole pages as images.', '/pdf-to-jpg/');
+      if (!res.length) throw new AT.UserError('No embedded images were found in this PDF. Try PDF to JPG to save whole pages as images.', '/tools/pdf-to-jpg');
       return res;
     },
   }));

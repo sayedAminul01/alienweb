@@ -64,20 +64,23 @@
     fields: [
       { n: 'p', t: 'number', l: 'Initial investment', v: 10000, min: 0 }, { n: 'c', t: 'number', l: 'Monthly contribution', v: 500, min: 0 },
       { n: 'rate', t: 'number', l: 'Annual interest rate (%)', v: 7, step: 'any' }, { n: 'y', t: 'number', l: 'Years', v: 15, min: 1, max: 100 },
-      { n: 'freq', t: 'select', l: 'Compounding', v: '12', o: [['1', 'Yearly'], ['2', 'Half-yearly'], ['4', 'Quarterly'], ['12', 'Monthly'], ['365', 'Daily'], ['c', 'Continuously']] },
       { n: 'inc', t: 'number', l: 'Increase contribution each year (%)', v: 0, min: 0, step: 'any', hint: 'e.g. a yearly step-up SIP' },
+      { n: 'infl', t: 'number', l: 'Inflation rate (%)', v: 2.5, min: 0, max: 50, step: 'any', hint: 'Shows the balance in today’s money. Use 0 to hide.' },
+      { n: 'freq', t: 'select', l: 'Compounding', v: '12', o: [['1', 'Yearly'], ['2', 'Half-yearly'], ['4', 'Quarterly'], ['12', 'Monthly'], ['365', 'Daily'], ['c', 'Continuously']] },
     ],
     compute(o, { extra, wide }) {
       const Y = Math.min(100, Math.round(+o.y)), r = o.rate / 100; if (!(Y > 0)) throw new Error('Enter the number of years.');
       const mr = o.freq === 'c' ? Math.exp(r / 12) - 1 : (1 + r / +o.freq) ** (+o.freq / 12) - 1;
       let bal = +o.p || 0, dep = bal, c = +o.c || 0; const rows = [];
       for (let m = 1; m <= Y * 12; m++) { bal = bal * (1 + mr) + c; dep += c; if (m % 12 === 0) { rows.push([m / 12, dep, bal - dep, bal]); c *= 1 + (+o.inc || 0) / 100; } }
-      const max = rows[rows.length - 1][3] || 1;
+      const max = rows[rows.length - 1][3] || 1, inf = Math.max(0, +o.infl || 0) / 100, real = (b, y) => b / (1 + inf) ** y;
+      rows.forEach(rw => rw.push(real(rw[3], rw[0])));
       extra.replaceChildren(donut([['Deposits', dep, C1], ['Interest', Math.max(0, bal - dep), C2]]));
       wide.replaceChildren(h('p', { class: 'lbl', style: { margin: '18px 0 8px' } }, 'Growth by year'),
         h('div', { style: { display: 'flex', alignItems: 'flex-end', gap: '2px', height: '160px', padding: '8px', background: 'var(--bg2)', borderRadius: '12px' }, 'aria-hidden': 'true' }, ...rows.map(([y, d, i, b]) => h('div', { title: `Year ${y}: ${money(b, o.cur)}`, style: { flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: '100%' } }, h('div', { style: { height: Math.max(0, i) / max * 100 + '%', background: C2, borderRadius: '3px 3px 0 0' } }), h('div', { style: { height: d / max * 100 + '%', background: C1 } })))),
-        table(['Year', 'Total deposits', 'Interest earned', 'Balance'], rows.map(([y, d, i, b]) => [y, money(d, o.cur), money(i, o.cur), money(b, o.cur)])));
-      return [['Future value', money(bal, o.cur), 1], ['Total deposits', money(dep, o.cur)], ['Interest earned', money(bal - dep, o.cur)], ['Effective annual rate', pct(((1 + mr) ** 12 - 1) * 100, 3)]];
+        h('div', { class: 'row', style: { marginTop: '18px' } }, h('b', null, 'Year-by-year table'), btn('Download table (CSV)', 'download', () => AT.download(new Blob([csv([['Year', 'Total deposits', 'Interest earned', 'Balance', ...(inf ? ['Real value (today’s money)'] : [])], ...rows.map(([y, d, i, b, rv]) => [y, d.toFixed(2), i.toFixed(2), b.toFixed(2), ...(inf ? [rv.toFixed(2)] : [])])])], { type: 'text/csv' }), 'compound-interest.csv'), 'btn btn-s')),
+        table(['Year', 'Total deposits', 'Interest earned', 'Balance', ...(inf ? ['Real (today’s money)'] : [])], rows.map(([y, d, i, b, rv]) => [y, money(d, o.cur), money(i, o.cur), money(b, o.cur), ...(inf ? [money(rv, o.cur)] : [])])));
+      return [['Future value', money(bal, o.cur), 1], ['Total deposits', money(dep, o.cur)], ['Interest earned', money(bal - dep, o.cur)], inf ? ['In today’s money', money(real(bal, Y), o.cur), 0, `after ${AT.fmt(inf * 100, 2)}% yearly inflation`] : null, ['Effective annual rate', pct(((1 + mr) ** 12 - 1) * 100, 3)]].filter(Boolean);
     },
   }));
 
@@ -92,7 +95,7 @@
     compute(o, { extra }) {
       const a = +o.amt, rate = o.rate === 'c' ? +o.custom : +o.rate; if (!(a >= 0) || !(rate >= 0)) throw new Error('Enter an amount and a tax rate.');
       const net = o.mode === 'add' ? a : a / (1 + rate / 100), tax = net * rate / 100, gross = net + tax;
-      extra.replaceChildren(h('dl', { class: 'kv', style: { marginTop: '14px' } }, h('dt', null, 'CGST + SGST (India, intra-state)'), h('dd', null, `${money(tax / 2, o.cur)} + ${money(tax / 2, o.cur)} (${rate / 2}% each)`), h('dt', null, 'IGST (India, inter-state)'), h('dd', null, `${money(tax, o.cur)} (${rate}%)`)));
+      extra.replaceChildren(h('dl', { class: 'kv txt', style: { marginTop: '14px' } }, h('dt', null, 'CGST + SGST (India, intra-state)'), h('dd', null, `${money(tax / 2, o.cur)} + ${money(tax / 2, o.cur)} (${rate / 2}% each)`), h('dt', null, 'IGST (India, inter-state)'), h('dd', null, `${money(tax, o.cur)} (${rate}%)`)));
       return [['Net amount (before tax)', money(net, o.cur)], [`Tax (${rate}%)`, money(tax, o.cur), 0], ['Gross amount (incl. tax)', money(gross, o.cur), 1]];
     },
   }));
@@ -101,11 +104,19 @@
   AT.tool('discount-calculator', root => calc(root, {
     cur: true,
     fields: [
-      { n: 'price', t: 'number', l: 'Original price', v: 2499, min: 0, step: 'any' }, { n: 'type', t: 'seg', l: 'Discount type', v: 'pct', o: [['pct', 'Percent off'], ['amt', 'Amount off']] },
-      { n: 'd', t: 'number', l: 'Discount', v: 30, min: 0, step: 'any' }, { n: 'd2', t: 'number', l: 'Extra discount % (optional, applied after)', v: 0, min: 0, max: 100, step: 'any' },
-      { n: 'tax', t: 'number', l: 'Sales tax / VAT % (optional)', v: 0, min: 0, step: 'any' },
+      { n: 'mode', t: 'seg', l: 'I want to find', v: 'sale', o: [['sale', 'The sale price'], ['orig', 'The original price']] },
+      { n: 'price', t: 'number', l: 'Original price', v: 2499, min: 0, step: 'any', show: v => v.mode !== 'orig' }, { n: 'type', t: 'seg', l: 'Discount type', v: 'pct', o: [['pct', 'Percent off'], ['amt', 'Amount off']], show: v => v.mode !== 'orig' },
+      { n: 'd', t: 'number', l: 'Discount', v: 30, min: 0, step: 'any', show: v => v.mode !== 'orig' }, { n: 'd2', t: 'number', l: 'Extra discount % (optional, applied after)', v: 0, min: 0, max: 100, step: 'any', show: v => v.mode !== 'orig' },
+      { n: 'tax', t: 'number', l: 'Sales tax / VAT % (optional)', v: 0, min: 0, step: 'any', show: v => v.mode !== 'orig' },
+      { n: 'sale', t: 'number', l: 'Sale price (what you paid)', v: 80, min: 0, step: 'any', show: v => v.mode === 'orig' },
+      { n: 'bp', t: 'number', l: 'Discount (%)', v: 20, min: 0, max: 99.99, step: 'any', show: v => v.mode === 'orig' },
     ],
     compute(o) {
+      if (o.mode === 'orig') {
+        const sp = +o.sale, d = +o.bp; if (!(sp > 0)) throw new Error('Enter the sale price.'); if (!(d >= 0 && d < 100)) throw new Error('Enter a discount below 100%.');
+        const orig = sp / (1 - d / 100);
+        return [['Original price', money(orig, o.cur), 1, `before ${AT.fmt(d, 2)}% off`], ['You saved', money(orig - sp, o.cur)], ['Sale price', money(sp, o.cur)]];
+      }
       const p = +o.price; if (!(p > 0)) throw new Error('Enter the original price.');
       let s = o.type === 'pct' ? p * (1 - Math.min(100, +o.d) / 100) : Math.max(0, p - +o.d); s *= 1 - Math.min(100, +o.d2 || 0) / 100;
       const save = p - s, taxed = s * (1 + (+o.tax || 0) / 100);
@@ -148,7 +159,7 @@
       const [y, m, d] = ymd(a, b), days = dayN(b) - dayN(a);
       let nb = new Date(b.getFullYear(), a.getMonth(), a.getDate()); if (a.getMonth() === 1 && a.getDate() === 29 && nb.getMonth() !== 1) nb = new Date(b.getFullYear(), 1, 28); if (dayN(nb) < dayN(b)) nb = new Date(b.getFullYear() + 1, a.getMonth(), Math.min(a.getDate(), new Date(b.getFullYear() + 1, a.getMonth() + 1, 0).getDate()));
       const until = dayN(nb) - dayN(b), md = (a.getMonth() + 1) * 100 + a.getDate(), zod = ZOD.find(z => md < z[0])[1];
-      extra.replaceChildren(h('dl', { class: 'kv', style: { marginTop: '14px' } }, h('dt', null, 'Born on a'), h('dd', null, a.toLocaleDateString(undefined, { weekday: 'long' })), h('dt', null, 'Next birthday'), h('dd', null, until === 0 ? '🎉 Today! Happy birthday!' : `${nb.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} — in ${plural(until, 'day')} (turning ${nb.getFullYear() - a.getFullYear()})`),
+      extra.replaceChildren(h('dl', { class: 'kv txt', style: { marginTop: '14px' } }, h('dt', null, 'Born on a'), h('dd', null, a.toLocaleDateString(undefined, { weekday: 'long' })), h('dt', null, 'Next birthday'), h('dd', null, until === 0 ? '🎉 Today! Happy birthday!' : `${nb.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} — in ${plural(until, 'day')} (turning ${nb.getFullYear() - a.getFullYear()})`),
         h('dt', null, 'Zodiac sign'), h('dd', null, zod), h('dt', null, 'Total'), h('dd', null, `${plural(y * 12 + m, 'month')} · ${plural(Math.floor(days / 7), 'week')} · ${plural(days, 'day')} · ${AT.fmt(days * 24, 0)} hours`)));
       return [['Age', `${y} years`, 1, `${plural(m, 'month')}, ${plural(d, 'day')}`], ['Total days', AT.fmt(days, 0)], ['Total weeks', AT.fmt(Math.floor(days / 7), 0)], ['Days to birthday', until === 0 ? '🎂 Today' : AT.fmt(until, 0)]];
     },
@@ -169,7 +180,7 @@
       const pos = Math.min(100, Math.max(0, (bmi - 15) / 25 * 100));
       extra.replaceChildren(h('div', { style: { position: 'relative', height: '14px', borderRadius: '99px', margin: '22px 0 6px', background: 'linear-gradient(90deg,#0ea5e9 0 14%,#16a34a 14% 40%,#f59e0b 40% 60%,#f97316 60% 80%,#ef4444 80%)' }, 'aria-hidden': 'true' }, h('span', { style: { position: 'absolute', left: `calc(${pos}% - 8px)`, top: '-5px', width: '16px', height: '24px', borderRadius: '6px', background: 'var(--fg)', border: '3px solid var(--card)' } })),
         h('div', { class: 'row', style: { justifyContent: 'space-between', fontSize: '12px', color: 'var(--muted)' } }, h('span', null, '15'), h('span', null, '18.5'), h('span', null, '25'), h('span', null, '30'), h('span', null, '40')),
-        h('p', { class: 'note' }, ic('info'), ' BMI is a screening measure for adults and does not account for muscle mass, age or body shape. Ask a health professional for personal advice.'));
+        h('p', { class: 'note', html: ic('info') + ' BMI is a screening measure for adults and does not account for muscle mass, age or body shape. Ask a health professional for personal advice.' }));
       const diff = kg < lo ? `Gain ${w(lo - kg)} to reach a healthy BMI` : kg > hi ? `Lose ${w(kg - hi)} to reach a healthy BMI` : 'You are in the healthy range';
       return [h('div', { class: 'stat hl' }, h('b', { style: { color: col } }, AT.fmt(bmi, 1)), h('span', null, 'Your BMI'), h('div', { style: { fontWeight: 700, color: col } }, cat)), ['Healthy weight for your height', `${w(lo)} – ${w(hi)}`], ['Target', diff], ['BMI Prime', AT.fmt(bmi / 25, 2)]];
     },
@@ -188,7 +199,7 @@
       compute(o, { extra }) {
         let a = parseD(o.a), b = parseD(o.b); if (!a || !b) throw new Error('Pick two dates.'); const neg = a > b; if (neg) [a, b] = [b, a];
         const bb = o.inc ? new Date(b.getFullYear(), b.getMonth(), b.getDate() + 1) : b, days = dayN(bb) - dayN(a), [y, m, d] = ymd(a, bb), biz = bizDays(a, bb);
-        extra.replaceChildren(h('dl', { class: 'kv', style: { marginTop: '14px' } }, h('dt', null, 'From'), h('dd', null, a.toLocaleDateString(undefined, { dateStyle: 'full' })), h('dt', null, 'To'), h('dd', null, b.toLocaleDateString(undefined, { dateStyle: 'full' })),
+        extra.replaceChildren(h('dl', { class: 'kv txt', style: { marginTop: '14px' } }, h('dt', null, 'From'), h('dd', null, a.toLocaleDateString(undefined, { dateStyle: 'full' })), h('dt', null, 'To'), h('dd', null, b.toLocaleDateString(undefined, { dateStyle: 'full' })),
           h('dt', null, 'In other units'), h('dd', null, `${AT.fmt(days * 24, 0)} hours · ${AT.fmt(days * 1440, 0)} minutes`), neg ? h('dt', null, 'Note') : '', neg ? h('dd', null, 'The end date is before the start date.') : ''));
         return [['Total days', AT.fmt(days, 0), 1], ['Years, months, days', `${y}y ${m}m ${d}d`], ['Weeks', `${Math.floor(days / 7)}w ${days % 7}d`], ['Business days (Mon–Fri)', AT.fmt(biz, 0)], ['Weekend days', AT.fmt(days - biz, 0)]];
       },

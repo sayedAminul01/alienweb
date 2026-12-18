@@ -1,17 +1,17 @@
 {
  "popular": [
   "merge-pdf",
-  "split-pdf",
-  "organize-pdf",
   "compress-pdf",
-  "ocr-pdf",
-  "jpg-to-pdf",
-  "word-to-pdf",
-  "pdf-to-jpg",
   "pdf-to-word",
-  "edit-pdf",
-  "sign-pdf",
-  "protect-pdf"
+  "jpg-to-pdf",
+  "image-compressor",
+  "qr-code-generator",
+  "word-counter",
+  "etsy-fee-calculator",
+  "paypal-fee-calculator",
+  "mortgage-calculator",
+  "json-formatter",
+  "password-generator"
  ],
  "genericFaq": {
   "file": [

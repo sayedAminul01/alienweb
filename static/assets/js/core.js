@@ -7,7 +7,8 @@
   const V = document.documentElement.dataset.v || '';
   const SPRITE = ($('link[rel=preload][as=image]') || {}).href || '/assets/icons.svg';
   AT.$ = $; AT.$$ = $$;
-  AT.ic = (n, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="${SPRITE}#${n}"/></svg>`;
+  // A String object (not a primitive) so AT.h can insert it as markup when passed as a child; still works in templates.
+  AT.ic = (n, cls = 'i') => Object.assign(new String(`<svg class="${cls}" aria-hidden="true"><use href="${SPRITE}#${n}"/></svg>`), { isIcon: true });
   AT.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /** Tiny element builder: h('div', {class:'x', onclick:fn}, child, 'text') */
@@ -23,7 +24,7 @@
       else if (typeof v !== 'string' && k in el) el[k] = v;
       else el.setAttribute(k, v === true ? '' : v);
     }
-    for (const c of kids.flat(9)) if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(String(c)));
+    for (const c of kids.flat(9)) if (c != null && c !== false) { if (c.isIcon) el.insertAdjacentHTML('beforeend', String(c)); else el.append(c.nodeType ? c : document.createTextNode(String(c))); }
     return el;
   };
   const h = AT.h;
@@ -108,7 +109,7 @@
         AT._lastPw = pw;
         return AT.openPdf(bytes, pw);
       }
-      if (e && /Invalid PDF|InvalidPDF|structure/i.test(e.message || e.name)) throw new UserError('This file does not look like a valid PDF. Try the Repair PDF tool.', '/repair-pdf/');
+      if (e && /Invalid PDF|InvalidPDF|structure/i.test(e.message || e.name)) throw new UserError('This file does not look like a valid PDF. Try the Repair PDF tool.', '/tools/repair-pdf');
       throw e;
     }
   };
@@ -134,9 +135,9 @@
     try { return await PDFLib.PDFDocument.load(bytes, { updateMetadata: false, ...opts }); }
     catch (e) {
       if (!/encrypt/i.test(e.message || '')) {
-        if (opts.noRepair) throw new UserError('This PDF could not be read. Try the Repair PDF tool first.', '/repair-pdf/');
+        if (opts.noRepair) throw new UserError('This PDF could not be read. Try the Repair PDF tool first.', '/tools/repair-pdf');
         try { const fixed = await AT.qpdf(bytes, ['IN', 'OUT']); return await PDFLib.PDFDocument.load(fixed, { updateMetadata: false, ...opts }); }
-        catch { throw new UserError('This PDF could not be read. Try the Repair PDF tool first.', '/repair-pdf/'); }
+        catch { throw new UserError('This PDF could not be read. Try the Repair PDF tool first.', '/tools/repair-pdf'); }
       }
       const plain = await AT.decryptPdf(bytes);
       return PDFLib.PDFDocument.load(plain, { updateMetadata: false, ...opts });
@@ -537,7 +538,7 @@
     const pal = $('#palette'), q = $('#pal-q'), res = $('#pal-res'); if (!pal) return;
     let act = 0, list = [];
     const render = () => {
-      list = q.value.trim() ? AT.searchTools(q.value).slice(0, 12) : index().filter(t => AT.store.get('recent', []).includes(t.href.slice(1, -1))).concat(index().slice(0, 8)).filter((t, i, a) => a.findIndex(x => x.href === t.href) === i).slice(0, 10);
+      list = q.value.trim() ? AT.searchTools(q.value).slice(0, 12) : index().filter(t => AT.store.get('recent', []).includes(t.href.replace(/\/$/, '').split('/').pop())).concat(index().slice(0, 8)).filter((t, i, a) => a.findIndex(x => x.href === t.href) === i).slice(0, 10);
       act = Math.min(act, Math.max(0, list.length - 1));
       res.innerHTML = list.length ? list.map((t, i) => `<li><a href="${t.href}" class="${i === act ? 'act' : ''}" style="--c:${t.color}" role="option">${AT.ic(t.icon)}<span>${AT.esc(t.name)}</span><small>${AT.esc(t.cat)}</small></a></li>`).join('')
         : '<li class="note" style="padding:14px">No tools found. Try “pdf”, “image”, “convert”…</li>';
@@ -581,9 +582,18 @@
         let vis = 0;
         $$('.card', sec).forEach(c => { const ok = (cat === 'all' || c.dataset.c === cat) && words.every(w => c.dataset.k.includes(w)); c.hidden = !ok; if (ok) vis++; });
         sec.hidden = !vis; shown += vis;
+        sec.classList.toggle('filtered', !!words.length || cat !== 'all');
       });
       $('#noresults').hidden = shown > 0; $('#mine').hidden = !!words.length || cat !== 'all' || !$('#mine-grid').children.length;
     };
+    $$('.showmore').forEach(b => {
+      const span = $('span', b), label = span.textContent;
+      b.addEventListener('click', () => {
+        const sec = b.closest('.csec'), open = sec.classList.toggle('open');
+        b.setAttribute('aria-expanded', String(open)); span.textContent = open ? 'Show fewer' : label;
+        if (!open && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start' });
+      });
+    });
     q.addEventListener('input', apply);
     q.addEventListener('keydown', e => { if (e.key === 'Enter') { const first = $$('.csec[data-c] .card').find(c => !c.hidden && !c.closest('[hidden]')); if (first) location.href = $('.ct', first).href; } });
     chips.forEach(ch => ch.addEventListener('click', () => { cat = ch.dataset.f; chips.forEach(x => x.classList.toggle('on', x === ch)); apply(); if (cat !== 'all') $('#' + cat)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));

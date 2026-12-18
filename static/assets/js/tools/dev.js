@@ -70,7 +70,7 @@
   });
 
   // ================================================================ BASE64
-  AT.tool('base64-encoder-decoder', root => {
+  AT.tool('base64-converter', root => {
     root.replaceChildren();
     const t = tabs([['text', 'Text'], ['file', 'File']]);
     const inp = ta({ ph: 'Type or paste text to encode — or Base64 to decode', rows: 9 }), out = ta({ ro: true, rows: 9, label: 'Result' }), info = h('p', { class: 'muted', style: { fontSize: '13px' } });
@@ -94,7 +94,7 @@
   });
 
   // ================================================================ URL ENCODE/DECODE
-  AT.tool('url-encoder-decoder', root => {
+  AT.tool('url-encoder', root => {
     root.replaceChildren();
     const inp = ta({ ph: 'Paste a URL or text', rows: 6 }), out = ta({ ro: true, rows: 6, label: 'Result' }), parts = h('div');
     const f = AT.fields([{ n: 'mode', t: 'seg', l: 'Mode', v: 'enc', o: [['enc', 'Encode'], ['dec', 'Decode']] }, { n: 'kind', t: 'seg', l: 'Encode as', v: 'comp', o: [['comp', 'Component (encodes / ? & =)'], ['uri', 'Full URL (keeps / ? & =)']], show: v => v.mode === 'enc' }, { n: 'plus', t: 'check', l: 'Spaces as + (form encoding)', v: false }], () => run());
@@ -266,7 +266,7 @@
       more.replaceChildren(...cur.slice(1).map(c => h('div', { class: 'copyline', style: { marginTop: '6px' } }, h('input', { class: 'inp', readonly: true, value: c.v, 'aria-label': 'Password' }), btn('', 'copy', () => AT.copy(c.v, 'Password copied'), 'btn btn-s'))));
     };
     root.append(big, meter, strength, h('div', { class: 'row', style: { justifyContent: 'center', margin: '14px 0' } }, btn('Copy', 'copy', () => { AT.copy(big.textContent, 'Password copied'); AT.track(); }, 'btn btn-p btn-lg'), btn('Generate new', 'refresh-cw', gen, 'btn btn-lg'),
-      btn('Copy all', 'copy', () => AT.copy(cur.map(c => c.v).join('\n')), 'btn btn-lg')), more, f.el, h('p', { class: 'note' }, ic('shield-check'), ' Generated with your browser’s cryptographically secure random generator. Passwords are never sent or stored.'));
+      btn('Copy all', 'copy', () => AT.copy(cur.map(c => c.v).join('\n')), 'btn btn-lg')), more, f.el, h('p', { class: 'note', html: ic('shield-check') + ' Generated with your browser’s cryptographically secure random generator. Passwords are never sent or stored.' }));
     gen();
   });
 
@@ -282,12 +282,18 @@
   };
   AT.tool('uuid-generator', root => {
     root.replaceChildren();
-    const f = AT.fields([{ n: 'v', t: 'seg', l: 'Version', v: '4', o: [['4', 'v4 (random)'], ['7', 'v7 (time-ordered)'], ['0', 'Nil']] }, { n: 'n', t: 'number', l: 'How many', v: 10, min: 1, max: 10000 },
-      { n: 'upper', t: 'check', l: 'UPPERCASE', v: false }, { n: 'hyph', t: 'check', l: 'Hyphens', v: true }, { n: 'brace', t: 'check', l: '{Braces}', v: false }, { n: 'quote', t: 'check', l: '"Quoted", comma-separated', v: false }], () => gen());
+    const SECRET = { hex: 1, b64: 1, key: 1 }, isUuid = v => !SECRET[v.v];
+    const f = AT.fields([{ n: 'v', t: 'select', l: 'Type', v: '4', o: [['4', 'UUID v4 (random)'], ['7', 'UUID v7 (time-ordered)'], ['0', 'Nil UUID'], ['hex', '256-bit hex secret (64 characters)'], ['b64', 'Base64URL API token (32 bytes)'], ['key', 'Prefixed API key (e.g. sk_live_…)']] },
+      { n: 'pre', t: 'text', l: 'Key prefix', v: 'sk_live_', show: v => v.v === 'key' }, { n: 'n', t: 'number', l: 'How many', v: 10, min: 1, max: 10000 },
+      { n: 'upper', t: 'check', l: 'UPPERCASE', v: false, show: v => isUuid(v) || v.v === 'hex' }, { n: 'hyph', t: 'check', l: 'Hyphens', v: true, show: isUuid }, { n: 'brace', t: 'check', l: '{Braces}', v: false, show: isUuid }, { n: 'quote', t: 'check', l: '"Quoted", comma-separated', v: false }], () => gen());
+    const rnd = n => crypto.getRandomValues(new Uint8Array(n)), b64u = a => btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const secret = o => o.v === 'hex' ? [...rnd(32)].map(b => b.toString(16).padStart(2, '0')).join('') : o.v === 'b64' ? b64u(rnd(32)) : String(o.pre || '').trim() + b64u(rnd(24));
     const out = ta({ ro: true, rows: 12, label: 'UUIDs' }), big = h('div', { class: 'big-out', style: { fontSize: 'clamp(15px,3vw,22px)' } });
     const gen = () => {
       const o = f.get(), n = Math.min(10000, Math.max(1, Math.round(o.n)));
-      const list = Array.from({ length: n }, () => { let u = uuid(+o.v); if (!o.hyph) u = u.replace(/-/g, ''); if (o.upper) u = u.toUpperCase(); if (o.brace) u = `{${u}}`; return o.quote ? `"${u}"` : u; });
+      const list = Array.from({ length: n }, () => {
+        if (!isUuid(o)) { let k = secret(o); if (o.v === 'hex' && o.upper) k = k.toUpperCase(); return o.quote ? `"${k}"` : k; }
+        let u = uuid(+o.v); if (!o.hyph) u = u.replace(/-/g, ''); if (o.upper) u = u.toUpperCase(); if (o.brace) u = `{${u}}`; return o.quote ? `"${u}"` : u; });
       big.textContent = list[0]; out.value = list.join(o.quote ? ',\n' : '\n');
     };
     const insp = h('input', { class: 'inp', placeholder: 'Paste a UUID to inspect it', spellcheck: 'false', style: { fontFamily: 'var(--mono)' }, 'aria-label': 'UUID to inspect' }), iout = h('div');
@@ -352,7 +358,7 @@
     inp.addEventListener('input', AT.debounce(run, 150));
     root.append(h('div', { class: 'row', style: { marginBottom: '8px' } }, btn('Sample token', 'sparkles', () => { inp.value = SAMPLE_JWT; secret.value = 'your-256-bit-secret'; run(); }, 'btn btn-s'), btn('Clear', 'x', () => { inp.value = ''; run(); }, 'btn btn-s')), inp, out,
       h('details', { style: { marginTop: '16px' } }, h('summary', { style: { cursor: 'pointer', fontWeight: 600 } }, 'Verify signature'), h('div', { style: { marginTop: '8px' } }, secret, h('div', { class: 'row', style: { marginTop: '8px' } }, h('label', { class: 'check' }, isB64, 'Secret is Base64-encoded'), btn('Verify', 'shield-check', verify, 'btn btn-p')), vres)),
-      h('p', { class: 'note' }, ic('lock'), ' Tokens are decoded on your device and never sent anywhere — safe for production tokens.'));
+      h('p', { class: 'note', html: ic('lock') + ' Tokens are decoded on your device and never sent anywhere — safe for production tokens.' }));
   });
 
   // ================================================================ CSV ⇄ JSON
@@ -372,7 +378,7 @@
   const flat = (o, p = '', out = {}) => { for (const [k, v] of Object.entries(o ?? {})) { const key = p ? `${p}.${k}` : k; if (v && typeof v === 'object' && !Array.isArray(v)) flat(v, key, out); else out[key] = Array.isArray(v) ? (v.every(x => typeof x !== 'object') ? v.join('; ') : JSON.stringify(v)) : v; } return out; };
   const csvCell = (v, d) => { const s = v == null ? '' : String(v); return /["\n\r]/.test(s) || s.includes(d) || /^\s|\s$/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const preview = rows => h('div', { class: 'tblwrap', style: { marginTop: '12px' } }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, ...rows[0].map(c => h('th', null, String(c))))), h('tbody', null, ...rows.slice(1, 101).map(r => h('tr', null, ...rows[0].map((_, i) => h('td', null, r[i] == null ? '' : String(r[i]))))))));
-  AT.tool('csv-to-json', root => {
+  AT.tool('csv-to-json-converter', root => {
     root.replaceChildren();
     const t = tabs([['c2j', 'CSV → JSON'], ['j2c', 'JSON → CSV']]);
     const cin = ta({ ph: 'Paste CSV (or open a .csv file)', rows: 11 }), cout = ta({ ro: true, rows: 11, label: 'JSON' }), cprev = h('div'), cinfo = h('span', { class: 'muted', style: { fontSize: '13px' } });

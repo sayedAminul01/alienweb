@@ -1345,7 +1345,7 @@
   ]
  },
  {
-  "slug": "compress-image",
+  "slug": "image-compressor",
   "cat": "image",
   "top": true,
   "name": "Compress Image",
@@ -1415,7 +1415,7 @@
   ],
   "faqs": [],
   "related": [
-   "compress-image",
+   "image-compressor",
    "crop-image",
    "exif-remover",
    "image-converter",
@@ -1446,7 +1446,7 @@
   ],
   "faqs": [],
   "related": [
-   "compress-image",
+   "image-compressor",
    "resize-image",
    "exif-remover",
    "image-converter",
@@ -1477,7 +1477,7 @@
   ],
   "faqs": [],
   "related": [
-   "compress-image",
+   "image-compressor",
    "resize-image",
    "crop-image",
    "image-converter",
@@ -1515,7 +1515,7 @@
    "heic-to-jpg",
    "svg-to-png",
    "image-to-base64",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1546,7 +1546,7 @@
    "heic-to-jpg",
    "svg-to-png",
    "image-to-base64",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1577,7 +1577,7 @@
    "heic-to-jpg",
    "svg-to-png",
    "image-to-base64",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1608,7 +1608,7 @@
    "heic-to-jpg",
    "svg-to-png",
    "image-to-base64",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1640,7 +1640,7 @@
    "webp-to-jpg",
    "svg-to-png",
    "image-to-base64",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1671,7 +1671,7 @@
    "webp-to-jpg",
    "heic-to-jpg",
    "image-to-base64",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1702,7 +1702,7 @@
    "webp-to-jpg",
    "heic-to-jpg",
    "svg-to-png",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1733,7 +1733,7 @@
    "remove-background-color",
    "combine-images",
    "meme-generator",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1764,7 +1764,7 @@
    "remove-background-color",
    "combine-images",
    "meme-generator",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1795,7 +1795,7 @@
    "remove-background-color",
    "combine-images",
    "meme-generator",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1826,7 +1826,7 @@
    "remove-background-color",
    "combine-images",
    "meme-generator",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1857,7 +1857,7 @@
    "blur-image",
    "combine-images",
    "meme-generator",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1888,7 +1888,7 @@
    "blur-image",
    "remove-background-color",
    "meme-generator",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1919,7 +1919,7 @@
    "blur-image",
    "remove-background-color",
    "combine-images",
-   "compress-image",
+   "image-compressor",
    "resize-image"
   ]
  },
@@ -1953,7 +1953,7 @@
    "barcode-generator",
    "favicon-generator",
    "image-color-picker",
-   "compress-image",
+   "image-compressor",
    "resize-image",
    "crop-image"
   ]
@@ -1998,7 +1998,7 @@
    "barcode-generator",
    "favicon-generator",
    "image-color-picker",
-   "compress-image",
+   "image-compressor",
    "resize-image",
    "crop-image"
   ]
@@ -2029,7 +2029,7 @@
    "barcode-generator",
    "favicon-generator",
    "image-color-picker",
-   "compress-image",
+   "image-compressor",
    "resize-image",
    "crop-image"
   ]
@@ -2060,7 +2060,7 @@
    "qr-code-scanner",
    "favicon-generator",
    "image-color-picker",
-   "compress-image",
+   "image-compressor",
    "resize-image",
    "crop-image"
   ]
@@ -2091,7 +2091,7 @@
    "qr-code-scanner",
    "barcode-generator",
    "image-color-picker",
-   "compress-image",
+   "image-compressor",
    "resize-image",
    "crop-image"
   ]
@@ -2122,7 +2122,7 @@
    "qr-code-scanner",
    "barcode-generator",
    "favicon-generator",
-   "compress-image",
+   "image-compressor",
    "resize-image",
    "crop-image"
   ]
@@ -2589,18 +2589,18 @@
    }
   ],
   "related": [
-   "base64-encoder-decoder",
-   "url-encoder-decoder",
+   "base64-converter",
+   "url-encoder",
    "regex-tester",
    "hash-generator",
    "password-generator",
    "uuid-generator",
    "jwt-decoder",
-   "csv-to-json"
+   "csv-to-json-converter"
   ]
  },
  {
-  "slug": "base64-encoder-decoder",
+  "slug": "base64-converter",
   "cat": "dev",
   "name": "Base64 Encode / Decode",
   "icon": "binary",
@@ -2634,17 +2634,17 @@
   ],
   "related": [
    "json-formatter",
-   "url-encoder-decoder",
+   "url-encoder",
    "regex-tester",
    "hash-generator",
    "password-generator",
    "uuid-generator",
    "jwt-decoder",
-   "csv-to-json"
+   "csv-to-json-converter"
   ]
  },
  {
-  "slug": "url-encoder-decoder",
+  "slug": "url-encoder",
   "cat": "dev",
   "name": "URL Encode / Decode",
   "icon": "link",
@@ -2678,13 +2678,13 @@
   ],
   "related": [
    "json-formatter",
-   "base64-encoder-decoder",
+   "base64-converter",
    "regex-tester",
    "hash-generator",
    "password-generator",
    "uuid-generator",
    "jwt-decoder",
-   "csv-to-json"
+   "csv-to-json-converter"
   ]
  },
  {
@@ -2709,13 +2709,13 @@
   "faqs": [],
   "related": [
    "json-formatter",
-   "base64-encoder-decoder",
-   "url-encoder-decoder",
+   "base64-converter",
+   "url-encoder",
    "hash-generator",
    "password-generator",
    "uuid-generator",
    "jwt-decoder",
-   "csv-to-json"
+   "csv-to-json-converter"
   ]
  },
  {
@@ -2743,10 +2743,10 @@
    "uuid-generator",
    "jwt-decoder",
    "json-formatter",
-   "base64-encoder-decoder",
-   "url-encoder-decoder",
+   "base64-converter",
+   "url-encoder",
    "regex-tester",
-   "csv-to-json"
+   "csv-to-json-converter"
   ]
  },
  {
@@ -2788,10 +2788,10 @@
    "uuid-generator",
    "jwt-decoder",
    "json-formatter",
-   "base64-encoder-decoder",
-   "url-encoder-decoder",
+   "base64-converter",
+   "url-encoder",
    "regex-tester",
-   "csv-to-json"
+   "csv-to-json-converter"
   ]
  },
  {
@@ -2802,14 +2802,14 @@
   "kind": "instant",
   "script": "dev",
   "appCat": "DeveloperApplication",
-  "title": "UUID Generator Online Free – Bulk v4 & v7 GUIDs",
-  "meta": "Generate random UUID v4 or time-ordered v7 GUIDs in bulk, with uppercase and no-hyphen options. Free.",
-  "lead": "Generate random UUID v4 or time-ordered v7 GUIDs in bulk, with uppercase and no-hyphen options. Free.",
-  "desc": "Generate random UUID v4 or time-ordered v7 GUIDs in bulk, with uppercase and no-hyphen options",
+  "title": "UUID Generator Online Free – Bulk v4 & v7 GUIDs, API Keys",
+  "meta": "Generate random UUID v4 or time-ordered v7 GUIDs in bulk, plus 256-bit hex secrets and API keys. Uppercase and no-hyphen options. Free.",
+  "lead": "Generate random UUID v4 or time-ordered v7 GUIDs in bulk, plus 256-bit hex secrets and API keys. Uppercase and no-hyphen options. Free.",
+  "desc": "Generate UUID v4 or v7 GUIDs in bulk, plus 256-bit hex secrets and prefixed API keys",
   "k": "guid uuid unique id generator",
-  "about": "<p>Create one or thousands of unique identifiers for databases and APIs — random v4 or sortable v7.</p>",
+  "about": "<p>Create one or thousands of unique identifiers for databases and APIs — random v4 or sortable v7 — or generate secure secrets and API keys with your own prefix.</p>",
   "steps": [
-   "Choose the UUID version and how many you need.",
+   "Choose a UUID version or a secret / API key type, and how many you need.",
    "Pick formatting options like uppercase or no hyphens.",
    "Copy or download the list."
   ],
@@ -2821,6 +2821,10 @@
    {
     "q": "What is the difference between UUID and GUID?",
     "a": "In practice, UUID (Universally Unique Identifier) and GUID (Microsoft's Globally Unique Identifier) follow the identical 128-bit 8-4-4-4-12 hexadecimal specification."
+   },
+   {
+    "q": "Can I generate API keys and secrets here?",
+    "a": "Yes. Choose “256-bit hex secret” for a 64-character key (for example for signing tokens), “Base64URL API token” for a 32-byte URL-safe token, or “Prefixed API key” to add your own prefix such as sk_live_. Everything is generated with your browser’s secure random generator (crypto.getRandomValues) and never leaves your device."
    }
   ],
   "related": [
@@ -2828,10 +2832,10 @@
    "password-generator",
    "jwt-decoder",
    "json-formatter",
-   "base64-encoder-decoder",
-   "url-encoder-decoder",
+   "base64-converter",
+   "url-encoder",
    "regex-tester",
-   "csv-to-json"
+   "csv-to-json-converter"
   ]
  },
  {
@@ -2859,14 +2863,14 @@
    "password-generator",
    "uuid-generator",
    "json-formatter",
-   "base64-encoder-decoder",
-   "url-encoder-decoder",
+   "base64-converter",
+   "url-encoder",
    "regex-tester",
-   "csv-to-json"
+   "csv-to-json-converter"
   ]
  },
  {
-  "slug": "csv-to-json",
+  "slug": "csv-to-json-converter",
   "cat": "dev",
   "name": "CSV ⇄ JSON Converter",
   "icon": "sheet",
@@ -2901,8 +2905,8 @@
   "related": [
    "color-converter",
    "json-formatter",
-   "base64-encoder-decoder",
-   "url-encoder-decoder",
+   "base64-converter",
+   "url-encoder",
    "regex-tester",
    "hash-generator",
    "password-generator",
@@ -2943,10 +2947,10 @@
    }
   ],
   "related": [
-   "csv-to-json",
+   "csv-to-json-converter",
    "json-formatter",
-   "base64-encoder-decoder",
-   "url-encoder-decoder",
+   "base64-converter",
+   "url-encoder",
    "regex-tester",
    "hash-generator",
    "password-generator",
@@ -3006,9 +3010,9 @@
   "script": "calc",
   "appCat": "UtilitiesApplication",
   "title": "Compound Interest Calculator with Monthly Contributions",
-  "meta": "Calculate compound interest with any compounding frequency and regular monthly deposits. Year-by-year growth table.",
-  "lead": "Calculate compound interest with any compounding frequency and regular monthly deposits. Year-by-year growth table.",
-  "desc": "Calculate compound interest with any compounding frequency and regular monthly deposits",
+  "meta": "Calculate compound interest with any compounding frequency and monthly deposits. See the inflation-adjusted value and download a yearly table.",
+  "lead": "Calculate compound interest with any compounding frequency and monthly deposits. See the inflation-adjusted value and download a yearly table.",
+  "desc": "Calculate compound interest with any compounding frequency, monthly deposits and inflation-adjusted value",
   "k": "investment savings growth sip interest",
   "about": "<p>See how your savings grow with compounding and regular contributions, with a clear yearly breakdown of deposits and interest.</p>",
   "steps": [
@@ -3023,7 +3027,7 @@
    },
    {
     "q": "How do I see the inflation-adjusted (real) value?",
-    "a": "Divide the future balance by (1 + inflation rate) raised to the number of years. At 2.5% inflation, $343,780 in 20 years is worth about $209,800 in today’s money."
+    "a": "Enter an inflation rate (2.5% is filled in for you). The calculator divides the future balance by (1 + inflation rate) raised to the number of years and shows it as “In today’s money”, plus a “Real” column in the yearly table. At 2.5% inflation, $343,780 in 20 years is worth about $209,800 in today’s money."
    },
    {
     "q": "How much difference does daily vs. monthly compounding make?",
@@ -3079,11 +3083,11 @@
   "script": "calc",
   "appCat": "UtilitiesApplication",
   "title": "Discount Calculator – Sale Price & Savings",
-  "meta": "Calculate the sale price and savings for any discount, including double discounts and tax. Free and instant.",
-  "lead": "Calculate the sale price and savings for any discount, including double discounts and tax. Free and instant.",
-  "desc": "Calculate the sale price and savings for any discount, including double discounts and tax",
+  "meta": "Calculate the sale price and savings for any discount, including double discounts and tax — or work back to the original price. Free and instant.",
+  "lead": "Calculate the sale price and savings for any discount, including double discounts and tax — or work back to the original price. Free and instant.",
+  "desc": "Calculate the sale price and savings for any discount, or find the original price from a sale price",
   "k": "sale price percent off savings",
-  "about": "<p>Find the final price after a percentage or fixed discount, stack a second discount and add sales tax.</p>",
+  "about": "<p>Find the final price after a percentage or fixed discount, stack a second discount and add sales tax. Switch to “The original price” to work out what something cost before the discount.</p>",
   "steps": [
    "Enter your values in the Discount Calculator fields.",
    "Results update instantly as you type — no submit button needed.",
@@ -3097,6 +3101,10 @@
    {
     "q": "Does this work for multiple stacked discounts?",
     "a": "Yes. Enter the second discount in “Extra discount %”. Stacked discounts are applied one after another, not added together: 30% off and then 10% off is 37% off in total, not 40%."
+   },
+   {
+    "q": "How do I find the original price from a sale price?",
+    "a": "Choose “The original price”, then enter the sale price and the discount. The calculator divides the sale price by (1 − discount% / 100). For example, $80 after 20% off was originally 80 ÷ 0.80 = $100."
    }
   ],
   "related": [
@@ -4106,7 +4114,7 @@
   ],
   "related": [
    "case-converter",
-   "url-encoder-decoder",
+   "url-encoder",
    "word-counter",
    "text-cleaner",
    "find-and-replace",
