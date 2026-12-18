@@ -613,20 +613,26 @@
     const client = document.body.dataset.adClient; if (!client) return;
     // Ads only on the live site: never on local copies (127.0.0.1), previews (*.workers.dev) or other hosts,
     // so test views and clicks can never count as invalid traffic on the AdSense account.
-    if (!/(^|\.)alienweb\.in$/.test(location.hostname)) { document.querySelectorAll('.adw').forEach(el => el.remove()); return; }
-    let started = false;
-    const start = () => {
-      if (started) return; started = true;
-      const slots = $$('ins.adsbygoogle');
-      slots.forEach(ins => { if (!ins.offsetWidth) ins.closest('.adw')?.remove(); });   // e.g. sidebar on mobile
-      const live = $$('ins.adsbygoogle');
-      if (!live.length) return;
-      const s = h('script', { async: true, src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client, crossorigin: 'anonymous' });
-      document.head.append(s);
-      live.forEach(() => { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* ignore */ } });
+    if (!/(^|\.)alienweb\.in$/.test(location.hostname)) { $$('.adw').forEach(el => el.remove()); return; }
+    const boxes = $$('.adw'); if (!boxes.length) return;
+    let scriptAdded = false, armed = false;
+    // Create the ad only when its box is close to the screen, then ask AdSense to fill it.
+    const fill = box => {
+      const tpl = $('template', box); if (!tpl) return;
+      if (!box.offsetWidth) { box.remove(); return; }   // hidden, e.g. the sidebar on phones
+      box.append(tpl.content.cloneNode(true)); tpl.remove();
+      if (!scriptAdded) { scriptAdded = true; document.head.append(h('script', { async: true, src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client, crossorigin: 'anonymous' })); }
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* ignore */ }
     };
-    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, start, { once: true, passive: true }));
-    addEventListener('load', () => setTimeout(start, 2500), { once: true });
+    // Start after the visitor interacts or the page has settled, so the tool itself always loads first.
+    const arm = () => {
+      if (armed) return; armed = true;
+      if (!('IntersectionObserver' in window)) { boxes.forEach(fill); return; }
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); fill(e.target); } }), { rootMargin: '500px 0px' });
+      boxes.forEach(b => io.observe(b));
+    };
+    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, arm, { once: true, passive: true }));
+    if (document.readyState === 'complete') setTimeout(arm, 2000); else addEventListener('load', () => setTimeout(arm, 2000), { once: true });
   }
 
   // ------------------------------------------------------------------ boot

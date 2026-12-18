@@ -19,11 +19,14 @@ export default {
   // Leave client empty to turn all ads off.
   adsense: fidelity ? { client: '', slots: {} } : {
     client: 'ca-pub-3056427584192481',
-    // Slot numbers of "Display ads" units (responsive). The same unit may be used in more than one place.
+    // Ad units from the AdSense account (Ads → By ad unit). Each placement has its own unit, so the
+    // "By ad unit" report shows which placement earns. Ads appear only on tool pages, never inside a tool.
     slots: {
-      belowTool: '6348651733',   // under the tool
-      inArticle: '6348651733',   // between the article sections
-      sidebar: '6348651733',     // sidebar ad on large screens (hidden on phones)
+      belowTool: '8403934392',   // "Responsive ads" (display): after the tool and its result
+      midArticle: '7797258608',  // "Article Ads" (in-article): inside long guides only
+      inArticle: '8067325454',   // "article ads" (in-article): before the FAQ
+      bottom: '1256722131',      // "multiple ads" (multiplex): after Related tools
+      sidebar: '5130564130',     // "Display Ads" (display, 300×600): sidebar on wide screens, stays in view
     },
   },
 };

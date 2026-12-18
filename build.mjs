@@ -90,7 +90,7 @@ function head({ title, desc, path, robots = 'index,follow,max-image-preview:larg
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0a12" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+${AD_CLIENT ? `<meta name="google-adsense-account" content="${AD_CLIENT}">\n` : ''}<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/img/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -166,13 +166,20 @@ const faqLD = list => ({ '@type': 'FAQPage', mainEntity: list.map(f => ({ '@type
 const crumbs = list => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${list.map(([n, p], i) => i === list.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${p}">${esc(n)}</a></li>`).join('')}</ol></nav>`;
 const crumbLD = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: url(p) })) });
 
+// Ad placements. The <ins> sits in a <template> and is only created when the visitor scrolls near it (core.js),
+// so tools load fast, nothing is requested for ads nobody sees, and empty ad spaces never show.
+const AD_KIND = {
+  belowTool: ['display:block', ' data-ad-format="auto" data-full-width-responsive="true"'],
+  midArticle: ['display:block;text-align:center', ' data-ad-layout="in-article" data-ad-format="fluid"'],
+  inArticle: ['display:block;text-align:center', ' data-ad-layout="in-article" data-ad-format="fluid"'],
+  bottom: ['display:block', ' data-ad-format="autorelaxed"'],
+  sidebar: ['display:inline-block;width:300px;height:600px', ''],
+};
 function adSlot(kind) {
   const slot = AD_SLOTS[kind];
   if (!AD_CLIENT || !slot) return '';
-  const side = kind === 'sidebar';
-  const style = side ? 'display:inline-block;width:300px;height:600px' : 'display:block';
-  const fmt = side ? '' : ' data-ad-format="auto" data-full-width-responsive="true"';
-  return `<div class="adw ad-${kind}"><span class="adl">Advertisement</span><ins class="adsbygoogle" style="${style}" data-ad-client="${AD_CLIENT}" data-ad-slot="${esc(slot)}"${fmt}></ins></div>`;
+  const [style, attrs] = AD_KIND[kind] || AD_KIND.belowTool;
+  return `<div class="adw ad-${kind}"><span class="adl">Advertisement</span><template><ins class="adsbygoogle" style="${style}" data-ad-client="${AD_CLIENT}" data-ad-slot="${esc(slot)}"${attrs}></ins></template></div>`;
 }
 
 // ------------------------------------------------------------------ output
@@ -260,6 +267,7 @@ for (const t of TOOLS) {
   const article = existsSync(join(ROOT, 'src/content', t.slug + '.html')) ? iconTokens(fill(readFileSync(join(ROOT, 'src/content', t.slug + '.html'), 'utf8').trim())) : '';
   // an unbalanced <div> in an article breaks the page layout (content spills into the sidebar)
   for (const tag of ['div', 'section', 'table', 'ul', 'ol']) if ((article.match(new RegExp(`<${tag}\\b`, 'g')) || []).length !== (article.match(new RegExp(`</${tag}>`, 'g')) || []).length) throw new Error(`src/content/${t.slug}.html: unbalanced <${tag}> tags`);
+  const articleWords = article ? article.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length : 0;
   const trail = [['Home', '/'], [c.name, catUrl(c)], [toolName(t), toolUrl(t.slug)]];
   const main = `<main id="main"><div class="wrap">${crumbs(trail)}
 <div class="tlayout"><div class="tmain">
@@ -272,11 +280,12 @@ ${adSlot('belowTool')}
 <article class="prose">
 <h2>About ${esc(name)}</h2>${t.about}
 <h2>How to use ${esc(name)}</h2><ol class="steps">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-${article ? article + '\n' : ''}<h2>${esc(fillName(SITE.whyToolTitle, name))}</h2>${feats(SITE.featsSmall[t.kind], 'feats sm')}
+${article ? (articleWords >= 350 ? adSlot('midArticle') + '\n' : '') + article + '\n' : ''}<h2>${esc(fillName(SITE.whyToolTitle, name))}</h2>${feats(SITE.featsSmall[t.kind], 'feats sm')}
 ${adSlot('inArticle')}
 <h2>Frequently asked questions</h2><div class="faq">${faqHTML(faqs)}</div>
 </article>
 <section class="related"><h2>Related tools</h2><div class="grid">${(t.related || []).map(s => card(BY[s])).join('')}</div></section>
+${adSlot('bottom')}
 </div>
 <aside class="tside"><div class="sbox"><p class="sh">Popular tools</p>${POPULAR.filter(s => s !== t.slug).slice(0, 10).map(s => `<a href="${toolUrl(s)}" style="--c:${CAT[BY[s].cat].color}">${ic(BY[s].icon)}<span>${esc(toolName(BY[s]))}</span></a>`).join('')}</div>${adSlot('sidebar')}</aside>
 </div></div></main>`;

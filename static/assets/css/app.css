@@ -182,7 +182,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:18px;heig
 .nf{text-align:center;padding:50px 16px}.nf .grid{text-align:left;margin-top:30px}
 
 /* ------------------------------------------------ ads (tool pages only) */
-.adw{margin:22px 0;text-align:center;min-height:120px;contain:layout}
+.adw{margin:0;min-height:1px;text-align:center;contain:layout}
 .adl{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .ad-sidebar{min-height:620px;margin:0}
 .ad-ph{display:grid;place-items:center;min-height:110px;border:2px dashed var(--line2);border-radius:12px;color:var(--muted);font-size:14px}
@@ -370,3 +370,12 @@ video.cam{width:100%;max-height:420px;border-radius:12px;background:#000}
 :root[data-theme=dark] .logo .wm-dark{display:none}:root[data-theme=dark] .logo .wm-white{display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .wm-dark{display:none}:root:not([data-theme=light]) .logo .wm-white{display:block}}
 @media (max-width:420px){.site-header .logo img.wm{height:38px}}
+/* Ads: no empty boxes. The "Advertisement" label and spacing appear only once an ad is actually shown;
+   spaces AdSense leaves empty disappear completely. */
+.adw .adl{display:none}
+.adw:has(ins[data-ad-status=filled]){margin:26px 0}
+.adw:has(ins[data-ad-status=filled]) .adl{display:block}
+.adw:has(ins[data-ad-status=unfilled]){display:none}
+.tside .adw.ad-sidebar{position:sticky;top:calc(var(--hh) + 16px)}
+.tside .adw.ad-sidebar:has(ins[data-ad-status=filled]){margin:16px 0 0}
+.adw.ad-bottom{margin-top:8px}
