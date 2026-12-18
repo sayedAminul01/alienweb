@@ -236,6 +236,56 @@
  },
  "whyToolTitle": "Why use {BRAND} {N}?",
  "pages": {
+  "custom-calculators": {
+   "title": "Custom Calculators for Your Website – Mortgage, Loan & Pricing | {BRAND}",
+   "meta": "Get a custom calculator for your website: mortgage, loan, fee, pricing and quote calculators in your brand colors. Works on WordPress, Shopify and Wix. From $30.",
+   "crumb": "Custom calculators",
+   "wide": true,
+   "service": {
+    "name": "Custom website calculators",
+    "type": "Calculator widget development",
+    "offers": [
+     [
+      "Simple calculator",
+      30
+     ],
+     [
+      "Pro calculator",
+      75
+     ],
+     [
+      "Business calculator",
+      150
+     ]
+    ]
+   },
+   "faq": [
+    {
+     "q": "Do I need a plugin or a monthly subscription?",
+     "a": "No. You get one small code block that you paste into your page, plus a step-by-step guide. You pay once and there are no monthly fees."
+    },
+    {
+     "q": "Which website platforms does it work with?",
+     "a": "WordPress, Shopify, Wix, Squarespace, Webflow and any site where you can add HTML. On a few builders and plans that block scripts, we use an iframe version instead."
+    },
+    {
+     "q": "Will it slow down my website?",
+     "a": "No. A typical calculator is about 10 KB and uses no outside libraries, so it loads instantly."
+    },
+    {
+     "q": "Can it collect leads?",
+     "a": "Yes. A button under the result can open your contact form, booking page or WhatsApp chat. If you want results emailed to you, tell us which form tool you use and we will check what is possible."
+    },
+    {
+     "q": "What do you need from me?",
+     "a": "What the calculator should work out (a formula, spreadsheet or worked example), the inputs and results you want, your logo and colors, and which platform your site uses."
+    },
+    {
+     "q": "How do I pay?",
+     "a": "Email us first. We reply with exactly what we will build, the price and the delivery date, and how to pay. You only pay once you have agreed to the quote."
+    }
+   ]
+  },
   "about": {
    "title": "About {BRAND}",
    "meta": "{BRAND} is a free collection of {COUNT} fast, private online tools for PDF, images, text, developers, calculations and small businesses.",

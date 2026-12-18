@@ -1,0 +1,168 @@
+<section class="hero lhero"><div class="wrap">
+<p class="eyebrow">{{icon:briefcase-business}} For businesses</p>
+<h1>Custom calculators for your website</h1>
+<p class="sub">Mortgage, loan, fee, pricing and quote calculators, built in your brand colors. They help your visitors decide, and bring you more enquiries.</p>
+<p class="lcta"><a class="btn btn-p btn-lg" href="mailto:{EMAIL}?subject=Custom%20calculator%20quote&amp;body=Hi%20AlienWeb%2C%0A%0AI%27d%20like%20a%20calculator%20for%20my%20website.%0A%0A1.%20What%20it%20should%20calculate%3A%0A2.%20Inputs%20visitors%20fill%20in%3A%0A3.%20Results%20it%20should%20show%3A%0A4.%20My%20website%20address%20and%20platform%20%28WordPress%2C%20Shopify%2C%20Wix%2C%20other%29%3A%0A5.%20When%20I%20need%20it%3A%0A%0AThanks%2C%0A">{{icon:mail}} Get a free quote</a><a class="btn btn-lg" href="#demo">{{icon:play}} Try the live demo</a></p>
+<ul class="hbadges"><li>{{icon:palette}} Your brand colors</li><li>{{icon:monitor-smartphone}} Mobile-friendly</li><li>{{icon:code}} No plugins or monthly fees</li><li>{{icon:clock}} Ready in 2–5 days</li></ul>
+</div></section>
+
+<section class="lsec" id="demo"><div class="wrap">
+<h2>Try a live demo</h2>
+<p class="lsub">This is the kind of calculator you get. Change any number and the result updates instantly. Yours will have your logo, colors, wording, currency and button.</p>
+<div class="ldemo">
+<div class="wcm" data-wcm>
+  <div class="wcm-head">
+    <span class="wcm-logo" aria-hidden="true">◆</span>
+    <div><p class="wcm-brand"></p><h2 class="wcm-title"></h2></div>
+  </div>
+  <div class="wcm-body">
+    <form class="wcm-form" onsubmit="return false">
+      <label class="wcm-f wcm-wide"><span>Home price</span><input name="price" inputmode="decimal" type="number" min="0" step="1000"></label>
+      <label class="wcm-f"><span>Down payment (%)</span><input name="down" inputmode="decimal" type="number" min="0" max="100" step="0.5"></label>
+      <label class="wcm-f"><span>Interest rate (%)</span><input name="rate" inputmode="decimal" type="number" min="0" max="30" step="0.01"></label>
+      <label class="wcm-f"><span>Loan term</span><select name="years"><option value="30">30 years</option><option value="25">25 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></label>
+      <label class="wcm-f"><span>Property tax (% per year)</span><input name="tax" inputmode="decimal" type="number" min="0" max="10" step="0.05"></label>
+      <label class="wcm-f"><span>Home insurance (per year)</span><input name="ins" inputmode="decimal" type="number" min="0" step="50"></label>
+      <label class="wcm-f"><span>HOA fees (per month)</span><input name="hoa" inputmode="decimal" type="number" min="0" step="10"></label>
+    </form>
+    <div class="wcm-out" aria-live="polite">
+      <div class="wcm-big"><span class="wcm-pay">—</span><small>estimated monthly payment</small></div>
+      <div class="wcm-chart"><svg viewBox="0 0 42 42" aria-hidden="true"></svg><ul class="wcm-legend"></ul></div>
+      <dl class="wcm-kv"></dl>
+      <a class="wcm-cta"></a>
+      <p class="wcm-note"></p>
+    </div>
+  </div>
+  <details class="wcm-sched"><summary>Show yearly payment schedule</summary><div class="wcm-tw"><table><thead><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody></tbody></table></div></details>
+</div>
+<style>
+.wcm{--b:#0f766e;--bt:#fff;--fg:#14161a;--mu:#5d6470;--ln:#e3e6eb;--bg:#fff;--bg2:#f5f7f8;box-sizing:border-box;max-width:960px;margin:0 auto;padding:22px;border:1px solid var(--ln);border-radius:18px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px;line-height:1.45;text-align:left}
+.wcm *,.wcm *::before,.wcm *::after{box-sizing:border-box}
+.wcm-head{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.wcm-logo{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--b);color:var(--bt);font-size:20px;flex:none}
+.wcm .wcm-brand{margin:0;padding:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
+.wcm .wcm-title{margin:0;padding:0;border:0;font:inherit;font-size:22px;font-weight:700;line-height:1.2;color:var(--fg);text-transform:none;letter-spacing:normal}
+.wcm-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.wcm-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-content:start;margin:0}
+.wcm-f{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;margin:0;font-size:13.5px;font-weight:600;color:var(--mu)}
+.wcm-wide{grid-column:1/-1}
+.wcm .wcm-f input,.wcm .wcm-f select{width:100%;height:44px;margin:0;padding:0 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px;font-weight:500;box-shadow:none;appearance:auto}
+.wcm .wcm-f input:focus,.wcm .wcm-f select:focus{outline:2px solid var(--b);outline-offset:1px;border-color:var(--b)}
+.wcm-out{padding:18px;border-radius:14px;background:var(--bg2)}
+.wcm-big{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.wcm-pay{font-size:clamp(30px,5vw,40px);font-weight:800;line-height:1.1;color:var(--b);font-variant-numeric:tabular-nums}
+.wcm-big small{font-size:13px;color:var(--mu)}
+.wcm-chart{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.wcm-chart svg{width:104px;height:104px;flex:none;transform:rotate(-90deg)}
+.wcm-legend{list-style:none;margin:0;padding:0;font-size:14px}
+.wcm-legend li{display:flex;align-items:center;gap:8px;margin:3px 0}
+.wcm-legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.wcm-kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0 0 14px;font-size:14.5px}
+.wcm-kv dt{color:var(--mu)}.wcm-kv dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.wcm .wcm-cta{display:block;padding:13px 16px;border-radius:12px;background:var(--b);color:var(--bt);font-weight:700;text-align:center;text-decoration:none}
+.wcm .wcm-cta:hover{filter:brightness(1.08);color:var(--bt)}
+.wcm-note{margin:10px 0 0;font-size:12px;color:var(--mu)}
+.wcm-sched{margin-top:16px;font-size:14px}
+.wcm-sched summary{cursor:pointer;font-weight:700;color:var(--b)}
+.wcm-tw{overflow-x:auto;margin-top:10px}
+.wcm table{width:100%;border-collapse:collapse;margin:0;font-size:14px}
+.wcm th,.wcm td{padding:7px 10px;border:0;border-bottom:1px solid var(--ln);text-align:right;font-variant-numeric:tabular-nums;background:none}
+.wcm th:first-child,.wcm td:first-child{text-align:left}
+.wcm th{color:var(--mu);font-weight:600}
+@media (max-width:720px){.wcm{padding:16px}.wcm-body{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:380px){.wcm-form{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+  // ===== CONFIG: edit these for each client =====
+  var CONFIG = {
+    brand: 'YOUR BRAND',              // small text above the title
+    title: 'Mortgage payment calculator',
+    color: '#0f766e',                 // main brand colour
+    currency: 'USD', locale: 'en-US', // e.g. 'GBP' + 'en-GB', 'INR' + 'en-IN', 'EUR' + 'de-DE'
+    ctaText: 'Your button here, e.g. "Book a free call"', ctaUrl: '#quote', // button under the result ('' to hide)
+    note: 'Estimate only. Your actual rate and payment depend on your credit and lender.',
+    pmiRate: 0.5,                     // % per year, added while the down payment is under 20% (0 to switch off)
+    defaults: { price: 400000, down: 20, rate: 6.5, years: '30', tax: 1.1, ins: 1500, hoa: 0 }
+  };
+  // ==============================================
+  var COLORS = [CONFIG.color, '#f59e0b', '#64748b', '#a78bfa', '#ef4444'];
+  function money(v, dp) { try { return new Intl.NumberFormat(CONFIG.locale, { style: 'currency', currency: CONFIG.currency, maximumFractionDigits: dp == null ? 0 : dp }).format(v); } catch (e) { return v.toFixed(dp || 0); } }
+  function init(root) {
+    root.setAttribute('data-wcm', 'ready'); root.style.setProperty('--b', CONFIG.color);
+    var q = function (s) { return root.querySelector(s); }, f = q('.wcm-form');
+    q('.wcm-brand').textContent = CONFIG.brand; q('.wcm-title').textContent = CONFIG.title; q('.wcm-note').textContent = CONFIG.note;
+    var cta = q('.wcm-cta'); if (CONFIG.ctaText && CONFIG.ctaUrl) { cta.textContent = CONFIG.ctaText; cta.href = CONFIG.ctaUrl; } else cta.remove();
+    Object.keys(CONFIG.defaults).forEach(function (k) { if (f.elements[k]) f.elements[k].value = CONFIG.defaults[k]; });
+    function num(k) { var v = parseFloat(f.elements[k].value); return isFinite(v) && v > 0 ? v : 0; }
+    function run() {
+      var price = num('price'), downPct = Math.min(100, num('down')), rate = num('rate') / 100 / 12, n = +f.elements.years.value * 12;
+      var loan = price * (1 - downPct / 100), pi = loan <= 0 ? 0 : rate === 0 ? loan / n : loan * rate / (1 - Math.pow(1 + rate, -n));
+      var tax = price * num('tax') / 100 / 12, ins = num('ins') / 12, hoa = num('hoa'), pmi = downPct < 20 ? loan * CONFIG.pmiRate / 100 / 12 : 0;
+      var total = pi + tax + ins + hoa + pmi, parts = [['Principal & interest', pi], ['Property tax', tax], ['Insurance', ins], ['HOA', hoa], ['PMI', pmi]].filter(function (p) { return p[1] > 0.004; });
+      q('.wcm-pay').textContent = price > 0 ? money(total, 0) : '—';
+      // donut
+      var svg = q('.wcm-chart svg'), off = 0, html = '<circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e5e7eb" stroke-width="6"></circle>';
+      parts.forEach(function (p, i) { var pct = total ? p[1] / total * 100 : 0; html += '<circle cx="21" cy="21" r="15.9155" fill="none" stroke="' + COLORS[i % COLORS.length] + '" stroke-width="6" stroke-dasharray="' + pct + ' ' + (100 - pct) + '" stroke-dashoffset="' + (-off) + '"></circle>'; off += pct; });
+      svg.innerHTML = html;
+      q('.wcm-legend').innerHTML = parts.map(function (p, i) { return '<li><i style="background:' + COLORS[i % COLORS.length] + '"></i>' + p[0] + ': ' + money(p[1], 0) + '</li>'; }).join('');
+      // schedule
+      var bal = loan, rows = [], totInt = 0, yP = 0, yI = 0;
+      for (var m = 1; m <= n && loan > 0; m++) { var it = bal * rate, pr = Math.min(bal, pi - it); bal -= pr; yP += pr; yI += it; totInt += it; if (m % 12 === 0 || m === n) { rows.push([Math.ceil(m / 12), yP, yI, Math.max(0, bal)]); yP = yI = 0; } }
+      var end = new Date(); end.setMonth(end.getMonth() + n);
+      var kv = [['Loan amount', money(loan, 0)], ['Down payment', money(price - loan, 0)], ['Total interest', money(totInt, 0)], ['Total of all payments', money(loan + totInt, 0)], ['Paid off by', end.toLocaleDateString(CONFIG.locale, { month: 'short', year: 'numeric' })]];
+      q('.wcm-kv').innerHTML = kv.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+      q('.wcm-sched tbody').innerHTML = rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + money(r[1], 0) + '</td><td>' + money(r[2], 0) + '</td><td>' + money(r[3], 0) + '</td></tr>'; }).join('');
+    }
+    f.addEventListener('input', run); f.addEventListener('change', run); run();
+  }
+  function boot() { var all = document.querySelectorAll('[data-wcm]:not([data-wcm="ready"])'); for (var i = 0; i < all.length; i++) init(all[i]); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+</div></div></section>
+
+<section class="lsec"><div class="wrap">
+<h2>Calculators we can build for you</h2>
+<p class="lsub">Every calculator on {BRAND} was built by us. We can make any of these for your website, or a new one from your own formula or spreadsheet.</p>
+{{cards:mortgage-calculator,loan-emi-calculator,etsy-fee-calculator,paypal-fee-calculator,compound-interest-calculator,hourly-to-salary-calculator,discount-calculator,bmi-calculator}}
+<p class="lsub lmore">Also: ROI and savings, solar payback, project cost estimates, shipping costs, fee plans, quotes, and anything you can describe in a formula.</p>
+</div></section>
+
+<section class="lsec"><div class="wrap">
+<h2>What you get</h2>
+<div class="feats">
+<div class="feat">{{icon:palette}}<h3>Matches your brand</h3><p>Your logo, colors, wording, currency and units, so it looks like part of your site.</p></div>
+<div class="feat">{{icon:zap}}<h3>Instant results</h3><p>Results, breakdowns and charts update as visitors type. No submit button, no waiting.</p></div>
+<div class="feat">{{icon:mouse-pointer-click}}<h3>More enquiries</h3><p>A button under the result takes visitors straight to your contact form, booking page or chat.</p></div>
+<div class="feat">{{icon:monitor-smartphone}}<h3>Mobile-friendly</h3><p>Tested on phones, tablets and computers before you get it.</p></div>
+<div class="feat">{{icon:code}}<h3>Paste-in install</h3><p>One small code block for WordPress, Shopify, Wix, Squarespace, Webflow or plain HTML, with a step-by-step guide.</p></div>
+<div class="feat">{{icon:shield-check}}<h3>Fast and private</h3><p>About 10 KB with no outside libraries. Visitors' numbers stay in their browser and are never sent anywhere.</p></div>
+</div></div></section>
+
+<section class="lsec" id="quote"><div class="wrap">
+<h2>Simple pricing</h2>
+<p class="lsub">One-time price, no monthly fees. Prices in US dollars.</p>
+<div class="plans">
+<div class="plan"><h3>Simple</h3><p class="price">$30</p><p class="pfor">A clear, focused calculator</p><ul><li>{{icon:check}} Up to 5 inputs and 3 results</li><li>{{icon:check}} Your colors and logo</li><li>{{icon:check}} Install guide</li><li>{{icon:check}} Ready in 2 days, 2 revisions</li></ul><a class="btn btn-lg" href="mailto:{EMAIL}?subject=Custom%20calculator%3A%20Simple&amp;body=Hi%20AlienWeb%2C%0A%0AI%27d%20like%20a%20calculator%20for%20my%20website.%0A%0A1.%20What%20it%20should%20calculate%3A%0A2.%20Inputs%20visitors%20fill%20in%3A%0A3.%20Results%20it%20should%20show%3A%0A4.%20My%20website%20address%20and%20platform%20%28WordPress%2C%20Shopify%2C%20Wix%2C%20other%29%3A%0A5.%20When%20I%20need%20it%3A%0A%0AThanks%2C%0A">Choose Simple</a></div>
+<div class="plan hot"><span class="ptag">Most popular</span><h3>Pro</h3><p class="price">$75</p><p class="pfor">For lead-generating calculators</p><ul><li>{{icon:check}} Up to 12 inputs</li><li>{{icon:check}} Chart and full breakdown</li><li>{{icon:check}} Call-to-action button</li><li>{{icon:check}} Ready in 3 days, 3 revisions</li></ul><a class="btn btn-p btn-lg" href="mailto:{EMAIL}?subject=Custom%20calculator%3A%20Pro&amp;body=Hi%20AlienWeb%2C%0A%0AI%27d%20like%20a%20calculator%20for%20my%20website.%0A%0A1.%20What%20it%20should%20calculate%3A%0A2.%20Inputs%20visitors%20fill%20in%3A%0A3.%20Results%20it%20should%20show%3A%0A4.%20My%20website%20address%20and%20platform%20%28WordPress%2C%20Shopify%2C%20Wix%2C%20other%29%3A%0A5.%20When%20I%20need%20it%3A%0A%0AThanks%2C%0A">Choose Pro</a></div>
+<div class="plan"><h3>Business</h3><p class="price">$150</p><p class="pfor">Complex formulas, done for you</p><ul><li>{{icon:check}} Multi-step or complex logic</li><li>{{icon:check}} PDF or print summary</li><li>{{icon:check}} We install it on your site</li><li>{{icon:check}} Ready in 5 days, 5 revisions</li></ul><a class="btn btn-lg" href="mailto:{EMAIL}?subject=Custom%20calculator%3A%20Business&amp;body=Hi%20AlienWeb%2C%0A%0AI%27d%20like%20a%20calculator%20for%20my%20website.%0A%0A1.%20What%20it%20should%20calculate%3A%0A2.%20Inputs%20visitors%20fill%20in%3A%0A3.%20Results%20it%20should%20show%3A%0A4.%20My%20website%20address%20and%20platform%20%28WordPress%2C%20Shopify%2C%20Wix%2C%20other%29%3A%0A5.%20When%20I%20need%20it%3A%0A%0AThanks%2C%0A">Choose Business</a></div>
+</div>
+<p class="lsub lmore">Need something bigger, like a multi-page quote builder? <a href="mailto:{EMAIL}?subject=Custom%20calculator%20quote&amp;body=Hi%20AlienWeb%2C%0A%0AI%27d%20like%20a%20calculator%20for%20my%20website.%0A%0A1.%20What%20it%20should%20calculate%3A%0A2.%20Inputs%20visitors%20fill%20in%3A%0A3.%20Results%20it%20should%20show%3A%0A4.%20My%20website%20address%20and%20platform%20%28WordPress%2C%20Shopify%2C%20Wix%2C%20other%29%3A%0A5.%20When%20I%20need%20it%3A%0A%0AThanks%2C%0A">Ask for a quote</a>.</p>
+</div></section>
+
+<section class="lsec"><div class="wrap narrow">
+<h2>How it works</h2>
+<ol class="steps"><li><strong>Tell us what it should calculate.</strong> Send your idea, formula, spreadsheet or an example, plus your logo and colors.</li><li><strong>We build and test it.</strong> You get a preview to try on your phone and computer, and we change anything you want.</li><li><strong>Paste one code block into your site.</strong> Follow the step-by-step guide, or choose Business and we install it for you.</li></ol>
+</div></section>
+
+<section class="lsec"><div class="wrap narrow">
+<h2>Frequently asked questions</h2>
+{{faq}}
+</div></section>
+
+<section class="lsec"><div class="wrap"><div class="cta-band">
+<h2>Tell us what you want to calculate</h2>
+<p>Send your idea, formula or an example. We'll reply with what we'll build, the price and the delivery date.</p>
+<a class="btn btn-p btn-lg" href="mailto:{EMAIL}?subject=Custom%20calculator%20quote&amp;body=Hi%20AlienWeb%2C%0A%0AI%27d%20like%20a%20calculator%20for%20my%20website.%0A%0A1.%20What%20it%20should%20calculate%3A%0A2.%20Inputs%20visitors%20fill%20in%3A%0A3.%20Results%20it%20should%20show%3A%0A4.%20My%20website%20address%20and%20platform%20%28WordPress%2C%20Shopify%2C%20Wix%2C%20other%29%3A%0A5.%20When%20I%20need%20it%3A%0A%0AThanks%2C%0A">{{icon:mail}} Email {EMAIL}</a>
+</div></div></section>

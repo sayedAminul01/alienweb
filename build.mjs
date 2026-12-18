@@ -55,6 +55,10 @@ const cardName = t => t.cardName || toolName(t);
 const AD_CLIENT = /^ca-pub-\d{10,20}$/.test(config.adsense.client) ? config.adsense.client : '';
 const AD_SLOTS = config.adsense.slots || {};
 const POPULAR = SITE.popular.filter(s => BY[s]);
+// "Custom calculators" service: where it is promoted
+const HIRE_CATS = ['calc', 'biz'];
+const HIRE_NOTE = `<aside class="hire-note">${ic('briefcase-business')}<p><strong>Want a calculator like this on your own website?</strong> We build custom calculators in your brand colors.</p><a class="btn btn-s" href="/custom-calculators">See how ${ic('arrow-right')}</a></aside>`;
+const HIRE_BAND = `<section class="hire-band"><div><p class="eyebrow">${ic('briefcase-business')} For businesses</p><h2>Need a calculator on your own website?</h2><p>Mortgage, loan, fee, pricing and quote calculators, built in your brand colors and ready to paste into any site.</p></div><a class="btn btn-p btn-lg" href="/custom-calculators">Custom calculators ${ic('arrow-right')}</a></section>`;
 const HOME_SHOW = 8, HOME_SHOW_M = 6; // cards per category on the home page before "Show all" (desktop / phone)
 
 // ------------------------------------------------------------------ shared blocks
@@ -118,7 +122,7 @@ function footer(scripts = []) {
 <p class="trust">${ic('shield-check')} Files never leave your device</p></div>
 <div><p class="fh">Categories</p>${CATS.map(c => `<a href="${catUrl(c)}">${esc(c.name)}</a>`).join('')}</div>
 <div class="fpop"><p class="fh">Popular tools</p>${POPULAR.map(s => `<a href="${toolUrl(s)}">${esc(toolName(BY[s]))}</a>`).join('')}</div>
-<div><p class="fh">Company</p><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a>${fill(SITE.footerExtraLink || '')}</div>
+<div><p class="fh">Company</p><a href="/custom-calculators">Custom calculators</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a>${fill(SITE.footerExtraLink || '')}</div>
 </div><div class="wrap fbot"><span>${fill(SITE.footerCopy).replaceAll('{YEAR}', config.year)}</span><span>Made for speed &amp; privacy</span></div></footer>
 <div class="palette" id="palette" hidden><div class="pal-box" role="dialog" aria-modal="true" aria-label="Search tools">
 <div class="pal-in">${ic('search')}<input id="pal-q" type="search" placeholder="Search ${COUNT} tools… e.g. merge, compress, qr" autocomplete="off" spellcheck="false" aria-label="Search tools"><button class="ibtn pal-x" type="button" aria-label="Close">${ic('x')}</button></div>
@@ -190,6 +194,7 @@ ${CATS.map(c => {
 <div class="grid">${list.map((s, i) => card(BY[s], i >= HOME_SHOW ? 'more' : i >= HOME_SHOW_M ? 'm-more' : '')).join('')}</div>${more}</section>`;
   }).join('')}
 <p class="noresults" id="noresults" hidden>No tool matches your search. Try another word like “pdf”, “image” or “convert”.</p>
+${HIRE_BAND}
 <section class="why"><h2>${esc(fill(h.whyTitle))}</h2>${feats(SITE.feats.home || SITE.feats.file)}</section>
 <section class="faq home-faq"><h2>Frequently asked questions</h2>${faqHTML(faqs)}</section>
 </div></main>`;
@@ -236,6 +241,7 @@ for (const t of TOOLS) {
 <header class="thead" style="--c:${c.color}"><span class="tic">${ic(t.icon)}</span><div><h1>${esc(toolName(t))}</h1><p class="lead">${esc(t.lead)}</p></div></header>
 <ul class="tbadges">${SITE.badges[t.kind].map(([i, b]) => `<li>${ic(i)} ${esc(b)}</li>`).join('')}</ul>
 <section class="app" id="app" data-tool="${t.slug}" data-name="${esc(name)}" aria-label="${esc(name)} tool"><div class="skel"><span class="spin"></span>Loading tool…</div><noscript><p class="err">This tool runs in your browser and needs JavaScript enabled.</p></noscript></section>
+${HIRE_CATS.includes(t.cat) ? HIRE_NOTE : ''}
 ${adSlot('belowTool')}
 <article class="prose">
 <h2>About ${esc(name)}</h2>${t.about}
@@ -260,14 +266,20 @@ ${adSlot('inArticle')}
 
 // ---- info pages
 for (const [slug, p] of Object.entries(SITE.pages)) {
-  const crumb = fill(p.crumb);
-  const body = iconTokens(fill(readFileSync(join(ROOT, 'src/pages', slug + '.html'), 'utf8').trim()));
+  const crumb = fill(p.crumb), trail = [['Home', '/'], [crumb, `/${slug}`]];
+  const faqs = (p.faq || []).map(f => ({ q: fill(f.q), a: fill(f.a) }));
+  // page tokens: {{cards:slug,slug}} = tool cards, {{faq}} = the page's FAQ from site.json
+  const body = iconTokens(fill(readFileSync(join(ROOT, 'src/pages', slug + '.html'), 'utf8').trim()))
+    .replace(/\{\{cards:([a-z0-9,-]+)\}\}/g, (_, list) => `<div class="grid">${list.split(',').map(s => { if (!BY[s]) throw new Error(`src/pages/${slug}.html: unknown tool ${s}`); return card(BY[s]); }).join('')}</div>`)
+    .replace('{{faq}}', `<div class="faq">${faqHTML(faqs)}</div>`);
   write(`${slug}.html`, page({
-    title: fill(p.title), desc: fill(p.meta), path: `/${slug}`,
-    ldList: [crumbLD([['Home', '/'], [crumb, `/${slug}`]])],
-    main: `<main id="main"><div class="wrap narrow">${crumbs([['Home', '/'], [crumb, `/${slug}`]])}<article class="prose page">${body}</article></div></main>`,
+    title: fill(p.title), desc: fill(p.meta), path: `/${slug}`, bodyClass: p.wide ? 'landing' : undefined,
+    ldList: [crumbLD(trail), ...(faqs.length ? [faqLD(faqs)] : []), ...(p.service ? [{ '@type': 'Service', name: fill(p.service.name), serviceType: fill(p.service.type), areaServed: 'Worldwide', url: url(`/${slug}`), provider: { '@type': 'Organization', name: config.org.name, url: config.org.url }, offers: p.service.offers.map(([name, price]) => ({ '@type': 'Offer', name, price: String(price), priceCurrency: 'USD' })) }] : [])],
+    main: p.wide
+      ? `<main id="main"><div class="wrap">${crumbs(trail)}</div>${body}</main>`
+      : `<main id="main"><div class="wrap narrow">${crumbs(trail)}<article class="prose page">${body}</article></div></main>`,
   }));
-  addMap(`/${slug}`, 'monthly', '0.6');
+  addMap(`/${slug}`, 'monthly', p.wide ? '0.8' : '0.6');
 }
 
 // ---- 404 + offline
