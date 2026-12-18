@@ -17,9 +17,6 @@
 ["/contact-us/","/contact",301],
 ["/blog","/",301],
 ["/blog/","/",301],
-["/blog/*","/",301],
-["/category/*","/",301],
-["/tag/*","/",301],
 ["/feed","/",301],
 ["/feed/","/",301],
 ["/all-tools","/",301],
@@ -251,4 +248,7 @@
 ["/tools/url-encoder-decoder","/tools/url-encoder",301],
 ["/tools/csv-to-json","/tools/csv-to-json-converter",301],
 ["/assets/img/favicon.svg","/favicon.svg",301],
-["/assets/img/og-cover.png","/img/og.png",301]]
+["/assets/img/og-cover.png","/img/og.png",301],
+["/blog/*","/",301],
+["/category/*","/",301],
+["/tag/*","/",301]]

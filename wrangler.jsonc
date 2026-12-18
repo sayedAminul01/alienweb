@@ -1,0 +1,13 @@
+// Cloudflare Worker "alienweb" serves alienweb.in as static files.
+// Workers Builds runs `node build.mjs` (build command), then publishes ./public.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alienweb",
+  "compatibility_date": "2025-09-01",
+  "build": { "command": "node build.mjs" },
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

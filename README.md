@@ -26,23 +26,28 @@ Old AlienTools addresses (`/merge-pdf/`, `/compress-image/` …) redirect to the
 `/tools/<slug>` page through `src/data/redirects.json`. Never rename a tool's slug without adding
 a redirect from the old one.
 
-## Cloudflare Pages settings
+## Hosting (Cloudflare Worker)
 
-| Setting                | Value            |
-|------------------------|------------------|
-| Build command          | `node build.mjs` |
-| Build output directory | `public`         |
-| Node version           | 22 (from `.nvmrc`) |
+alienweb.in is served by the Cloudflare Worker **alienweb** with static assets, deployed by
+Workers Builds from this repository. `wrangler.jsonc` holds the settings: Wrangler runs
+`node build.mjs` and publishes the `public/` folder, including `_redirects` and `_headers`.
+
+Commits to `main` go live; other branches get a preview version. Check a build locally with:
+
+```bash
+npx wrangler dev
+```
 
 ## Where things live
 
 ```
+wrangler.jsonc         Cloudflare Worker settings (name, build command, assets folder)
 build.mjs              the generator: pages, sitemap, robots.txt, ads.txt, _redirects, service worker
 src/config.mjs         brand, domain, contact email and AdSense client/slots
 src/data/tools.json    one entry per tool: name, category, titles, description, steps, FAQs, related tools
 src/data/categories.json  categories and the groups shown in the menu
 src/data/site.json     home page, footer and shared texts
-src/data/redirects.json   old URL -> new URL (becomes public/_redirects)
+src/data/redirects.json   old URL -> new URL (becomes public/_redirects; wildcard rules must come last)
 src/pages/*.html       About, Contact, Privacy Policy and Terms
 src/content/<slug>.html   optional long article shown on a tool's page
 static/                copied as-is: CSS, JS, icons, images, vendor libraries, _headers

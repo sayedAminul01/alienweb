@@ -292,6 +292,13 @@ write('manifest.webmanifest', JSON.stringify({
   icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/img/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
   shortcuts: ['merge-pdf', 'compress-pdf', 'image-compressor', 'qr-code-generator'].filter(s => BY[s]).map(s => ({ name: toolName(BY[s]), url: toolUrl(s) })),
 }, null, 2) + '\n');
+// Cloudflare treats every rule after the first wildcard (*) or placeholder (:name) as dynamic and stops
+// reading after 100 dynamic rules, so exact-address rules must all come before the wildcard ones.
+{
+  const dyn = r => /\*|\/:/.test(r[0]), first = REDIRECTS.findIndex(dyn);
+  if (first >= 0 && REDIRECTS.slice(first).some(r => !dyn(r))) throw new Error('src/data/redirects.json: put every rule with * or :name after all exact-address rules (Cloudflare reads only 100 rules after the first wildcard)');
+  if (REDIRECTS.filter(dyn).length > 100 || REDIRECTS.length > 2100) throw new Error('src/data/redirects.json: too many redirect rules for Cloudflare (max 2000 exact + 100 wildcard)');
+}
 if (REDIRECTS.length) write('_redirects', REDIRECTS.map(r => `${r[0]} ${r[1]} ${r[2] || 301}`).join('\n') + '\n');
 const PRE = ['/', '/offline/', `/assets/css/app.css?v=${H['assets/css/app.css']}`, `/assets/js/core.js?v=${H['assets/js/core.js']}`, `/assets/js/theme.js?v=${H['assets/js/theme.js']}`, SPRITE, '/favicon.svg'];
 write('sw.js', `// Service worker: offline support + fast repeat visits. Version changes on every build.
