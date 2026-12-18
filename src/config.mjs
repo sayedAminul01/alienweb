@@ -3,7 +3,7 @@
 const fidelity = process.env.FIDELITY === '1';
 
 export default {
-  // Brand shown in the logo, titles and texts. The logo shows "Alien" + <b>logoBold</b>.
+  // Brand name used in titles and texts. The logo images are static/img/logo-dark.png and logo-white.png.
   name: fidelity ? 'AlienTools' : 'AlienWeb',
   logoBold: fidelity ? 'Tools' : 'Web',
   // Full address of the live site, without a trailing slash.

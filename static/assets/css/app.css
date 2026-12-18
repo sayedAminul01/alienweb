@@ -363,3 +363,10 @@ video.cam{width:100%;max-height:420px;border-radius:12px;background:#000}
 .variants b{background:var(--brand);border-color:var(--brand);color:#fff}
 :root[data-theme=dark] .variants b{color:#120d22}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .variants b{color:#120d22}}
+/* Brand wordmark (</> alien web): dark-text version on the light theme, white original on the dark theme */
+.logo img.wm{width:auto;height:44px}
+.fbrand .logo img.wm{height:50px}
+.logo .wm-white{display:none}
+:root[data-theme=dark] .logo .wm-dark{display:none}:root[data-theme=dark] .logo .wm-white{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .wm-dark{display:none}:root:not([data-theme=light]) .logo .wm-white{display:block}}
+@media (max-width:420px){.site-header .logo img.wm{height:38px}}

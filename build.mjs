@@ -45,7 +45,7 @@ const fill = s => String(s).replaceAll('{BRAND}', config.name).replaceAll('{COUN
 const fillName = (s, n) => fill(s).replaceAll('{N}', n);
 const sha = buf => createHash('sha1').update(buf).digest('hex').slice(0, 10);
 const H = {};
-for (const f of ['assets/icons.svg', 'assets/css/app.css', 'assets/js/theme.js', 'assets/js/core.js', ...readdirSync(join(ROOT, 'static/assets/js/tools')).map(f => 'assets/js/tools/' + f)])
+for (const f of ['assets/icons.svg', 'assets/css/app.css', 'assets/js/theme.js', 'assets/js/core.js', 'img/logo-dark.png', 'img/logo-white.png', ...readdirSync(join(ROOT, 'static/assets/js/tools')).map(f => 'assets/js/tools/' + f)])
   H[f] = sha(readFileSync(join(ROOT, 'static', f)));
 const BUILD = sha(Object.values(H).join('') + JSON.stringify([config.name, BASE, COUNT]));
 const SPRITE = `/assets/icons.svg?v=${H['assets/icons.svg']}`;
@@ -65,6 +65,8 @@ const POPULAR = SITE.popular.filter(s => BY[s]);
 const HIRE_CATS = ['calc', 'biz'];
 const HIRE_NOTE = `<aside class="hire-note">${ic('briefcase-business')}<p><strong>Want a calculator like this on your own website?</strong> We build custom calculators in your brand colors.</p><a class="btn btn-s" href="/custom-calculators">See how ${ic('arrow-right')}</a></aside>`;
 const HIRE_BAND = `<section class="hire-band"><div><p class="eyebrow">${ic('briefcase-business')} For businesses</p><h2>Need a calculator on your own website?</h2><p>Mortgage, loan, fee, pricing and quote calculators, built in your brand colors and ready to paste into any site.</p></div><a class="btn btn-p btn-lg" href="/custom-calculators">Custom calculators ${ic('arrow-right')}</a></section>`;
+// Brand logo (</> alien web): dark-text version for the light theme, the original white version for the dark theme
+const LOGO_IMG = (loading = '') => ['dark', 'white'].map(v => `<img class="wm wm-${v}" src="/img/logo-${v}.png?v=${H[`img/logo-${v}.png`] || ''}" width="251" height="113" alt="${esc(config.name)}"${loading ? ` loading="${loading}"` : ''}>`).join('');
 const HOME_SHOW = 8, HOME_SHOW_M = 6;
 // Links between a tool and its variant pages, e.g. "Compress to: 10 KB · 20 KB · … · Any size"
 const variantNav = t => {
@@ -74,7 +76,6 @@ const variantNav = t => {
 }; // cards per category on the home page before "Show all" (desktop / phone)
 
 // ------------------------------------------------------------------ shared blocks
-const LOGO_TEXT = `<span>Alien<b>${esc(config.logoBold)}</b></span>`;
 
 function head({ title, desc, path, robots = 'index,follow,max-image-preview:large,max-snippet:-1', ldList = [], ads = false }) {
   return `<!doctype html>
@@ -89,8 +90,9 @@ function head({ title, desc, path, robots = 'index,follow,max-image-preview:larg
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0a12" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/img/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
@@ -120,7 +122,7 @@ function header(curCat, curTool) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap hdr">
 <button class="ibtn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">${ic('menu')}</button>
-<a class="logo" href="/" aria-label="${esc(config.name)} home"><img src="/favicon.svg" width="32" height="32" alt="">${LOGO_TEXT}</a>
+<a class="logo" href="/" aria-label="${esc(config.name)} home">${LOGO_IMG()}</a>
 <nav class="mainnav" id="nav" aria-label="All tools"><div class="nav-top"><span>All ${COUNT} tools</span><button class="ibtn nav-close" type="button" aria-label="Close menu">${ic('x')}</button></div><ul class="nlist">${items}</ul></nav>
 <div class="hacts"><button class="search-btn" type="button" data-search aria-label="Search tools">${ic('search')}<span>Search ${COUNT} tools…</span><kbd>/</kbd></button>
 <button class="ibtn theme-btn" type="button" aria-label="Toggle dark mode">${ic('moon', 'i moon')}${ic('sun', 'i sun')}</button></div>
@@ -129,7 +131,7 @@ function header(curCat, curTool) {
 
 function footer(scripts = []) {
   return `<footer class="site-footer"><div class="wrap fgrid">
-<div class="fbrand"><a class="logo" href="/"><img src="/favicon.svg" width="32" height="32" alt="" loading="lazy">${LOGO_TEXT}</a>
+<div class="fbrand"><a class="logo" href="/" aria-label="${esc(config.name)} home">${LOGO_IMG('lazy')}</a>
 <p>${esc(fill(SITE.footerText))}</p>
 <p class="trust">${ic('shield-check')} Files never leave your device</p></div>
 <div><p class="fh">Categories</p>${CATS.map(c => `<a href="${catUrl(c)}">${esc(c.name)}</a>`).join('')}</div>
