@@ -611,6 +611,9 @@
   // ------------------------------------------------------------------ ads (tool pages only; lazy, non-blocking)
   function initAds() {
     const client = document.body.dataset.adClient; if (!client) return;
+    // Ads only on the live site: never on local copies (127.0.0.1), previews (*.workers.dev) or other hosts,
+    // so test views and clicks can never count as invalid traffic on the AdSense account.
+    if (!/(^|\.)alienweb\.in$/.test(location.hostname)) { document.querySelectorAll('.adw').forEach(el => el.remove()); return; }
     let started = false;
     const start = () => {
       if (started) return; started = true;
