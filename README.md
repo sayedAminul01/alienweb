@@ -38,6 +38,13 @@ Commits to `main` go live; other branches get a preview version. Check a build l
 npx wrangler dev
 ```
 
+## SEO helpers
+
+- `src/data/lastmod.json` records when each page's main content last changed. The build updates it, so
+  the sitemap's `<lastmod>` dates stay accurate; commit it together with content changes.
+- IndexNow (Bing, Yandex and others): after a deploy is live, run `npm run indexnow` to submit the pages
+  changed today, or `node scripts/indexnow.mjs --all` for every page. The key file is in `static/`.
+
 ## Where things live
 
 ```

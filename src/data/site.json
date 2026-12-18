@@ -237,8 +237,8 @@
  "whyToolTitle": "Why use {BRAND} {N}?",
  "pages": {
   "custom-calculators": {
-   "title": "Custom Calculators for Your Website – Mortgage, Loan & Pricing | {BRAND}",
-   "meta": "Get a custom calculator for your website: mortgage, loan, fee, pricing and quote calculators in your brand colors. Works on WordPress, Shopify and Wix. From $30.",
+   "title": "Custom Website Calculators – Mortgage, Loan & Pricing | {BRAND}",
+   "meta": "Get a custom calculator for your website: mortgage, loan, fee, pricing and quote calculators in your brand colors. Works on WordPress, Shopify, Wix. From $30.",
    "crumb": "Custom calculators",
    "wide": true,
    "service": {
@@ -298,7 +298,7 @@
   },
   "terms": {
    "title": "Terms of Use | {BRAND}",
-   "meta": "Terms of use for {BRAND} free online tools.",
+   "meta": "Terms of use for {BRAND}: free online tools that run in your browser, calculator estimates, acceptable use and limits of liability.",
    "crumb": "Terms of Use"
   },
   "contact": {

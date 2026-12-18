@@ -300,7 +300,7 @@
     input.addEventListener('change', () => { take(input.files); input.value = ''; });
     const btn = h('button', { class: 'btn btn-p btn-lg', type: 'button', html: AT.ic('upload') + ' ' + AT.esc(button || 'Select ' + label) });
     const el = h('div', { class: 'dz', tabindex: '-1' },
-      h('span', { html: AT.ic('upload', 'i big') }), h('h3', null, `Drop ${label} here`), btn,
+      h('span', { html: AT.ic('upload', 'i big') }), h('p', { class: 'dzt' }, `Drop ${label} here`), btn,
       h('p', null, hint || (multiple ? 'or drag & drop · paste with Ctrl+V · multiple files allowed' : 'or drag & drop · paste with Ctrl+V')), input);
     el.addEventListener('click', e => { if (e.target.closest('a')) return; input.click(); });
     el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('over'); });

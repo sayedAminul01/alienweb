@@ -35,6 +35,8 @@ if (problems.length) { console.error('✖ Data problems:\n  ' + problems.join('\
 
 // ------------------------------------------------------------------ helpers
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Google cuts titles off after about 60–65 characters; add " | Brand" only when it still fits
+const withBrand = t => (t.length + config.name.length + 3 <= 65 ? `${t} | ${config.name}` : t);
 const fill = s => String(s).replaceAll('{BRAND}', config.name).replaceAll('{COUNT}', String(COUNT)).replaceAll('{EMAIL}', config.contactEmail);
 const fillName = (s, n) => fill(s).replaceAll('{N}', n);
 const sha = buf => createHash('sha1').update(buf).digest('hex').slice(0, 10);
@@ -123,7 +125,7 @@ function footer(scripts = []) {
 <div><p class="fh">Categories</p>${CATS.map(c => `<a href="${catUrl(c)}">${esc(c.name)}</a>`).join('')}</div>
 <div class="fpop"><p class="fh">Popular tools</p>${POPULAR.map(s => `<a href="${toolUrl(s)}">${esc(toolName(BY[s]))}</a>`).join('')}</div>
 <div><p class="fh">Company</p><a href="/custom-calculators">Custom calculators</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a>${fill(SITE.footerExtraLink || '')}</div>
-</div><div class="wrap fbot"><span>${fill(SITE.footerCopy).replaceAll('{YEAR}', config.year)}</span><span>Made for speed &amp; privacy</span></div></footer>
+</div><div class="wrap fbot"><span>${fill(SITE.footerCopy).replaceAll('{YEAR}', config.year)}</span><nav class="fmore" aria-label="More from AlienWeb">More from AlienWeb: <a href="https://games.alienweb.in/">Free online games</a> · <a href="https://creators.alienweb.in/">YouTube Creator Index</a> · <a href="https://computer.alienweb.in/">Computer courses</a></nav></div></footer>
 <div class="palette" id="palette" hidden><div class="pal-box" role="dialog" aria-modal="true" aria-label="Search tools">
 <div class="pal-in">${ic('search')}<input id="pal-q" type="search" placeholder="Search ${COUNT} tools… e.g. merge, compress, qr" autocomplete="off" spellcheck="false" aria-label="Search tools"><button class="ibtn pal-x" type="button" aria-label="Close">${ic('x')}</button></div>
 <ul class="pal-res" id="pal-res" role="listbox"></ul><p class="pal-hint"><kbd>↑</kbd><kbd>↓</kbd> to navigate · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p></div></div>
@@ -168,8 +170,19 @@ cpSync(join(ROOT, 'static'), OUT, { recursive: true });
 let pages = 0;
 const write = (p, s) => { const f = join(OUT, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); if (p.endsWith('.html')) pages++; };
 const sitemap = [];
-const lastmod = config.lastmod || new Date().toISOString().slice(0, 10);
-const addMap = (path, freq, prio) => sitemap.push(`<url><loc>${url(path)}</loc><lastmod>${lastmod}</lastmod><changefreq>${freq}</changefreq><priority>${prio}</priority></url>`);
+// lastmod = the day a page's main content last changed, not the build date, so search engines can trust it.
+// src/data/lastmod.json keeps a hash of each page's <main> (asset version strings removed) and its date.
+const today = config.lastmod || new Date().toISOString().slice(0, 10);
+const LASTMOD_FILE = join(ROOT, 'src/data/lastmod.json');
+const lastmodDb = existsSync(LASTMOD_FILE) ? JSON.parse(readFileSync(LASTMOD_FILE, 'utf8')) : {};
+let lastmodChanged = false;
+const pageFile = path => join(OUT, path === '/' ? 'index.html' : path.endsWith('/') ? path + 'index.html' : path + '.html');
+const addMap = (path, freq, prio) => {
+  const htmlText = readFileSync(pageFile(path), 'utf8'), m = htmlText.match(/<main[\s\S]*<\/main>/);
+  const hash = createHash('sha1').update((m ? m[0] : htmlText).replace(/\?v=[0-9a-f]+/g, '')).digest('hex').slice(0, 16);
+  if (!lastmodDb[path] || lastmodDb[path][0] !== hash) { lastmodDb[path] = [hash, today]; lastmodChanged = true; }
+  sitemap.push(`<url><loc>${url(path)}</loc><lastmod>${lastmodDb[path][1]}</lastmod><changefreq>${freq}</changefreq><priority>${prio}</priority></url>`);
+};
 
 // ---- home
 {
@@ -218,7 +231,7 @@ ${c.groups.map(g => `<section class="csec" style="--c:${c.color}"><div class="cs
 <section class="why"><h2>${esc(fill(c.whyTitle))}</h2>${feats(SITE.feats[c.feats])}</section></div>
 </main>`;
   write(`${c.slug}.html`, page({
-    title: `${c.title} | ${config.name}`, desc: c.meta, path: catUrl(c), curCat: c.id, main,
+    title: withBrand(c.title), desc: c.meta, path: catUrl(c), curCat: c.id, main,
     ldList: [crumbLD([['Home', '/'], [c.name, catUrl(c)]]),
       { '@type': 'CollectionPage', name: c.name, description: c.meta, url: url(catUrl(c)), mainEntity: { '@type': 'ItemList', itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: toolName(BY[s]), url: url(`/${s}/`) })) } }],
   }));
@@ -255,7 +268,7 @@ ${adSlot('inArticle')}
 <aside class="tside"><div class="sbox"><p class="sh">Popular tools</p>${POPULAR.filter(s => s !== t.slug).slice(0, 10).map(s => `<a href="${toolUrl(s)}" style="--c:${CAT[BY[s].cat].color}">${ic(BY[s].icon)}<span>${esc(toolName(BY[s]))}</span></a>`).join('')}</div>${adSlot('sidebar')}</aside>
 </div></div></main>`;
   write(`tools/${t.slug}.html`, page({
-    title: `${t.title} | ${config.name}`, desc: t.meta, path: toolUrl(t.slug), bodyClass: 'tool', curCat: t.cat, curTool: t.slug, main, scripts: [t.script], ads: true,
+    title: withBrand(t.title), desc: t.meta, path: toolUrl(t.slug), bodyClass: 'tool', curCat: t.cat, curTool: t.slug, main, scripts: [t.script], ads: true,
     ldList: [crumbLD(trail),
       { '@type': 'WebApplication', name: `${toolName(t)} – ${config.name}`, url: url(toolUrl(t.slug)), description: t.meta, applicationCategory: t.appCat || 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript and a modern web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: config.org.name, url: config.org.url } },
       faqLD(faqs),
@@ -295,6 +308,7 @@ write('offline/index.html', page({
 }));
 
 // ---- sitemap, robots, ads.txt, manifest, redirects, service worker
+if (lastmodChanged) writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.entries(lastmodDb).sort()), null, 0).replace(/\],"/g, '],\n"') + '\n');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${url('/sitemap.xml')}\n`);
 if (AD_CLIENT) write('ads.txt', `google.com, ${AD_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);

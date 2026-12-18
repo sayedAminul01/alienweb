@@ -183,7 +183,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:18px;heig
 
 /* ------------------------------------------------ ads (tool pages only) */
 .adw{margin:22px 0;text-align:center;min-height:120px;contain:layout}
-.adl{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;opacity:.75}
+.adl{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .ad-sidebar{min-height:620px;margin:0}
 .ad-ph{display:grid;place-items:center;min-height:110px;border:2px dashed var(--line2);border-radius:12px;color:var(--muted);font-size:14px}
 .ad-sidebar .ad-ph{min-height:600px}
@@ -218,7 +218,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:18px;heig
 .dz{position:relative;border:2.5px dashed var(--line2);border-radius:16px;padding:34px 16px;text-align:center;background:var(--bg2);transition:border-color .15s,background .15s;cursor:pointer}
 .dz:hover,.dz.over{border-color:var(--brand);background:var(--brand-soft)}
 .dz .big{width:46px;height:46px;color:var(--brand);margin-bottom:6px}
-.dz h3{font-size:19px;margin:6px 0 4px}.dz p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.dz h3,.dz .dzt{font-size:19px;font-weight:700;color:var(--fg);margin:6px 0 4px}.dz p{margin:6px 0 0;color:var(--muted);font-size:14px}
 .dz .btn-lg{margin-top:10px}.dz.compact{padding:14px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.dz.compact .big{display:none}.dz.compact h3,.dz.compact p{display:none}.dz.compact .btn-lg{margin:0;min-height:42px;font-size:15px}
 .dz input[type=file]{display:none}
 .flist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
@@ -354,3 +354,5 @@ video.cam{width:100%;max-height:420px;border-radius:12px;background:#000}
 .hire-note>.i{width:22px;height:22px;color:var(--brand);flex:none}.hire-note p{flex:1 1 260px;margin:0}
 .hire-note .btn{flex:none}
 @media (min-width:900px){.landing .feats{grid-template-columns:repeat(3,1fr)}}
+.lsub a,.lmore a{text-decoration:underline;text-underline-offset:2px}
+.fmore a{color:inherit;text-decoration:underline;text-underline-offset:2px}
