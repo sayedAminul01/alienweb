@@ -350,7 +350,7 @@
     const box = h('div', { class: 'result', tabindex: '-1' });
     box.append(h('h3', { html: AT.ic('circle-check') + ' ' + AT.esc(items.length > 1 ? title.replace('Your file is', 'Your files are') : title) }));
     if (items.length === 1 && items[0].orig) {
-      const it = items[0], pct = Math.round((1 - it.blob.size / it.orig) * 100);
+      const it = items[0], pct = Math.min(99, Math.round((1 - it.blob.size / it.orig) * 100));
       box.append(h('p', { style: { margin: '4px 0' } }, `${AT.fmtBytes(it.orig)} → `, h('b', null, AT.fmtBytes(it.blob.size)), pct > 0 ? h('span', { class: 'save' }, `  (−${pct}%)`) : ''));
     }
     const prevItem = items.find(i => i.preview && /^image\//.test(i.blob.type));
@@ -363,7 +363,7 @@
     if (items.length > 1 || items.some(i => i.note)) {
       const list = h('div', { class: 'rlist' });
       for (const it of items.slice(0, 300)) {
-        const pct = it.orig ? Math.round((1 - it.blob.size / it.orig) * 100) : null;
+        const pct = it.orig ? Math.min(99, Math.round((1 - it.blob.size / it.orig) * 100)) : null;
         list.append(h('div', { class: 'rfile' }, h('div', { class: 'fmeta' }, h('div', { class: 'fname' }, it.name),
           h('div', { class: 'fsize' }, (it.orig ? AT.fmtBytes(it.orig) + ' → ' : '') + AT.fmtBytes(it.blob.size), pct != null ? h('span', { class: 'save' }, pct > 0 ? `  −${pct}%` : '  (already optimized)') : '', it.note ? '  · ' + it.note : '')),
           items.length > 1 ? h('button', { class: 'btn btn-s', type: 'button', html: AT.ic('download') + '<span class="hide-m"> Download</span>', 'aria-label': 'Download ' + it.name, onclick: () => AT.download(it.blob, it.name) }) : null));

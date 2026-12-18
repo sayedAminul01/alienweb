@@ -1383,14 +1383,314 @@
    }
   ],
   "related": [
+   "compress-image-to-kb",
+   "exam-photo-signature-resizer",
    "resize-image",
    "crop-image",
    "exif-remover",
    "image-converter",
    "jpg-to-png",
-   "png-to-jpg",
-   "webp-to-jpg",
-   "heic-to-jpg"
+   "png-to-jpg"
+  ]
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "scaling",
+  "slug": "compress-image-to-kb",
+  "top": true,
+  "name": "Compress Image to KB",
+  "chip": "Any size",
+  "variantLabel": "Compress to",
+  "title": "Compress Image to KB Online – Reduce Photo to Exact Size",
+  "meta": "Reduce a JPG or photo to the size in KB you need: 20 KB, 50 KB, 100 KB or any target. Keeps the best quality that fits. Free, private, no upload.",
+  "desc": "Reduce a photo to the size in KB you need, at the best quality that fits",
+  "k": "reduce image size in kb compress jpeg to kb photo size kb target 10kb 20kb 30kb 50kb 100kb 200kb shrink",
+  "about": "<p>Type the size you need, for example 50 KB, and get a JPG or WebP that is that size or smaller, at the highest quality that fits. If lowering the quality isn’t enough, the picture is scaled down a little at a time until it fits. It’s made for application forms, job portals, email and websites that limit file size.</p>",
+  "steps": [
+   "Add one or more images (JPG, PNG, WebP or iPhone HEIC).",
+   "Enter the target size in KB, or open one of the ready-made sizes such as 20 KB or 100 KB.",
+   "Click “Compress to target size” and download. Each result shows its new size, pixel size and quality."
+  ],
+  "faqs": [
+   {
+    "q": "How does it decide the quality?",
+    "a": "It tries the highest quality first and lowers it step by step until the file fits under your target. If even fairly low quality is still too large, it shrinks the pixel size a little and tries again, so you always get the clearest image that fits."
+   },
+   {
+    "q": "Why is my file a little smaller than the target?",
+    "a": "Some websites count 1 KB as 1,000 bytes and others as 1,024 bytes. To be accepted by both, the file is kept at or below the target in 1,000-byte kilobytes, so a 50 KB target gives a file of at most 50,000 bytes."
+   },
+   {
+    "q": "Can I keep the original pixel size?",
+    "a": "Yes, as long as the target is big enough for it. Leave “Max width or height” empty and the tool only reduces the pixel size when quality alone can’t reach the target."
+   },
+   {
+    "q": "My exam form wants an exact pixel size and a KB range. Which tool do I use?",
+    "a": "Use the Exam Photo & Signature Resizer. It crops to the exact width and height in pixels and keeps the file inside a range such as 20–50 KB."
+   }
+  ],
+  "related": [
+   "exam-photo-signature-resizer",
+   "image-compressor",
+   "resize-image",
+   "crop-image",
+   "heic-to-jpg",
+   "image-converter"
+  ],
+  "lead": "Reduce a JPG or photo to the size in KB you need: 20 KB, 50 KB, 100 KB or any target. Keeps the best quality that fits. Free, private, no upload."
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "signature",
+  "slug": "exam-photo-signature-resizer",
+  "top": true,
+  "name": "Exam Photo & Signature Resizer",
+  "title": "Photo & Signature Resizer for Exam Forms – Exact px and KB",
+  "meta": "Resize your photo, signature or thumb impression to the exact pixel size and KB range an exam or job form asks for, like 200×230 px, 20–50 KB. Free.",
+  "desc": "Resize a photo, signature or thumb impression to the exact pixels and KB a form asks for",
+  "k": "exam form photo resize signature resize 140x60 200x230 20kb 50kb 10kb thumb impression declaration passport size photo job application ssc ibps sbi upsc neet",
+  "about": "<p>Online exam and job forms ask for a photo, signature or thumb impression in an exact pixel size and a file size range, and reject anything else. Pick a ready-made size or type the numbers from your form, drag the box over the part to keep, and download a JPG that matches both the pixel size and the KB range.</p>",
+  "steps": [
+   "Take a clear photo or scan: a light plain background for your photo, black ink on white paper for your signature.",
+   "Choose the size your form asks for, or choose Custom and type its width, height and KB limits.",
+   "Drag the box over the part to keep and click “Resize for the form”. Download the JPG and upload it to the form."
+  ],
+  "faqs": [
+   {
+    "q": "Which sizes are the ready-made options based on?",
+    "a": "The bank-exam options match the sizes that recent IBPS and SBI style forms have asked for: photo 200×230 px at 20–50 KB, signature 140×60 px at 10–20 KB and thumb impression 240×240 px at 20–50 KB. Requirements can change every year, so always check your exam’s official notification and use Custom if the numbers differ."
+   },
+   {
+    "q": "My file is too small. How can it be at least 20 KB?",
+    "a": "When a form sets a minimum, the tool keeps the exact pixel size and adds harmless padding inside the JPG file until it reaches the minimum. The picture doesn’t change, and the file stays a normal JPG."
+   },
+   {
+    "q": "What does “Clean up signature” do?",
+    "a": "It turns the paper pure white and the ink dark, which removes shadows and grey from phone photos of a signature or thumb impression. It is switched on automatically for those sizes."
+   },
+   {
+    "q": "Why does the form still reject my file?",
+    "a": "Check three things against the notification: the pixel size, the KB range and the format (almost always JPG). Some forms also check the photo itself, such as a plain light background and your face clearly visible."
+   },
+   {
+    "q": "Is my photo uploaded anywhere?",
+    "a": "No. Everything happens in your browser on your own device, so your photo and signature never leave it."
+   }
+  ],
+  "related": [
+   "compress-image-to-kb",
+   "compress-image-to-20kb",
+   "compress-image-to-50kb",
+   "crop-image",
+   "resize-image",
+   "image-compressor"
+  ],
+  "lead": "Resize your photo, signature or thumb impression to the exact pixel size and KB range an exam or job form asks for, like 200×230 px, 20–50 KB. Free."
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "scaling",
+  "slug": "compress-image-to-10kb",
+  "variantOf": "compress-image-to-kb",
+  "name": "Compress Image to 10 KB",
+  "chip": "10 KB",
+  "title": "Compress Image to 10KB Online – JPG Under 10 KB",
+  "meta": "Reduce a photo or signature to under 10 KB as a clear JPG, for forms with a small upload limit. Best quality that fits, free, nothing uploaded.",
+  "lead": "Reduce a photo or signature to under 10 KB as a clear JPG, for forms with a small upload limit. Best quality that fits, free, nothing uploaded.",
+  "desc": "Make a photo or signature JPG under 10 KB",
+  "k": "compress image to 10kb 10 kb jpg photo reduce size",
+  "about": "<p>10 KB is one of the smallest limits you will meet, usually for signatures and small thumbnails on government and exam forms. This page starts with a 10 KB target: add your image and get the clearest JPG that fits.</p>",
+  "steps": [
+   "Add one or more images (JPG, PNG, WebP or iPhone HEIC).",
+   "Keep the 10 KB target, or change it if your form asks for a different size.",
+   "Click “Compress to target size” and download your image."
+  ],
+  "faqs": [
+   {
+    "q": "Will a photo still be clear at 10 KB?",
+    "a": "A small photo of around 150–200 pixels wide can still look fine at 10 KB, but a full phone photo has to be shrunk a lot. For signatures, 10 KB is usually plenty because most of the picture is plain white paper."
+   },
+   {
+    "q": "Is this good for a signature upload?",
+    "a": "Yes. If the form also asks for an exact pixel size, such as 140×60 px, use the Exam Photo & Signature Resizer, which crops to the size and can clean the paper to pure white."
+   }
+  ],
+  "related": [
+   "compress-image-to-kb",
+   "exam-photo-signature-resizer",
+   "image-compressor",
+   "resize-image",
+   "crop-image",
+   "jpg-to-pdf"
+  ]
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "scaling",
+  "slug": "compress-image-to-20kb",
+  "variantOf": "compress-image-to-kb",
+  "name": "Compress Image to 20 KB",
+  "chip": "20 KB",
+  "title": "Compress Image to 20KB Online – Photo Under 20 KB",
+  "meta": "Reduce a photo to under 20 KB as a JPG for online application forms, at the best quality that fits. Works on phones, free, nothing uploaded.",
+  "lead": "Reduce a photo to under 20 KB as a JPG for online application forms, at the best quality that fits. Works on phones, free, nothing uploaded.",
+  "desc": "Make a photo JPG under 20 KB for application forms",
+  "k": "compress image to 20kb 20 kb jpg photo reduce size",
+  "about": "<p>20 KB is a very common limit on online application and exam forms, for both photos and signatures. This page starts with a 20 KB target, so you just add your picture and download a JPG that fits.</p>",
+  "steps": [
+   "Add one or more images (JPG, PNG, WebP or iPhone HEIC).",
+   "Keep the 20 KB target, or change it if your form asks for a different size.",
+   "Click “Compress to target size” and download your image."
+  ],
+  "faqs": [
+   {
+    "q": "What size photo fits in 20 KB?",
+    "a": "A passport-style photo of around 200–300 pixels wide usually fits in 20 KB with good quality. Bigger photos are scaled down automatically until they fit."
+   },
+   {
+    "q": "The form says the photo must be between 20 KB and 50 KB. What should I do?",
+    "a": "Use the Exam Photo & Signature Resizer and set the range to 20–50 KB. It keeps the file inside the range, which this page can’t do because it only sets a maximum."
+   }
+  ],
+  "related": [
+   "compress-image-to-kb",
+   "exam-photo-signature-resizer",
+   "image-compressor",
+   "resize-image",
+   "crop-image",
+   "jpg-to-pdf"
+  ]
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "scaling",
+  "slug": "compress-image-to-50kb",
+  "variantOf": "compress-image-to-kb",
+  "name": "Compress Image to 50 KB",
+  "chip": "50 KB",
+  "title": "Compress Image to 50KB Online – JPG Under 50 KB",
+  "meta": "Reduce a JPG or phone photo to under 50 KB for exam forms, job portals and ID uploads, at the best quality that fits. Free and private.",
+  "lead": "Reduce a JPG or phone photo to under 50 KB for exam forms, job portals and ID uploads, at the best quality that fits. Free and private.",
+  "desc": "Make a photo JPG under 50 KB for exam and job forms",
+  "k": "compress image to 50kb 50 kb jpg photo reduce size",
+  "about": "<p>50 KB is the usual upper limit for photos on exam and job application forms. This page starts with a 50 KB target, which leaves room for a clear, sharp face photo.</p>",
+  "steps": [
+   "Add one or more images (JPG, PNG, WebP or iPhone HEIC).",
+   "Keep the 50 KB target, or change it if your form asks for a different size.",
+   "Click “Compress to target size” and download your image."
+  ],
+  "faqs": [
+   {
+    "q": "Will my photo lose quality at 50 KB?",
+    "a": "Usually very little. A face photo of 400–600 pixels wide fits comfortably in 50 KB as a JPG. Very large phone photos are scaled down to fit, which most forms expect anyway."
+   },
+   {
+    "q": "Can I compress several photos at once?",
+    "a": "Yes. Add as many images as you like; each one is compressed to under 50 KB and you can download them one by one or together as a ZIP."
+   }
+  ],
+  "related": [
+   "compress-image-to-kb",
+   "exam-photo-signature-resizer",
+   "image-compressor",
+   "resize-image",
+   "crop-image",
+   "jpg-to-pdf"
+  ]
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "scaling",
+  "slug": "compress-image-to-100kb",
+  "variantOf": "compress-image-to-kb",
+  "name": "Compress Image to 100 KB",
+  "chip": "100 KB",
+  "title": "Compress Image to 100KB Online – Reduce JPG to 100 KB",
+  "meta": "Reduce photos and scanned documents to under 100 KB for job portals, college forms and email, at the best quality that fits. Free, no upload.",
+  "lead": "Reduce photos and scanned documents to under 100 KB for job portals, college forms and email, at the best quality that fits. Free, no upload.",
+  "desc": "Reduce photos and scans to under 100 KB",
+  "k": "compress image to 100kb 100 kb jpg photo reduce size",
+  "about": "<p>100 KB is a common limit for photos on job portals and college forms, and for scanned documents such as certificates and ID cards. This page starts with a 100 KB target so text and faces stay readable.</p>",
+  "steps": [
+   "Add one or more images (JPG, PNG, WebP or iPhone HEIC).",
+   "Keep the 100 KB target, or change it if your form asks for a different size.",
+   "Click “Compress to target size” and download your image."
+  ],
+  "faqs": [
+   {
+    "q": "Can I compress a scanned document to 100 KB?",
+    "a": "Yes. Scans and phone photos of documents work well: the text stays readable at 100 KB at a normal page width. If the form takes PDF, you can turn the result into a PDF with the JPG to PDF tool."
+   },
+   {
+    "q": "Which format should I choose?",
+    "a": "JPG is accepted almost everywhere. WebP gives smaller files at the same quality, but some older forms don’t accept it."
+   }
+  ],
+  "related": [
+   "compress-image-to-kb",
+   "exam-photo-signature-resizer",
+   "image-compressor",
+   "resize-image",
+   "crop-image",
+   "jpg-to-pdf"
+  ]
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "scaling",
+  "slug": "compress-image-to-200kb",
+  "variantOf": "compress-image-to-kb",
+  "name": "Compress Image to 200 KB",
+  "chip": "200 KB",
+  "title": "Compress Image to 200KB Online – Reduce Photo to 200 KB",
+  "meta": "Reduce large phone photos to under 200 KB for websites, email, WhatsApp and online forms while keeping them sharp. Free, private, no upload.",
+  "lead": "Reduce large phone photos to under 200 KB for websites, email, WhatsApp and online forms while keeping them sharp. Free, private, no upload.",
+  "desc": "Reduce large photos to under 200 KB and keep them sharp",
+  "k": "compress image to 200kb 200 kb jpg photo reduce size",
+  "about": "<p>200 KB is enough for a sharp, full-screen-quality photo, which makes it a good target for websites, blogs, email and forms that allow larger uploads. This page starts with a 200 KB target.</p>",
+  "steps": [
+   "Add one or more images (JPG, PNG, WebP or iPhone HEIC).",
+   "Keep the 200 KB target, or change it if your form asks for a different size.",
+   "Click “Compress to target size” and download your image."
+  ],
+  "faqs": [
+   {
+    "q": "How big will a 200 KB photo be?",
+    "a": "Usually around 1200–1600 pixels on the long side as a JPG, which looks sharp on phones and most screens. Smaller photos keep their full size."
+   },
+   {
+    "q": "Why not just lower the quality in the image compressor?",
+    "a": "You can, but you have to guess the quality. This page aims at the size directly, so every photo ends up just under 200 KB without trial and error."
+   }
+  ],
+  "related": [
+   "compress-image-to-kb",
+   "exam-photo-signature-resizer",
+   "image-compressor",
+   "resize-image",
+   "crop-image",
+   "jpg-to-pdf"
   ]
  },
  {
@@ -1415,14 +1715,14 @@
   ],
   "faqs": [],
   "related": [
+   "compress-image-to-kb",
+   "exam-photo-signature-resizer",
    "image-compressor",
    "crop-image",
    "exif-remover",
    "image-converter",
    "jpg-to-png",
-   "png-to-jpg",
-   "webp-to-jpg",
-   "heic-to-jpg"
+   "png-to-jpg"
   ]
  },
  {

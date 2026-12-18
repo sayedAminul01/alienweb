@@ -99,6 +99,8 @@
     "name": "Optimize",
     "tools": [
      "image-compressor",
+     "compress-image-to-kb",
+     "exam-photo-signature-resizer",
      "resize-image",
      "crop-image",
      "exif-remover"

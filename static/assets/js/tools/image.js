@@ -228,6 +228,133 @@
     },
   });
 
+  // ================================================================ COMPRESS TO A TARGET SIZE (KB)
+  // Upload forms count 1 KB as 1,000 or 1,024 bytes. To pass either way, the maximum is checked in 1,000-byte KB
+  // and the minimum in 1,024-byte KB.
+  const kbMax = kb => Math.floor(kb * 1000), kbMin = kb => Math.ceil(kb * 1024);
+  // Raise a JPEG to a minimum file size by adding comment (COM) segments: the picture itself does not change.
+  async function padJpeg(blob, minBytes) {
+    const u = new Uint8Array(await blob.arrayBuffer());
+    if (u[0] !== 0xFF || u[1] !== 0xD8 || u.length >= minBytes) return blob;
+    const segs = []; let need = minBytes - u.length + 64;
+    while (need > 0) { const n = Math.min(65533, Math.max(16, need - 4)), seg = new Uint8Array(4 + n); seg[0] = 0xFF; seg[1] = 0xFE; seg[2] = (n + 2) >> 8; seg[3] = (n + 2) & 255; seg.fill(0x20, 4); segs.push(seg); need -= seg.length; }
+    return new Blob([u.subarray(0, 2), ...segs, u.subarray(2)], { type: 'image/jpeg' });
+  }
+  // Best quality that fits under maxB; scales the image down step by step only when quality alone is not enough
+  // (unless fixed: exact pixel size required). Pads JPEGs up to minB when a minimum size is required.
+  async function fitToSize(src, o) {
+    let w = o.w, hh = o.h, smallest = null;
+    for (let pass = 0; pass < 12; pass++) {
+      const c = AT.scaleImage(src, w, hh), enc = q => encode(c, o.fmt, q);
+      const floor = o.fixed ? 0.05 : Math.max(w, hh) > 500 ? 0.5 : 0.3;
+      let best = null; const top = await enc(0.95);
+      if (top.size <= o.maxB) best = { blob: top, q: 0.95 };
+      else {
+        const bot = await enc(floor); smallest = bot;
+        if (bot.size <= o.maxB) {
+          best = { blob: bot, q: floor }; let lo = floor, hi = 0.95;
+          for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2, b = await enc(m); if (b.size <= o.maxB) { best = { blob: b, q: m }; lo = m; } else hi = m; }
+        }
+      }
+      if (best) {
+        let blob = best.blob;
+        if (o.minB && blob.size < o.minB && o.fmt === 'jpg') blob = await padJpeg(blob, o.minB);
+        return { blob, w, h: hh, q: best.q, padded: blob !== best.blob };
+      }
+      if (o.fixed || Math.max(w, hh) <= 24) break;
+      const f = Math.min(0.9, Math.sqrt(o.maxB / smallest.size) * 0.95);
+      w = Math.max(16, Math.round(w * f)); hh = Math.max(16, Math.round(hh * f));
+    }
+    throw new AT.UserError(o.fixed
+      ? `This picture can't fit in ${o.kb} KB at ${o.w}×${o.h} px. Use a plainer background, or check that the size and KB limits are right.`
+      : `Couldn't get this image under ${o.kb} KB. Try a larger target size.`);
+  }
+  // Target-size compressor, plus pages with a preset target ("compress image to 20 KB", …)
+  for (const [slug, kb] of [['compress-image-to-kb', 50], ['compress-image-to-10kb', 10], ['compress-image-to-20kb', 20], ['compress-image-to-50kb', 50], ['compress-image-to-100kb', 100], ['compress-image-to-200kb', 200]]) batch(slug, {
+    action: 'Compress to target size', icon: 'scaling',
+    fields: [
+      { n: 'kb', t: 'number', l: 'Target size (KB)', v: kb, min: 1, step: 'any', hint: 'Each image will be this size or smaller' },
+      { n: 'fmt', t: 'seg', l: 'Output format', v: 'jpg', o: [['jpg', 'JPG (works everywhere)'], ['webp', 'WebP (smaller)']] },
+      { n: 'maxw', t: 'number', l: 'Max width or height (px)', v: '', ph: 'Keep original size', min: 16 },
+    ],
+    note: `${ic('info')} Each image keeps the best quality that fits. If quality alone isn't enough, it is scaled down a little. Files pass forms that count 1 KB as 1,000 or 1,024 bytes.`,
+    async each(it, o) {
+      const target = +o.kb; if (!(target > 0)) throw new AT.UserError('Enter the target size in KB, for example 50.');
+      const img = await imgOf(it), [w0, h0] = nat(img); let w = w0, hh = h0;
+      if (o.maxw > 0 && Math.max(w, hh) > o.maxw) { const k = o.maxw / Math.max(w, hh); w = Math.round(w * k); hh = Math.round(hh * k); }
+      const fmt = o.fmt === 'webp' && await supports(MIME.webp) ? 'webp' : 'jpg', maxB = kbMax(target);
+      if (it.file.size <= maxB && srcFmt(it.file) === fmt && w === w0) return { name: it.file.name, blob: it.file, orig: it.file.size, note: `already under ${target} KB, original kept` };
+      const r = await fitToSize(img, { w, h: hh, maxB, fmt, kb: target });
+      return { name: `${base(it.file)}-${target}kb.${fmt}`, blob: r.blob, orig: it.file.size, note: `${r.w}×${r.h} px · quality ${Math.round(r.q * 100)}%` };
+    },
+  });
+
+  // ================================================================ PHOTO & SIGNATURE FOR EXAM / JOB FORMS
+  // Presets: sizes widely reported for recent bank-exam forms, plus common photo sizes. Forms differ, so Custom is always there.
+  const FORM_SIZES = [
+    ['photo', 'Photo · 200×230 px · 20–50 KB (bank exams)', 200, 230, 20, 50],
+    ['sign', 'Signature · 140×60 px · 10–20 KB (bank exams)', 140, 60, 10, 20],
+    ['thumb', 'Thumb impression · 240×240 px · 20–50 KB', 240, 240, 20, 50],
+    ['decl', 'Handwritten declaration · 800×400 px · 50–100 KB', 800, 400, 50, 100],
+    ['passport', 'Passport-size photo · 3.5×4.5 cm (413×531 px) · 20–50 KB', 413, 531, 20, 50],
+    ['square', 'Square photo · 600×600 px · 20–200 KB', 600, 600, 20, 200],
+    ['custom', 'Custom size…', 0, 0, 0, 0],
+  ];
+  const INKY = new Set(['sign', 'thumb', 'decl']);
+  // Signature / thumb clean-up: grey scale, paper to pure white, ink to dark
+  function cleanInk(src) {
+    const c = AT.canvas(src.width, src.height), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), p = d.data, n = p.length >> 2, L = new Uint8Array(n), hist = new Uint32Array(256);
+    for (let i = 0; i < n; i++) { const v = (p[i * 4] * 299 + p[i * 4 + 1] * 587 + p[i * 4 + 2] * 114) / 1000 | 0; L[i] = v; hist[v]++; }
+    const at = frac => { let acc = 0; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= n * frac) return v; } return 255; };
+    const paper = at(0.7), ink = Math.min(at(0.02), paper - 40), span = Math.max(30, paper - ink - 12);
+    for (let i = 0; i < n; i++) { let v = (L[i] - ink) / span * 255; v = v > 225 ? 255 : v < 0 ? 0 : v; p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = v; p[i * 4 + 3] = 255; }
+    x.putImageData(d, 0, 0); return c;
+  }
+  AT.tool('exam-photo-signature-resizer', root => AT.singleFile(root, { accept: IMG, label: 'a photo or signature', onFile: async (file, area) => {
+    const img = await AT.loadImage(file), [nw, nh] = nat(img);
+    const ds = Math.min(1, 1400 / Math.max(nw, nh)), disp = AT.scaleImage(img, nw * ds, nh * ds);
+    disp.style.cssText = 'max-width:100%;max-height:60vh;width:auto;height:auto';
+    const wrap = h('div', { class: 'pagewrap' }, disp), cb = cropBox(wrap, nw, nh, () => {});
+    let preset = 'photo';
+    const f = AT.fields([
+      { n: 'preset', t: 'select', l: 'Size the form asks for', v: 'photo', o: FORM_SIZES.map(p => [p[0], p[1]]), w: 1 },
+      { n: 'w', t: 'number', l: 'Width (px)', v: 200, min: 10, max: 5000 },
+      { n: 'h', t: 'number', l: 'Height (px)', v: 230, min: 10, max: 5000 },
+      { n: 'min', t: 'number', l: 'Minimum size (KB)', v: 20, min: 0, step: 'any' },
+      { n: 'max', t: 'number', l: 'Maximum size (KB)', v: 50, min: 1, step: 'any' },
+      { n: 'clean', t: 'check', l: 'Clean up signature or thumb (white paper, dark ink)', v: false, w: 1 },
+    ], v => {
+      if (v.preset !== preset) {
+        preset = v.preset; const p = FORM_SIZES.find(x => x[0] === v.preset);
+        if (p && p[2]) { f.set('w', p[2]); f.set('h', p[3]); f.set('min', p[4]); f.set('max', p[5]); f.set('clean', INKY.has(p[0])); }
+      } else if (preset !== 'custom') {
+        const p = FORM_SIZES.find(x => x[0] === preset);
+        if (p && (v.w !== p[2] || v.h !== p[3] || v.min !== p[4] || v.max !== p[5])) { preset = 'custom'; f.set('preset', 'custom'); }
+      }
+      const g = f.get(); if (g.w > 0 && g.h > 0) cb.setRatio(g.w / g.h);
+    });
+    cb.setRatio(200 / 230);
+    const work = h('div');
+    const go = async () => {
+      work.replaceChildren();
+      try {
+        const o = f.get(), W = Math.round(o.w), H = Math.round(o.h);
+        if (!(W >= 10 && H >= 10)) throw new AT.UserError('Enter the width and height in pixels.');
+        if (!(o.max > 0) || o.min >= o.max) throw new AT.UserError('Check the size range: the maximum KB must be larger than the minimum.');
+        const b = cb.get(), c = AT.canvas(b.w, b.h); c.getContext('2d').drawImage(img, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h);
+        let out = AT.scaleImage(c, W, H); if (o.clean) out = cleanInk(out);
+        const r = await fitToSize(out, { w: W, h: H, maxB: kbMax(o.max), minB: o.min > 0 ? kbMin(o.min) : 0, fmt: 'jpg', fixed: true, kb: o.max });
+        const size = r.blob.size, ok = size <= kbMax(o.max) && (!o.min || size >= kbMin(o.min));
+        AT.results(work, [{ name: `${base(file)}-${W}x${H}.jpg`, blob: r.blob, preview: true }], { title: `${W}×${H} px · ${(size / 1024).toFixed(1)} KB ${ok ? '— within ' + (o.min ? o.min + '–' : 'under ') + o.max + ' KB' : ''}` });
+        AT.track();
+      } catch (e) { AT.showError(work, e); }
+    };
+    area.append(h('div', { class: 'stage' }, wrap),
+      h('p', { class: 'note', html: ic('info') + ' Drag the box to choose what to keep: the face and shoulders for a photo, just the signature for a signature. Its shape matches the size you pick.' }),
+      f.el, h('div', { class: 'actbar stick' }, btn('Resize for the form', 'scaling', go, 'btn btn-p btn-lg')), work);
+  } }));
+
   // ================================================================ RESIZE
   const PRESETS = [['1080x1080', 'Instagram post · 1080×1080'], ['1080x1350', 'Instagram portrait · 1080×1350'], ['1080x1920', 'Story / Reel / TikTok · 1080×1920'], ['1200x630', 'Facebook / LinkedIn share · 1200×630'],
     ['820x312', 'Facebook cover · 820×312'], ['1500x500', 'X (Twitter) header · 1500×500'], ['1584x396', 'LinkedIn banner · 1584×396'], ['1280x720', 'YouTube thumbnail · 1280×720'], ['2560x1440', 'YouTube banner · 2560×1440'],

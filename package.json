@@ -1,7 +1,7 @@
 {
   "name": "alienweb",
   "private": true,
-  "description": "Source of alienweb.in: a static site generator for 115+ free browser-based tools.",
+  "description": "Source of alienweb.in: a static site generator for 100+ free browser-based tools.",
   "scripts": {
     "build": "node build.mjs",
     "serve": "node build.mjs && npx --yes serve public",

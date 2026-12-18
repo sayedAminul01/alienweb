@@ -356,3 +356,10 @@ video.cam{width:100%;max-height:420px;border-radius:12px;background:#000}
 @media (min-width:900px){.landing .feats{grid-template-columns:repeat(3,1fr)}}
 .lsub a,.lmore a{text-decoration:underline;text-underline-offset:2px}
 .fmore a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* links between a tool and its variant pages */
+.variants{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px;font-size:14.5px}
+.variants>span{color:var(--muted);font-weight:600;margin-right:2px}
+.variants a,.variants b{padding:6px 12px;border:1px solid var(--line2);border-radius:99px;background:var(--card);text-decoration:none;font-weight:600}
+.variants b{background:var(--brand);border-color:var(--brand);color:#fff}
+:root[data-theme=dark] .variants b{color:#120d22}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .variants b{color:#120d22}}

@@ -5,13 +5,13 @@
   "pdf-to-word",
   "jpg-to-pdf",
   "image-compressor",
+  "compress-image-to-kb",
   "qr-code-generator",
   "word-counter",
   "etsy-fee-calculator",
   "paypal-fee-calculator",
   "mortgage-calculator",
-  "json-formatter",
-  "password-generator"
+  "json-formatter"
  ],
  "genericFaq": {
   "file": [

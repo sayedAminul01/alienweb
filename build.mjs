@@ -15,7 +15,10 @@ const CATS = readJSON('src/data/categories.json');
 const SITE = readJSON('src/data/site.json');
 const REDIRECTS = existsSync(join(ROOT, 'src/data/redirects.json')) ? readJSON('src/data/redirects.json') : [];
 const BASE = config.url.replace(/\/$/, '');
-const COUNT = TOOLS.length;
+// Variant pages (variantOf: '<tool slug>') reuse a tool with different defaults, e.g. "compress image to 20 KB".
+// They get their own page and sitemap entry but are not counted, listed in menus or shown in grids.
+const MAIN_TOOLS = TOOLS.filter(t => !t.variantOf);
+const COUNT = MAIN_TOOLS.length;
 
 // ------------------------------------------------------------------ checks
 const BY = Object.fromEntries(TOOLS.map(t => [t.slug, t]));
@@ -29,7 +32,8 @@ for (const t of TOOLS) {
   for (const r of t.related || []) if (!BY[r]) problems.push(`${t.slug}: related tool "${r}" does not exist`);
 }
 const grouped = new Set(CATS.flatMap(c => c.groups.flatMap(g => g.tools)));
-for (const t of TOOLS) if (!grouped.has(t.slug)) problems.push(`${t.slug}: not listed in any category group`);
+for (const t of MAIN_TOOLS) if (!grouped.has(t.slug)) problems.push(`${t.slug}: not listed in any category group`);
+for (const t of TOOLS) if (t.variantOf && (!BY[t.variantOf] || BY[t.variantOf].variantOf || grouped.has(t.slug))) problems.push(`${t.slug}: variantOf must name a main tool, and variants are not listed in groups`);
 for (const s of grouped) if (!BY[s]) problems.push(`category lists unknown tool "${s}"`);
 if (problems.length) { console.error('✖ Data problems:\n  ' + problems.join('\n  ')); process.exit(1); }
 
@@ -61,7 +65,13 @@ const POPULAR = SITE.popular.filter(s => BY[s]);
 const HIRE_CATS = ['calc', 'biz'];
 const HIRE_NOTE = `<aside class="hire-note">${ic('briefcase-business')}<p><strong>Want a calculator like this on your own website?</strong> We build custom calculators in your brand colors.</p><a class="btn btn-s" href="/custom-calculators">See how ${ic('arrow-right')}</a></aside>`;
 const HIRE_BAND = `<section class="hire-band"><div><p class="eyebrow">${ic('briefcase-business')} For businesses</p><h2>Need a calculator on your own website?</h2><p>Mortgage, loan, fee, pricing and quote calculators, built in your brand colors and ready to paste into any site.</p></div><a class="btn btn-p btn-lg" href="/custom-calculators">Custom calculators ${ic('arrow-right')}</a></section>`;
-const HOME_SHOW = 8, HOME_SHOW_M = 6; // cards per category on the home page before "Show all" (desktop / phone)
+const HOME_SHOW = 8, HOME_SHOW_M = 6;
+// Links between a tool and its variant pages, e.g. "Compress to: 10 KB · 20 KB · … · Any size"
+const variantNav = t => {
+  const base = BY[t.variantOf || t.slug], fam = [...TOOLS.filter(v => v.variantOf === base.slug), base];
+  if (fam.length < 2) return '';
+  return `<nav class="variants" aria-label="${esc(base.variantLabel || 'Other versions')}"><span>${esc(base.variantLabel || 'Other versions')}:</span>${fam.map(v => v.slug === t.slug ? `<b aria-current="page">${esc(v.chip)}</b>` : `<a href="${toolUrl(v.slug)}">${esc(v.chip)}</a>`).join('')}</nav>`;
+}; // cards per category on the home page before "Show all" (desktop / phone)
 
 // ------------------------------------------------------------------ shared blocks
 const LOGO_TEXT = `<span>Alien<b>${esc(config.logoBold)}</b></span>`;
@@ -187,7 +197,7 @@ const addMap = (path, freq, prio) => {
 // ---- home
 {
   const h = SITE.home, faqs = h.faqs.map(f => ({ q: fill(f.q), a: fill(f.a) }));
-  const counts = Object.fromEntries(CATS.map(c => [c.id, TOOLS.filter(t => t.cat === c.id).length]));
+  const counts = Object.fromEntries(CATS.map(c => [c.id, MAIN_TOOLS.filter(t => t.cat === c.id).length]));
   const order = CATS.flatMap(c => c.groups.flatMap(g => g.tools));
   const main = `<main id="main"><section class="hero"><div class="wrap">
 <p class="eyebrow">${ic('sparkles')} ${esc(fill(h.eyebrow))}</p>
@@ -254,6 +264,7 @@ for (const t of TOOLS) {
 <header class="thead" style="--c:${c.color}"><span class="tic">${ic(t.icon)}</span><div><h1>${esc(toolName(t))}</h1><p class="lead">${esc(t.lead)}</p></div></header>
 <ul class="tbadges">${SITE.badges[t.kind].map(([i, b]) => `<li>${ic(i)} ${esc(b)}</li>`).join('')}</ul>
 <section class="app" id="app" data-tool="${t.slug}" data-name="${esc(name)}" aria-label="${esc(name)} tool"><div class="skel"><span class="spin"></span>Loading tool…</div><noscript><p class="err">This tool runs in your browser and needs JavaScript enabled.</p></noscript></section>
+${variantNav(t)}
 ${HIRE_CATS.includes(t.cat) ? HIRE_NOTE : ''}
 ${adSlot('belowTool')}
 <article class="prose">
