@@ -5,6 +5,8 @@
   "name": "alienweb",
   "compatibility_date": "2025-09-01",
   "build": { "command": "node build.mjs" },
+  // Branch builds run `npx wrangler preview`, which needs this block (it may stay empty).
+  "previews": {},
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash",
