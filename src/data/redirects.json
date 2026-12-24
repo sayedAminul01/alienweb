@@ -249,6 +249,10 @@
 ["/tools/csv-to-json","/tools/csv-to-json-converter",301],
 ["/assets/img/favicon.svg","/favicon.svg",301],
 ["/assets/img/og-cover.png","/img/og.png",301],
+["/tools/hourly-to-salary","/tools/hourly-to-salary-calculator",301],
+["/tools/hourly-to-salary/","/tools/hourly-to-salary-calculator",301],
+["/tools/paypal-fee","/tools/paypal-fee-calculator",301],
+["/tools/paypal-fee/","/tools/paypal-fee-calculator",301],
 ["/blog/*","/",301],
 ["/category/*","/",301],
 ["/tag/*","/",301]]

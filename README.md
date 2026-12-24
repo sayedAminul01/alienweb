@@ -55,11 +55,17 @@ src/data/tools.json    one entry per tool: name, category, titles, description, 
 src/data/categories.json  categories and the groups shown in the menu
 src/data/site.json     home page, footer and shared texts
 src/data/redirects.json   old URL -> new URL (becomes public/_redirects; wildcard rules must come last)
+src/longtail.mjs       pages for one amount (/tools/hourly-to-salary/35-an-hour, /tools/paypal-fee/500-dollars)
 src/pages/*.html       About, Contact, Privacy Policy and Terms
 src/content/<slug>.html   optional long article shown on a tool's page
 static/                copied as-is: CSS, JS, icons, images, vendor libraries, _headers
 static/assets/js/tools/*.js   the tools themselves, registered with AT.tool('<slug>', fn)
 ```
+
+## Affiliate links and brand profiles
+
+- `partners` in `src/config.mjs`: paste an affiliate link into `url` to show a labelled recommendation under that calculator.
+- `org.sameAs` in `src/config.mjs`: add the addresses of AlienWeb's own profiles (SaaSHub, Product Hunt …) for search engines.
 
 ## Adding a tool
 

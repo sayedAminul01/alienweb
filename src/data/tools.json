@@ -13,7 +13,7 @@
   "lead": "Combine multiple PDF files into one document in any order. Free, unlimited, no signup and no watermark — your files never leave your device.",
   "desc": "Combine multiple PDF files into one document in any order",
   "k": "combine join append pdf together",
-  "about": "<p>Drop as many PDFs as you like, drag them into the right order and merge them into a single clean PDF. Pick page ranges from each file to merge only the pages you need. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Drop as many PDFs as you like, drag them into the right order and merge them into a single clean PDF. Pick page ranges from each file to merge only the pages you need.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -27,6 +27,14 @@
    {
     "q": "Is there a limit on the number of files?",
     "a": "No. You can merge as many files as your device memory allows — there are no daily limits."
+   },
+   {
+    "q": "Will the merged PDF have bookmarks?",
+    "a": "Yes, by default. One bookmark is added for each file, named after it, so readers can jump between the original documents. Untick “Add a bookmark for each file” if you do not want them."
+   },
+   {
+    "q": "How do I merge files for double-sided printing?",
+    "a": "Tick “Start each file on an odd page”. A blank page is added after any document with an odd number of pages, so the next one always starts on the front of a new sheet."
    }
   ],
   "related": [
@@ -54,7 +62,7 @@
   "lead": "Split a PDF by custom page ranges, every N pages or into single pages. Download as separate files in one ZIP. Free, fast and private.",
   "desc": "Split a PDF by custom page ranges, every N pages or into single pages",
   "k": "separate divide cut pdf pages burst",
-  "about": "<p>Split a large PDF into smaller documents: by custom ranges (e.g. 1-5, 6-10), into fixed chunks of N pages, or into one file per page. All parts download together in a single ZIP. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Split a large PDF into smaller documents: by custom ranges (e.g. 1-5, 6-10), into fixed chunks of N pages, or into one file per page. All parts download together in a single ZIP.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -64,6 +72,18 @@
    {
     "q": "How do I split every page into its own PDF?",
     "a": "Choose “Every page” and click Split PDF. You get one PDF per page inside a ZIP file."
+   },
+   {
+    "q": "How do I write the page ranges?",
+    "a": "Separate ranges with commas: 1-3, 4-6, 7- creates three files, and “7-” means page 7 to the end. Tick “Merge all ranges into one PDF” to get a single file instead."
+   },
+   {
+    "q": "Can I split a PDF by file size?",
+    "a": "Yes. Choose “By file size” and enter a maximum in MB. Pages are grouped in order until the next one would go over the limit. A single page that is larger than the limit still gets its own file."
+   },
+   {
+    "q": "How are the split files named and downloaded?",
+    "a": "Each part is named after the original plus its pages, such as report-pages-1-3.pdf. You can download parts one by one or all together as a ZIP."
    }
   ],
   "related": [
@@ -90,13 +110,26 @@
   "lead": "Delete unwanted pages from a PDF by clicking page thumbnails or typing ranges. Free, no signup, works on phone and desktop.",
   "desc": "Delete unwanted pages from a PDF by clicking page thumbnails or typing ranges",
   "k": "delete pages pdf erase drop",
-  "about": "<p>See every page as a thumbnail, tap the pages you do not want and download a new PDF without them. You can also type ranges like 2,5-8 for long documents. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>See every page as a thumbnail, tap the pages you do not want and download a new PDF without them. You can also type ranges like 2,5-8 for long documents.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Remove PDF Pages” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "How do I delete many pages at once?",
+    "a": "Type a range such as 2,5-8 and click Select. The Odd and Even buttons mark every other page, which helps to clear blank backs from a scan."
+   },
+   {
+    "q": "Can I get a deleted page back?",
+    "a": "Your original file is never changed, so you can always start again from it. Before you click Remove, tap a marked page again to keep it."
+   },
+   {
+    "q": "Will the PDF get smaller?",
+    "a": "Usually, especially if the removed pages had photos or scans. To shrink it further, run the result through Compress PDF."
+   }
+  ],
   "related": [
    "merge-pdf",
    "split-pdf",
@@ -121,7 +154,7 @@
   "lead": "Select pages visually and extract them into a new PDF or separate files. Free online PDF page extractor with no limits.",
   "desc": "Select pages visually and extract them into a new PDF or separate files",
   "k": "select save pages pdf pull out",
-  "about": "<p>Pick exactly the pages you need — with thumbnails or ranges — and save them as one new PDF, or as one file per page. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Pick exactly the pages you need — with thumbnails or ranges — and save them as one new PDF, or as one file per page.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -153,13 +186,26 @@
   "lead": "Drag and drop PDF pages to reorder them, rotate or delete pages, insert blank pages and add more PDFs. Free visual PDF organizer.",
   "desc": "Drag and drop PDF pages to reorder them, rotate or delete pages, insert blank pages and add more PDFs",
   "k": "reorder rearrange sort move pages pdf",
-  "about": "<p>A visual page editor for PDFs: drag pages to reorder, rotate individual pages, delete pages, insert blank pages and append more files — then save one tidy PDF. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>A visual page editor for PDFs: drag pages to reorder, rotate individual pages, delete pages, insert blank pages and append more files — then save one tidy PDF.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Organize PDF” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Can I combine pages from several PDFs?",
+    "a": "Yes. Click “Add PDF” to bring in more files, then drag pages from any of them into the order you want."
+   },
+   {
+    "q": "How do I add a blank page?",
+    "a": "Use the “Insert blank page after” button on any page. The blank page takes the size of the page before it. “Blank page at end” adds one at the end."
+   },
+   {
+    "q": "My scan is back to front. What is the quickest fix?",
+    "a": "Click Reverse to flip the order of all pages in one go, then drag any page that is still out of place."
+   }
+  ],
   "related": [
    "merge-pdf",
    "split-pdf",
@@ -184,13 +230,26 @@
   "lead": "Rotate PDF pages 90°, 180° or 270°. Rotate every page at once or only the pages you choose, then save permanently. Free and private.",
   "desc": "Rotate PDF pages 90°, 180° or 270°",
   "k": "turn flip orientation landscape portrait pdf",
-  "about": "<p>Fix sideways or upside-down scans in seconds. Rotate the whole document or click individual pages to rotate them separately; the rotation is saved permanently. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Fix sideways or upside-down scans in seconds. Rotate the whole document or click individual pages to rotate them separately; the rotation is saved permanently.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Rotate PDF” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Can I rotate just one page?",
+    "a": "Yes. Tap a page to turn it 90° clockwise, or use the arrows on it to turn it either way. “Rotate all” turns the whole document."
+   },
+   {
+    "q": "How do I make all landscape pages portrait?",
+    "a": "Click “Landscape → portrait”. Only the wide pages are turned, and pages that are already portrait stay as they are."
+   },
+   {
+    "q": "Will the pages stay rotated in other apps?",
+    "a": "Yes. The rotation is saved in the file, unlike the rotate button in many PDF viewers, which only changes your view."
+   }
+  ],
   "related": [
    "merge-pdf",
    "split-pdf",
@@ -215,7 +274,7 @@
   "lead": "Reverse the page order of any PDF with one click — perfect for scans fed back-to-front. Free, instant and private.",
   "desc": "Reverse the page order of any PDF with one click",
   "k": "backwards invert order pages pdf",
-  "about": "<p>Scanned your document in the wrong order? Reverse all pages, or only a page range, with a single click. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Scanned your document in the wrong order? Reverse all pages, or only a page range, with a single click.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -249,7 +308,7 @@
   "lead": "Print-saving tool that places 2, 4, 6, 9 or 16 PDF pages on one sheet (A4 or Letter, portrait or landscape). Free and private.",
   "desc": "Print-saving tool that places 2, 4, 6, 9 or 16 PDF pages on one sheet (A4 or Letter, portrait or landscape)",
   "k": "multiple pages per sheet handout print booklet imposition",
-  "about": "<p>Save paper by putting several pages on each sheet. Choose the layout, paper size, orientation, margins and borders, then print or share the compact PDF. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Save paper by putting several pages on each sheet. Choose the layout, paper size, orientation, margins and borders, then print or share the compact PDF.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -280,7 +339,7 @@
   "lead": "Interleave pages from two PDFs (odd and even scans) into one correctly ordered document. Optional reverse for back-side scans.",
   "desc": "Interleave pages from two PDFs (odd and even scans) into one correctly ordered document",
   "k": "interleave odd even duplex collate mix pdf",
-  "about": "<p>Scanned front sides and back sides separately? Mix the two PDFs page-by-page (1A, 1B, 2A, 2B…) and optionally reverse the second file so duplex scans come out in order. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Scanned front sides and back sides separately? Mix the two PDFs page-by-page (1A, 1B, 2A, 2B…) and optionally reverse the second file so duplex scans come out in order.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -311,7 +370,7 @@
   "lead": "Change PDF page size to A4, Letter, Legal, A3, A5 or a custom size. Content is scaled to fit and centered. Free and private.",
   "desc": "Change PDF page size to A4, Letter, Legal, A3, A5 or a custom size",
   "k": "page size a4 letter scale fit pdf",
-  "about": "<p>Make every page the same paper size for printing or submissions. Content is scaled proportionally and centered, with optional margins. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Make every page the same paper size for printing or submissions. Content is scaled proportionally and centered, with optional margins.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -343,7 +402,7 @@
   "lead": "Reduce PDF file size while keeping text sharp. Three compression levels, batch support, before/after size report. Free and private.",
   "desc": "Reduce PDF file size while keeping text sharp",
   "k": "reduce shrink smaller size optimize pdf",
-  "about": "<p>Shrink PDFs for email and upload forms. “Recommended” recompresses only the images so your text stays crisp and searchable; “Extreme” converts pages to optimized images for the smallest possible file. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Shrink PDFs for email and upload forms. “Recommended” recompresses only the images so your text stays crisp and searchable; “Extreme” converts pages to optimized images for the smallest possible file.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -357,6 +416,14 @@
    {
     "q": "Can I compress several PDFs at once?",
     "a": "Yes. Drop multiple files and they are compressed in one go; download them individually or as a ZIP."
+   },
+   {
+    "q": "Which compression level should I choose?",
+    "a": "Start with Recommended: it keeps text sharp and only recompresses images. Strong shrinks images further. Basic is lossless. Extreme turns every page into a 96 DPI image, which is smallest but means text can no longer be selected or searched."
+   },
+   {
+    "q": "Why did my PDF barely get smaller?",
+    "a": "Most savings come from large photos and scans. A PDF that is mainly text, or whose images are already compressed, has little left to remove. If the result would be bigger than the original, you get the original back."
    }
   ],
   "related": [
@@ -383,7 +450,7 @@
   "lead": "Convert a color PDF to grayscale or black & white to save printer ink and reduce size. Free online tool, no upload.",
   "desc": "Convert a color PDF to grayscale or black & white to save printer ink and reduce size",
   "k": "black white monochrome gray pdf print",
-  "about": "<p>Turn colorful PDFs into grayscale or high-contrast black &amp; white — ideal for printing and archiving. Choose the output quality to balance clarity and size. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Turn colorful PDFs into grayscale or high-contrast black &amp; white — ideal for printing and archiving. Choose the output quality to balance clarity and size.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -414,7 +481,7 @@
   "lead": "Fix damaged, corrupted or unreadable PDF files by rebuilding their internal structure. Free PDF repair tool that runs in your browser.",
   "desc": "Fix damaged, corrupted or unreadable PDF files by rebuilding their internal structure",
   "k": "fix broken corrupt damaged recover pdf",
-  "about": "<p>Rebuilds broken cross-reference tables and object streams using the proven qPDF engine. If the structure cannot be recovered, it falls back to re-rendering every readable page. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Rebuilds broken cross-reference tables and object streams using the proven qPDF engine. If the structure cannot be recovered, it falls back to re-rendering every readable page.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -446,7 +513,7 @@
   "lead": "Turn scanned PDFs into searchable, selectable text with OCR. Supports 15+ languages. Free, private, runs in your browser.",
   "desc": "Turn scanned PDFs into searchable, selectable text with OCR",
   "k": "searchable scanned text recognition pdf",
-  "about": "<p>Optical character recognition adds an invisible text layer to scanned pages so you can search, select and copy text — while the page keeps its original look. You can also export the recognized text. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Optical character recognition adds an invisible text layer to scanned pages so you can search, select and copy text — while the page keeps its original look. You can also export the recognized text.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -456,6 +523,18 @@
    {
     "q": "Which languages are supported?",
     "a": "English is built in. Spanish, French, German, Portuguese, Italian, Hindi, Arabic, Russian, Chinese, Japanese and more download automatically when selected."
+   },
+   {
+    "q": "Does the page look different after OCR?",
+    "a": "No. An invisible text layer is added on top of the scan, so the page looks the same but you can search, select and copy the text."
+   },
+   {
+    "q": "How do I get more accurate results?",
+    "a": "Pick the correct document language, add a second one for mixed documents, and set Accuracy to Best. Straight, high-contrast scans work far better than dark or tilted photos, and handwriting is rarely recognized well."
+   },
+   {
+    "q": "Can I get just the text?",
+    "a": "Yes. Tick “Also download recognized text” and you get a .txt file along with the searchable PDF."
    }
   ],
   "related": [
@@ -482,7 +561,7 @@
   "lead": "Flatten fillable PDF forms and annotations so they cannot be edited. Keep the filled values visible everywhere. Free and private.",
   "desc": "Flatten fillable PDF forms and annotations so they cannot be edited",
   "k": "form fields lock annotations pdf",
-  "about": "<p>Locks the filled-in values of form fields into the page so they display identically in every viewer and cannot be changed. Optionally flatten everything (comments, stamps, signatures) into an image-based PDF. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Locks the filled-in values of form fields into the page so they display identically in every viewer and cannot be changed. Optionally flatten everything (comments, stamps, signatures) into an image-based PDF.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -513,7 +592,7 @@
   "lead": "Compare two PDF documents side by side: highlight changed text and visual differences page by page. Free, private PDF diff tool.",
   "desc": "Compare two PDF documents side by side",
   "k": "diff difference versions changes pdf",
-  "about": "<p>Spot every change between two versions of a document. The text view highlights added and removed words; the visual view overlays pages and marks changed pixels in red. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Spot every change between two versions of a document. The text view highlights added and removed words; the visual view overlays pages and marks changed pixels in red.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -545,13 +624,26 @@
   "lead": "Convert JPG, PNG, WebP, GIF, BMP and HEIC images to PDF. Set page size, orientation and margins; one PDF or one per image.",
   "desc": "Convert JPG, PNG, WebP, GIF, BMP and HEIC images to PDF",
   "k": "image to pdf photo picture jpeg convert",
-  "about": "<p>Combine photos and scans into a PDF in seconds. Drag images into order, pick A4, Letter or “fit to image”, set margins and download one combined PDF or separate files. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Combine photos and scans into a PDF in seconds. Drag images into order, pick A4, Letter or “fit to image”, set margins and download one combined PDF or separate files.</p>",
   "steps": [
    "Click “Select files” or drag & drop your JPG files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “JPG to PDF” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "How do I put several photos in one PDF?",
+    "a": "Add all the photos, drag them into the right order and keep Output on “One PDF”. Choose “One PDF per image” if you want separate files."
+   },
+   {
+    "q": "Which page size should I pick?",
+    "a": "Use A4 or US Letter for anything that will be printed or uploaded to a form. “Same as image” makes each page exactly the size of the photo, which suits screen viewing."
+   },
+   {
+    "q": "Does converting reduce the photo quality?",
+    "a": "Normal JPG files are placed in the PDF without being compressed again. Photos with a rotation flag, which is common on phones, and formats such as HEIC or WebP are re-encoded first."
+   }
+  ],
   "related": [
    "png-to-pdf",
    "word-to-pdf",
@@ -576,7 +668,7 @@
   "lead": "Convert PNG images to a PDF document without quality loss. Batch convert, reorder and choose page size. Free and private.",
   "desc": "Convert PNG images to a PDF document without quality loss",
   "k": "screenshot image to pdf convert",
-  "about": "<p>Turn screenshots and PNG graphics into a crisp PDF — PNGs are embedded losslessly. Reorder files, choose a page size and merge them into one PDF. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Turn screenshots and PNG graphics into a crisp PDF — PNGs are embedded losslessly. Reorder files, choose a page size and merge them into one PDF.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PNG files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -608,13 +700,26 @@
   "lead": "Convert Word documents (DOCX) to PDF online with headings, lists, tables and images preserved. Free, no signup, no upload.",
   "desc": "Convert Word documents (DOCX) to PDF online with headings, lists, tables and images preserved",
   "k": "docx doc microsoft word convert pdf",
-  "about": "<p>Converts .docx files to PDF directly in your browser, keeping headings, bold/italic text, lists, tables and embedded images. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Converts .docx files to PDF directly in your browser, keeping headings, bold/italic text, lists, tables and embedded images.</p>",
   "steps": [
    "Click “Select files” or drag & drop your Word files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Word to PDF” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Can I select or search text in the finished PDF?",
+    "a": "No. Pages are drawn as images, so the text cannot be selected. If you need selectable text, use “Save as PDF” in Word or Google Docs, or run OCR PDF on the result."
+   },
+   {
+    "q": "Can I convert an old .doc file?",
+    "a": "Not directly. Open it in Word, Google Docs or LibreOffice, save it as .docx and convert that file."
+   },
+   {
+    "q": "Will my layout stay the same?",
+    "a": "Headings, bold and italic text, lists, tables and pictures are kept. Page breaks and fonts can shift, and complex layouts such as text boxes or multiple columns may look different, so check the PDF before you send it."
+   }
+  ],
   "related": [
    "jpg-to-pdf",
    "png-to-pdf",
@@ -639,13 +744,26 @@
   "lead": "Convert Excel spreadsheets (XLSX, XLS, CSV, ODS) to clean, printable PDF tables. Choose sheets and orientation. Free and private.",
   "desc": "Convert Excel spreadsheets (XLSX, XLS, CSV, ODS) to clean, printable PDF tables",
   "k": "xlsx xls csv spreadsheet sheet convert pdf",
-  "about": "<p>Turns every sheet of a workbook into a neatly formatted PDF table with gridlines and headers. Landscape mode keeps wide tables readable. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Turns every sheet of a workbook into a neatly formatted PDF table with gridlines and headers. Landscape mode keeps wide tables readable.</p>",
   "steps": [
    "Click “Select files” or drag & drop your Excel files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Excel to PDF” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Which spreadsheet formats work?",
+    "a": "XLSX, XLS, XLSM, ODS and CSV. You can convert all sheets or only the first one."
+   },
+   {
+    "q": "How do I fit a wide table on the page?",
+    "a": "Keep Landscape and “Shrink wide tables to fit page width” switched on. For very wide sheets, choose A3 so the text stays readable."
+   },
+   {
+    "q": "Are charts and cell colors included?",
+    "a": "No. The PDF contains the cell values as clean tables, without charts, pictures or cell colors. Use Excel’s own PDF export if you need those."
+   }
+  ],
   "related": [
    "jpg-to-pdf",
    "png-to-pdf",
@@ -670,7 +788,7 @@
   "lead": "Convert PowerPoint presentations (PPTX) to PDF with slide text, images and backgrounds. Free online converter, no upload.",
   "desc": "Convert PowerPoint presentations (PPTX) to PDF with slide text, images and backgrounds",
   "k": "pptx ppt slides presentation convert pdf",
-  "about": "<p>Renders each slide of a .pptx file — text boxes, pictures, shapes and background colors — into a PDF page. Best for text and image slides. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Renders each slide of a .pptx file — text boxes, pictures, shapes and background colors — into a PDF page. Best for text and image slides.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PowerPoint files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -701,7 +819,7 @@
   "lead": "Paste HTML code or upload an .html file and convert it to a PDF with styles. Choose page size and margins. Free and private.",
   "desc": "Paste HTML code or upload an .html file and convert it to a PDF with styles",
   "k": "web page html code convert pdf",
-  "about": "<p>Paste HTML (with inline or embedded CSS) or open an .html file, preview the result and save it as a PDF. Scripts are removed for safety. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Paste HTML (with inline or embedded CSS) or open an .html file, preview the result and save it as a PDF. Scripts are removed for safety.</p>",
   "steps": [
    "Paste your HTML code or open an .html file.",
    "Check the live preview and choose page size and margins.",
@@ -732,7 +850,7 @@
   "lead": "Convert plain text or .txt files to PDF with your choice of font, size, margins and page size. Free, instant and private.",
   "desc": "Convert plain text or .txt files to PDF with your choice of font, size, margins and page size",
   "k": "txt notepad plain text convert pdf",
-  "about": "<p>Type, paste or open a .txt file and convert it to a clean, searchable PDF. Long lines wrap automatically and pages are added as needed. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Type, paste or open a .txt file and convert it to a clean, searchable PDF. Long lines wrap automatically and pages are added as needed.</p>",
   "steps": [
    "Type or paste your text, or open a .txt file.",
    "Choose font, size, page size and margins.",
@@ -763,7 +881,7 @@
   "lead": "Convert Markdown (.md) to a beautifully styled PDF with headings, tables, code blocks and lists. Live preview. Free and private.",
   "desc": "Convert Markdown (.md) to a beautifully styled PDF with headings, tables, code blocks and lists",
   "k": "md readme markdown convert pdf",
-  "about": "<p>Write or paste Markdown, see a live preview and export a nicely typeset PDF — great for README files, notes and documentation. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Write or paste Markdown, see a live preview and export a nicely typeset PDF — great for README files, notes and documentation.</p>",
   "steps": [
    "Write or paste Markdown, or open a .md file.",
    "Check the live preview on the right.",
@@ -794,7 +912,7 @@
   "lead": "Use your phone camera to scan documents into a PDF. Auto-enhance, black & white filter, rotate and reorder. Free, no app needed.",
   "desc": "Use your phone camera to scan documents into a PDF",
   "k": "camera phone document scanner photo pdf",
-  "about": "<p>Snap pages with your phone camera (or upload photos), enhance them with document filters, reorder and save as one PDF — no app installation needed. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Snap pages with your phone camera (or upload photos), enhance them with document filters, reorder and save as one PDF — no app installation needed.</p>",
   "steps": [
    "Tap “Scan with camera” to take a photo of each page, or upload existing photos.",
    "Apply the Document or B&W filter, rotate and drag pages into order.",
@@ -826,13 +944,26 @@
   "lead": "Convert PDF pages to high-quality JPG images. Choose resolution up to 300 DPI and page ranges; download all as ZIP. Free.",
   "desc": "Convert PDF pages to high-quality JPG images",
   "k": "pdf to image jpeg picture convert",
-  "about": "<p>Render every page (or selected pages) of a PDF as sharp JPG images at the resolution you choose. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Render every page (or selected pages) of a PDF as sharp JPG images at the resolution you choose.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “PDF to JPG” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "What resolution should I use?",
+    "a": "72 DPI is enough for a quick preview, 150 DPI suits screens and email, and 300 DPI is best for printing. Higher settings make larger files and take longer."
+   },
+   {
+    "q": "How do I save just the pictures inside a PDF?",
+    "a": "Use Extract Images from PDF. This tool turns whole pages into JPGs, including the text and margins."
+   },
+   {
+    "q": "Should I choose JPG or PNG?",
+    "a": "JPG is smaller and good for photos and scans. For sharp text, diagrams or a transparent background, use PDF to PNG instead."
+   }
+  ],
   "related": [
    "pdf-to-png",
    "pdf-to-word",
@@ -857,7 +988,7 @@
   "lead": "Convert PDF pages to lossless PNG images with optional transparent background. Choose DPI and pages. Free and private.",
   "desc": "Convert PDF pages to lossless PNG images with optional transparent background",
   "k": "pdf to image png convert transparent",
-  "about": "<p>Export PDF pages as crisp, lossless PNG files — ideal for slides, diagrams and documentation. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Export PDF pages as crisp, lossless PNG files — ideal for slides, diagrams and documentation.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -889,13 +1020,26 @@
   "lead": "Convert PDF to an editable Word document (DOCX). Keeps paragraphs, headings and bold text, or an exact-look image mode. Free.",
   "desc": "Convert PDF to an editable Word document (DOCX)",
   "k": "pdf to docx doc editable convert word",
-  "about": "<p>Extracts the text of your PDF into an editable .docx file with paragraphs, headings and font sizes. Choose “Exact layout” to place each page as an image instead. Scanned PDF? Run OCR PDF first. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Extracts the text of your PDF into an editable .docx file with paragraphs, headings and font sizes. Choose “Exact layout” to place each page as an image instead. Scanned PDF? Run OCR PDF first.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “PDF to Word” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Will the Word file look exactly like my PDF?",
+    "a": "Not in “Editable text” mode. It rebuilds paragraphs, headings, bold, italic and font sizes, but pictures, columns and tables are not recreated. “Exact layout” keeps the look by placing each page as an image, which cannot be edited as text."
+   },
+   {
+    "q": "Why does it say no text was found?",
+    "a": "The PDF is probably a scan, so its pages are pictures. Run OCR PDF on it first to add a text layer, then convert the new file to Word."
+   },
+   {
+    "q": "Can I convert only some pages?",
+    "a": "Yes. Type pages such as 1-3,5 in the Pages box. Leave it empty to convert the whole document."
+   }
+  ],
   "related": [
    "pdf-to-jpg",
    "pdf-to-png",
@@ -920,13 +1064,26 @@
   "lead": "Extract tables from PDF into an Excel spreadsheet (XLSX) or CSV. Columns are detected automatically. Free and private.",
   "desc": "Extract tables from PDF into an Excel spreadsheet (XLSX) or CSV",
   "k": "pdf to xlsx csv table spreadsheet convert",
-  "about": "<p>Detects rows and columns from the text positions in your PDF and writes them to an .xlsx workbook — one sheet per page, or everything in one sheet. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Detects rows and columns from the text positions in your PDF and writes them to an .xlsx workbook — one sheet per page, or everything in one sheet.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “PDF to Excel” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "How does it find the columns?",
+    "a": "It looks at where each piece of text sits on the page and groups text that lines up. Clean tables with clear gaps between columns convert best. Merged cells and wrapped text may need tidying afterwards."
+   },
+   {
+    "q": "Will numbers work in formulas?",
+    "a": "Yes, if “Convert numbers” is ticked. Values like 1,234.50, $99 or (250) become real numbers. Codes that start with zero, such as 00123, stay as text so the zeros are not lost."
+   },
+   {
+    "q": "Can I convert a scanned table?",
+    "a": "Not directly, because a scan has no text to read. Run OCR PDF first, then convert the result and check the figures carefully."
+   }
+  ],
   "related": [
    "pdf-to-jpg",
    "pdf-to-png",
@@ -951,7 +1108,7 @@
   "lead": "Turn every PDF page into a PowerPoint slide (PPTX) in high quality. Present or edit around your pages. Free and private.",
   "desc": "Turn every PDF page into a PowerPoint slide (PPTX) in high quality",
   "k": "pdf to pptx ppt slides presentation convert",
-  "about": "<p>Each page becomes a full-quality slide in a .pptx presentation that opens in PowerPoint, Google Slides and Keynote. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Each page becomes a full-quality slide in a .pptx presentation that opens in PowerPoint, Google Slides and Keynote.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -982,7 +1139,7 @@
   "lead": "Extract all text from a PDF to copy or download as TXT. Keep layout or plain paragraphs. Free, instant, private.",
   "desc": "Extract all text from a PDF to copy or download as TXT",
   "k": "extract copy text txt from pdf",
-  "about": "<p>Pulls the text out of any text-based PDF so you can copy it, search it or save it as a .txt file. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Pulls the text out of any text-based PDF so you can copy it, search it or save it as a .txt file.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -1013,7 +1170,7 @@
   "lead": "Extract every embedded image from a PDF in original resolution and download them as PNG files in a ZIP. Free and private.",
   "desc": "Extract every embedded image from a PDF in original resolution and download them as PNG files in a ZIP",
   "k": "save pictures photos from pdf extract",
-  "about": "<p>Finds all pictures embedded in the PDF and saves them at their original resolution — no screenshots needed. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Finds all pictures embedded in the PDF and saves them at their original resolution — no screenshots needed.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -1045,13 +1202,26 @@
   "lead": "Free online PDF editor: add text, images, rectangles, highlights, white-out and freehand drawings to any page. No signup.",
   "desc": "Free online PDF editor",
   "k": "annotate write add text pdf editor modify",
-  "about": "<p>Click on any page to add text, images, shapes, highlights, white-out boxes or freehand drawings. Move and resize everything, then save a new PDF. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Click on any page to add text, images, shapes, highlights, white-out boxes or freehand drawings. Move and resize everything, then save a new PDF.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Edit PDF” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Can I change text that is already in the PDF?",
+    "a": "Not directly. Cover the old text with White-out, then add new text on top. You can also add images, boxes, highlights and freehand drawings."
+   },
+   {
+    "q": "Is White-out safe for hiding private information?",
+    "a": "No. It only covers the content, and the text underneath can still be copied. Use Redact PDF, which removes the hidden content for good."
+   },
+   {
+    "q": "Can I add text in Hindi, Arabic or other scripts?",
+    "a": "Yes. Text the standard PDF font cannot show is placed as an image, so it looks right but cannot be selected in the finished PDF."
+   }
+  ],
   "related": [
    "sign-pdf",
    "watermark-pdf",
@@ -1077,13 +1247,26 @@
   "lead": "Draw, type or upload your signature and place it on any PDF page. Add initials and date. Free e-signature, no account needed.",
   "desc": "Draw, type or upload your signature and place it on any PDF page",
   "k": "esign signature electronic sign fill pdf",
-  "about": "<p>Create your signature by drawing, typing or uploading an image, then place, resize and repeat it on any page along with initials and the date. Your signature is saved only on your device. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Create your signature by drawing, typing or uploading an image, then place, resize and repeat it on any page along with initials and the date. Your signature is saved only on your device.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Sign PDF” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Is this a legally binding signature?",
+    "a": "The tool adds a visible signature, which many everyday documents accept. It is not a certificate-based digital signature, so check the rules first for contracts, government forms or anything that needs a verified signature."
+   },
+   {
+    "q": "Can I use a photo of my real signature?",
+    "a": "Yes. Sign on white paper, take a photo and upload it. The white background is removed automatically."
+   },
+   {
+    "q": "Where is my signature saved?",
+    "a": "Only in this browser on your device, so you can reuse it next time. On a shared computer, remove the saved signature when you finish."
+   }
+  ],
   "related": [
    "edit-pdf",
    "watermark-pdf",
@@ -1108,7 +1291,7 @@
   "lead": "Stamp a text or image watermark on PDF pages. Control position, tiling, rotation, opacity, size and pages. Free and private.",
   "desc": "Stamp a text or image watermark on PDF pages",
   "k": "stamp logo confidential draft pdf",
-  "about": "<p>Protect documents with “CONFIDENTIAL”, “DRAFT” or your logo. Place the watermark centered, in a corner or tiled across the page with your chosen opacity and angle. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Protect documents with “CONFIDENTIAL”, “DRAFT” or your logo. Place the watermark centered, in a corner or tiled across the page with your chosen opacity and angle.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -1139,13 +1322,26 @@
   "lead": "Insert page numbers into a PDF: choose position, format (1, Page 1 of N), start number, font size and pages. Free and private.",
   "desc": "Insert page numbers into a PDF",
   "k": "numbering pagination page numbers pdf",
-  "about": "<p>Number your pages in six positions and multiple formats such as “1”, “Page 1”, “Page 1 of 10” or “1/10”. Skip the cover page or start from any number. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Number your pages in six positions and multiple formats such as “1”, “Page 1”, “Page 1 of 10” or “1/10”. Skip the cover page or start from any number.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Add Page Numbers” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "How do I leave the cover page without a number?",
+    "a": "Tick “Skip the first page (cover)”. Numbering then begins on page 2 of the file, starting from the number you set."
+   },
+   {
+    "q": "Can I number only part of the document?",
+    "a": "Yes. Enter the pages in “Pages to number”, for example 5-20, and choose which number to start from."
+   },
+   {
+    "q": "Which position is best for a printed book?",
+    "a": "Choose “Bottom outside (book)”. Numbers go on the right of odd pages and the left of even pages, so they sit on the outer edge when bound."
+   }
+  ],
   "related": [
    "edit-pdf",
    "sign-pdf",
@@ -1170,7 +1366,7 @@
   "lead": "Add custom header and footer text to every PDF page with variables for page number, total pages, date and file name.",
   "desc": "Add custom header and footer text to every PDF page with variables for page number, total pages, date and file name",
   "k": "header footer bates text top bottom pdf",
-  "about": "<p>Add a title, company name, date or Bates-style numbering to the top and bottom of every page using variables like {page}, {total}, {date} and {file}. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Add a title, company name, date or Bates-style numbering to the top and bottom of every page using variables like {page}, {total}, {date} and {file}.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -1201,7 +1397,7 @@
   "lead": "Visually crop PDF pages or trim margins. Apply the crop to all pages or only the current page. Free, precise and private.",
   "desc": "Visually crop PDF pages or trim margins",
   "k": "trim margins cut area pdf",
-  "about": "<p>Drag a crop box on the page preview to trim white margins or cut out a region. Apply it to every page or just one. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Drag a crop box on the page preview to trim white margins or cut out a region. Apply it to every page or just one.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -1232,7 +1428,7 @@
   "lead": "Permanently remove sensitive text and images from PDFs. Draw boxes or search & redact words. Real redaction, not just a cover.",
   "desc": "Permanently remove sensitive text and images from PDFs",
   "k": "black out hide censor sensitive pdf",
-  "about": "<p>Draw redaction boxes or search for words, emails and numbers to redact automatically. Redacted pages are re-rendered so the hidden content is truly removed, not just covered. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Draw redaction boxes or search for words, emails and numbers to redact automatically. Redacted pages are re-rendered so the hidden content is truly removed, not just covered.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -1263,7 +1459,7 @@
   "lead": "View, edit or remove PDF metadata: title, author, subject, keywords, creator, producer and dates. Free and private.",
   "desc": "View, edit or remove PDF metadata",
   "k": "properties title author info remove metadata pdf",
-  "about": "<p>Change the document properties that appear in viewers and search engines, or strip all metadata for privacy before sharing. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Change the document properties that appear in viewers and search engines, or strip all metadata for privacy before sharing.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -1295,13 +1491,26 @@
   "lead": "Encrypt a PDF with a password using strong AES-256. Optionally restrict printing, copying and editing. Free and private.",
   "desc": "Encrypt a PDF with a password using strong AES-256",
   "k": "password encrypt secure lock pdf",
-  "about": "<p>Add an open password with AES-256 encryption and choose permissions such as printing, copying and editing. Encryption runs locally with the qPDF engine. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Add an open password with AES-256 encryption and choose permissions such as printing, copying and editing. Encryption runs locally with the qPDF engine.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Protect PDF” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "What happens if I forget the password?",
+    "a": "It cannot be recovered. The file uses AES-256 encryption and we never receive your password, so keep an unprotected copy somewhere safe."
+   },
+   {
+    "q": "What is the difference between the two passwords?",
+    "a": "The first is needed to open the PDF. The optional permissions password is needed to change the printing, copying and editing rules later. If you leave it empty, a random one is used."
+   },
+   {
+    "q": "Do the printing and copying limits really stop people?",
+    "a": "They depend on the PDF reader respecting them, and some do not. Only the open password truly keeps people out."
+   }
+  ],
   "related": [
    "unlock-pdf",
    "merge-pdf",
@@ -1326,13 +1535,26 @@
   "lead": "Remove the password and restrictions from a PDF you have the right to open. Free, instant and processed on your device.",
   "desc": "Remove the password and restrictions from a PDF you have the right to open",
   "k": "remove password decrypt unprotect pdf",
-  "about": "<p>Enter the password once and save an unlocked copy, or remove printing/copying restrictions from owner-protected PDFs. Only use it on documents you are authorized to open. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Enter the password once and save an unlocked copy, or remove printing/copying restrictions from owner-protected PDFs. Only use it on documents you are authorized to open.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Unlock PDF” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Can it open a PDF if I do not know the password?",
+    "a": "No. If the file asks for a password when you open it, you need to enter that password. This tool does not guess or crack passwords."
+   },
+   {
+    "q": "My PDF opens but will not print or copy. Can I fix that?",
+    "a": "Yes. Leave the password box empty and click Unlock PDF. Files that open normally but restrict printing, copying or editing can be saved without those limits, if you have the right to do so."
+   },
+   {
+    "q": "Does unlocking change the content?",
+    "a": "No. Only the encryption is removed. Text, images and quality stay the same, and your original file is not touched."
+   }
+  ],
   "related": [
    "protect-pdf",
    "merge-pdf",
@@ -1358,7 +1580,7 @@
   "lead": "Reduce image file size up to 90% with a quality slider, max-width option and batch support. JPG, PNG and WebP. Free and private.",
   "desc": "Reduce image file size up to 90% with a quality slider, max-width option and batch support",
   "k": "reduce size optimize shrink jpg png webp photo kb",
-  "about": "<p>Shrink photos for websites, email and forms. Set the quality, cap the width and pick the output format; see the saved percentage for every image. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Shrink photos for websites, email and forms. Set the quality, cap the width and pick the output format; see the saved percentage for every image.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -1707,13 +1929,30 @@
   "lead": "Resize images by pixels, percentage or social-media presets. Keep aspect ratio, batch resize and download as ZIP. Free.",
   "desc": "Resize images by pixels, percentage or social-media presets",
   "k": "dimensions pixels scale photo resize instagram",
-  "about": "<p>Resize one or many images to exact pixel dimensions, a percentage, or presets for Instagram, YouTube, Facebook and passport photos. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Resize one or many images to exact pixel dimensions, a percentage, or presets for Instagram, YouTube, Facebook and passport photos.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Resize Image” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "How do I resize without stretching the picture?",
+    "a": "Enter only the width or the height and keep “Keep aspect ratio” ticked. If you need an exact shape, use “Crop to fill” or “Fit inside” instead of Stretch."
+   },
+   {
+    "q": "Which sizes are built in?",
+    "a": "Presets cover Instagram, Facebook, LinkedIn, X, YouTube and Pinterest, plus passport photos (600×600 and 413×531 px), Full HD, 4K and app icons."
+   },
+   {
+    "q": "Can I make a small image bigger?",
+    "a": "Yes, up to 400% in Percent mode. Enlarging cannot add real detail, so the image will look softer the further you go."
+   },
+   {
+    "q": "What if my form asks for a size in KB?",
+    "a": "Use Compress Image to KB, which aims for a file size. This tool sets the dimensions in pixels."
+   }
+  ],
   "related": [
    "compress-image-to-kb",
    "exam-photo-signature-resizer",
@@ -1738,13 +1977,26 @@
   "lead": "Crop photos with free selection or fixed ratios (1:1, 4:5, 16:9, 3:2). Precise pixel inputs. Free and private.",
   "desc": "Crop photos with free selection or fixed ratios (1:1, 4:5, 16:9, 3:2)",
   "k": "cut trim photo square aspect ratio",
-  "about": "<p>Drag to select the area you want or lock an aspect ratio for social posts and thumbnails, then download the cropped image. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Drag to select the area you want or lock an aspect ratio for social posts and thumbnails, then download the cropped image.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Crop Image” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Can I crop to an exact size in pixels?",
+    "a": "Yes. Type the width, height and position in the boxes under the picture, or drag the corners and watch the numbers change."
+   },
+   {
+    "q": "Which ratio should I use for social media?",
+    "a": "Use 1:1 for square posts, 4:5 for tall feed posts, 9:16 for stories and reels, and 16:9 for YouTube thumbnails."
+   },
+   {
+    "q": "Can I crop a picture into a circle?",
+    "a": "Yes. Set Shape to Circle. The file is saved as a PNG with transparent corners, ready for a profile picture or logo."
+   }
+  ],
   "related": [
    "image-compressor",
    "resize-image",
@@ -1769,7 +2021,7 @@
   "lead": "See hidden photo metadata (camera, GPS location, date) and remove it before sharing. Batch support. Free and private.",
   "desc": "See hidden photo metadata (camera, GPS location, date) and remove it before sharing",
   "k": "metadata gps location privacy photo strip",
-  "about": "<p>Photos can reveal where and when they were taken. View EXIF data including GPS coordinates and save clean copies with all metadata removed. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Photos can reveal where and when they were taken. View EXIF data including GPS coordinates and save clean copies with all metadata removed.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -1801,13 +2053,26 @@
   "lead": "Convert images between JPG, PNG, WebP, BMP, GIF (first frame), AVIF and ICO. Batch convert with quality control. Free.",
   "desc": "Convert images between JPG, PNG, WebP, BMP, GIF (first frame), AVIF and ICO",
   "k": "convert format jpg png webp bmp ico",
-  "about": "<p>One converter for every common format: drop any images, pick the target format and quality, and download them all at once. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>One converter for every common format: drop any images, pick the target format and quality, and download them all at once.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Image Converter” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Which formats can I convert between?",
+    "a": "You can open the image types your browser supports, such as JPG, PNG, WebP, GIF, SVG and BMP, plus iPhone HEIC. You can save as JPG, PNG, WebP, AVIF, BMP or ICO."
+   },
+   {
+    "q": "Why can I not save as AVIF?",
+    "a": "Only some browsers can create AVIF files. If yours cannot, the tool tells you. WebP is a good alternative that is nearly as small."
+   },
+   {
+    "q": "How do I make a favicon?",
+    "a": "Choose ICO and keep the 16, 32 and 48 px sizes. For a full set with Apple and Android icons, use the Favicon Generator."
+   }
+  ],
   "related": [
    "jpg-to-png",
    "png-to-jpg",
@@ -1832,13 +2097,26 @@
   "lead": "Convert JPG/JPEG images to lossless PNG in bulk. Fast, free and private — no upload, no watermark.",
   "desc": "Convert JPG/JPEG images to lossless PNG in bulk",
   "k": "jpeg to png convert",
-  "about": "<p>Convert JPEG photos into PNG files without any further quality loss. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Convert JPEG photos into PNG files without any further quality loss.</p>",
   "steps": [
    "Click “Select files” or drag & drop your JPG images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “JPG to PNG” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Will converting to PNG improve the quality?",
+    "a": "No. It stops further loss when you edit and save again, but detail already removed by JPG compression does not come back."
+   },
+   {
+    "q": "Why is the PNG so much bigger?",
+    "a": "PNG stores every pixel without loss, so photos often become several times larger. This is normal."
+   },
+   {
+    "q": "Does it make the background transparent?",
+    "a": "No, the picture stays the same. To remove a plain background, use Remove Background Color after or instead of converting."
+   }
+  ],
   "related": [
    "image-converter",
    "png-to-jpg",
@@ -1863,13 +2141,26 @@
   "lead": "Convert PNG to JPG with adjustable quality and a background color for transparent areas. Batch, free and private.",
   "desc": "Convert PNG to JPG with adjustable quality and a background color for transparent areas",
   "k": "png to jpeg convert",
-  "about": "<p>Turn heavy PNG files into compact JPGs. Transparent areas are filled with the background color you pick. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Turn heavy PNG files into compact JPGs. Transparent areas are filled with the background color you pick.</p>",
   "steps": [
    "Click “Select files” or drag & drop your PNG images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “PNG to JPG” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "What happens to a transparent background?",
+    "a": "JPG has no transparency, so see-through areas are filled with a color. White is the default and you can pick any other."
+   },
+   {
+    "q": "How much smaller will the file be?",
+    "a": "Photos saved as PNG often shrink a great deal. Simple graphics with flat colors may not, and can even look worse as JPG."
+   },
+   {
+    "q": "When should I keep PNG?",
+    "a": "Keep PNG for logos, screenshots with small text and anything transparent. JPG can leave faint marks around sharp edges."
+   }
+  ],
   "related": [
    "image-converter",
    "jpg-to-png",
@@ -1894,13 +2185,26 @@
   "lead": "Convert WebP images to JPG (or PNG) so they open everywhere. Batch convert, adjustable quality. Free and private.",
   "desc": "Convert WebP images to JPG (or PNG) so they open everywhere",
   "k": "webp to jpeg png convert",
-  "about": "<p>Downloaded a .webp image that will not open? Convert it to a universally supported JPG in one click. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Downloaded a .webp image that will not open? Convert it to a universally supported JPG in one click.</p>",
   "steps": [
    "Click “Select files” or drag & drop your WebP images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “WebP to JPG” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Should I convert to JPG or PNG?",
+    "a": "Choose JPG for photos. Choose PNG if the WebP has a transparent background, because JPG cannot store transparency and fills it with a color."
+   },
+   {
+    "q": "What happens to an animated WebP?",
+    "a": "You get a single still image. JPG and PNG files made here do not contain animation."
+   },
+   {
+    "q": "Why is the JPG bigger than the WebP?",
+    "a": "WebP compresses better than JPG, so growth is normal. Lower the Quality slider to around 80% for a smaller file with little visible change."
+   }
+  ],
   "related": [
    "image-converter",
    "jpg-to-png",
@@ -1926,13 +2230,26 @@
   "lead": "Convert iPhone HEIC/HEIF photos to JPG or PNG in bulk. Works on Windows, Android and any browser. Free and private.",
   "desc": "Convert iPhone HEIC/HEIF photos to JPG or PNG in bulk",
   "k": "heif iphone apple photo convert jpeg",
-  "about": "<p>iPhone photos are saved as HEIC, which many apps cannot open. Convert them to JPG or PNG in bulk — right in your browser. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>iPhone photos are saved as HEIC, which many apps cannot open. Convert them to JPG or PNG in bulk — right in your browser.</p>",
   "steps": [
    "Click “Select files” or drag & drop your HEIC images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “HEIC to JPG” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Why does my iPhone save photos as HEIC?",
+    "a": "HEIC keeps photos at a similar quality in less space than JPG. To take JPGs from now on, open Settings › Camera › Formats and choose “Most Compatible”."
+   },
+   {
+    "q": "Will I lose quality?",
+    "a": "Very little at the default 92% setting. For no further loss, convert to PNG, but the files will be much larger."
+   },
+   {
+    "q": "Are the date and location kept?",
+    "a": "No. The new file contains only the picture, without the date, camera or GPS details. Keep the HEIC originals if you need that information."
+   }
+  ],
   "related": [
    "image-converter",
    "jpg-to-png",
@@ -1957,7 +2274,7 @@
   "lead": "Convert SVG vector graphics to PNG (or JPG/WebP) at any size or scale with transparent background. Free and private.",
   "desc": "Convert SVG vector graphics to PNG (or JPG/WebP) at any size or scale with transparent background",
   "k": "vector svg to png raster convert",
-  "about": "<p>Rasterize SVG icons, logos and illustrations at exactly the resolution you need, with transparency preserved. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Rasterize SVG icons, logos and illustrations at exactly the resolution you need, with transparency preserved.</p>",
   "steps": [
    "Click “Select files” or drag & drop your SVG images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -1988,7 +2305,7 @@
   "lead": "Encode images as Base64 data URIs for HTML/CSS, or decode Base64 back to an image. Copy-ready snippets. Free and private.",
   "desc": "Encode images as Base64 data URIs for HTML/CSS, or decode Base64 back to an image",
   "k": "data uri base64 encode decode image",
-  "about": "<p>Get a Base64 data URI plus ready-to-paste HTML &lt;img&gt; and CSS background snippets — or paste Base64 to preview and download the image. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Get a Base64 data URI plus ready-to-paste HTML &lt;img&gt; and CSS background snippets — or paste Base64 to preview and download the image.</p>",
   "steps": [
    "Click “Select files” or drag & drop your Image images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -2019,7 +2336,7 @@
   "lead": "Rotate images 90°, 180° or any angle and flip horizontally or vertically. Batch support. Free and private.",
   "desc": "Rotate images 90°, 180° or any angle and flip horizontally or vertically",
   "k": "turn flip mirror photo angle",
-  "about": "<p>Straighten or mirror photos: rotate by 90° steps or any custom angle and flip horizontally or vertically. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Straighten or mirror photos: rotate by 90° steps or any custom angle and flip horizontally or vertically.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -2050,7 +2367,7 @@
   "lead": "Add a text or logo watermark to photos in bulk. Control position, tiling, opacity, size and color. Free and private.",
   "desc": "Add a text or logo watermark to photos in bulk",
   "k": "logo copyright protect photo stamp",
-  "about": "<p>Protect your photos with a text or logo watermark. Place it in a corner, center it or tile it across the image — for one image or a whole batch. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Protect your photos with a text or logo watermark. Place it in a corner, center it or tile it across the image — for one image or a whole batch.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -2081,13 +2398,30 @@
   "lead": "Adjust brightness, contrast, saturation, blur, hue and apply grayscale, sepia or vintage filters with live preview. Free.",
   "desc": "Adjust brightness, contrast, saturation, blur, hue and apply grayscale, sepia or vintage filters with live preview",
   "k": "filter brightness contrast adjust edit photo",
-  "about": "<p>Quick photo fixes with live preview: brightness, contrast, saturation, warmth, blur and one-click filters like grayscale, sepia and vintage. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Quick photo fixes with live preview: brightness, contrast, saturation, warmth, blur and one-click filters like grayscale, sepia and vintage.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Photo Filters & Editor” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "What can I adjust?",
+    "a": "Brightness, contrast, saturation, warmth, hue, fade, vignette, sharpness and blur, each with a live preview. There are also ten one-click filters, including Grayscale, Sepia, Vintage and Noir. Picking a filter moves the sliders, so you can fine-tune it."
+   },
+   {
+    "q": "How do I fix a dark or dull photo?",
+    "a": "Raise Brightness first, then add a little Contrast to bring back depth and some Saturation for color. Hold “Hold to compare” to see the original and avoid overdoing it."
+   },
+   {
+    "q": "Will my photo lose resolution?",
+    "a": "The preview is reduced for speed, but edits are applied to the full-size photo when you save. Only photos above 24 megapixels are scaled down, to 24 megapixels."
+   },
+   {
+    "q": "Should I save as JPG, PNG or WebP?",
+    "a": "JPG suits most photos. Choose PNG for screenshots, graphics or images with transparency, and WebP for a smaller file on a website."
+   }
+  ],
   "related": [
    "rotate-image",
    "watermark-image",
@@ -2112,13 +2446,26 @@
   "lead": "Blur or pixelate faces, license plates and private details by drawing boxes, or blur the whole image. Free and private.",
   "desc": "Blur or pixelate faces, license plates and private details by drawing boxes, or blur the whole image",
   "k": "pixelate censor hide face privacy",
-  "about": "<p>Hide sensitive details before sharing: draw boxes over faces, names or numbers and blur, pixelate or black them out. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Hide sensitive details before sharing: draw boxes over faces, names or numbers and blur, pixelate or black them out.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Blur & Pixelate Image” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Should I use blur, pixelate or a black box?",
+    "a": "Use the black box for passwords, card numbers and ID numbers. Light blur or pixelation can sometimes be guessed or reversed, so keep those for faces and backgrounds."
+   },
+   {
+    "q": "Can the hidden part be recovered from the saved picture?",
+    "a": "A black box replaces those pixels completely. Blur and pixelate change them permanently too, but may leave hints of the shapes, so use a high strength."
+   },
+   {
+    "q": "Can I blur the whole picture?",
+    "a": "Yes. Click “Whole image” and set the strength. This is handy for making a soft background."
+   }
+  ],
   "related": [
    "rotate-image",
    "watermark-image",
@@ -2143,13 +2490,26 @@
   "lead": "Remove a solid background color (white, green screen, any color) and save a transparent PNG. Adjustable tolerance. Free.",
   "desc": "Remove a solid background color (white, green screen, any color) and save a transparent PNG",
   "k": "transparent background remove white png logo",
-  "about": "<p>Click the background color to remove it and get a transparent PNG — perfect for logos, signatures and product shots on plain backgrounds. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Click the background color to remove it and get a transparent PNG — perfect for logos, signatures and product shots on plain backgrounds.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Remove Background Color” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Does it work on photos with busy backgrounds?",
+    "a": "Not well. It removes one color, so it is made for plain backgrounds such as white paper, a studio backdrop or a flat logo background."
+   },
+   {
+    "q": "Part of my subject disappeared. How do I fix it?",
+    "a": "Lower the Tolerance, and use “Background only (connected)” so the same color inside your subject is kept."
+   },
+   {
+    "q": "How do I clear the gaps inside letters or handles?",
+    "a": "Click each enclosed area in the preview. To remove that color everywhere at once, choose “This color everywhere”."
+   }
+  ],
   "related": [
    "rotate-image",
    "watermark-image",
@@ -2174,7 +2534,7 @@
   "lead": "Join multiple photos horizontally, vertically or in a grid with spacing and background color. Free collage maker.",
   "desc": "Join multiple photos horizontally, vertically or in a grid with spacing and background color",
   "k": "merge stitch collage join photos side by side",
-  "about": "<p>Stitch screenshots or photos side by side, stacked, or in a neat grid with custom spacing — ideal for comparisons and collages. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Stitch screenshots or photos side by side, stacked, or in a neat grid with custom spacing — ideal for comparisons and collages.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -2205,7 +2565,7 @@
   "lead": "Make memes with classic top and bottom text on any image. Adjust font size and colors. No watermark, free and private.",
   "desc": "Make memes with classic top and bottom text on any image",
   "k": "caption funny text on image",
-  "about": "<p>Upload any picture, add bold top and bottom captions in the classic meme style and download it — no watermark. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Upload any picture, add bold top and bottom captions in the classic meme style and download it — no watermark.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -2240,13 +2600,26 @@
   "lead": "Extract text from images, screenshots and photos with OCR in 15+ languages. Copy or download as TXT. Free and private.",
   "desc": "Extract text from images, screenshots and photos with OCR in 15+ languages",
   "k": "ocr extract text from picture screenshot photo",
-  "about": "<p>Optical character recognition reads the text in screenshots, scanned documents and photos so you can copy and edit it. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Optical character recognition reads the text in screenshots, scanned documents and photos so you can copy and edit it.</p>",
   "steps": [
    "Click “Select files” or drag & drop your Image images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “Image to Text” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Which languages can it read?",
+    "a": "28 languages, including English, Spanish, French, German, Hindi, Bengali, Arabic, Chinese, Japanese and Korean. Choose the language of the text first, because the wrong setting gives poor results."
+   },
+   {
+    "q": "Can it read handwriting?",
+    "a": "Only sometimes. It is built for printed text, so neat block letters may work but joined-up handwriting usually does not."
+   },
+   {
+    "q": "How do I improve the result?",
+    "a": "Use a sharp, straight, evenly lit picture and crop away anything that is not text. A screenshot usually works better than a photo of a screen."
+   }
+  ],
   "related": [
    "qr-code-generator",
    "qr-code-scanner",
@@ -2316,7 +2689,7 @@
   "lead": "Scan QR codes using your camera or from an uploaded image or screenshot. Shows the link safely before opening. Free.",
   "desc": "Scan QR codes using your camera or from an uploaded image or screenshot",
   "k": "read decode qr scan camera",
-  "about": "<p>Point your camera at a QR code or upload a screenshot — the content is decoded instantly and links are shown before you open them. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Point your camera at a QR code or upload a screenshot — the content is decoded instantly and links are shown before you open them.</p>",
   "steps": [
    "Click “Start camera” and point it at a QR code, or upload an image/screenshot.",
    "The code is decoded instantly.",
@@ -2409,7 +2782,7 @@
   "lead": "Pick any color from an image and get its HEX, RGB and HSL codes, plus the dominant color palette. Free and private.",
   "desc": "Pick any color from an image and get its HEX, RGB and HSL codes, plus the dominant color palette",
   "k": "eyedropper hex rgb color from image palette",
-  "about": "<p>Click anywhere on your image to grab exact color codes with a magnifier, and get an automatic palette of the dominant colors. Files are processed locally in your browser, so they are never uploaded to any server.</p>",
+  "about": "<p>Click anywhere on your image to grab exact color codes with a magnifier, and get an automatic palette of the dominant colors.</p>",
   "steps": [
    "Click “Select files” or drag & drop your images into the box (or paste with Ctrl+V).",
    "Adjust the options if needed — the defaults work great for most files.",
@@ -3864,7 +4237,9 @@
    "etsy-fee-calculator",
    "ebay-fee-calculator",
    "percentage-calculator"
-  ]
+  ],
+  "variantLabel": "Fee on",
+  "chip": "Any amount"
  },
  {
   "slug": "stripe-fee-calculator",
@@ -4149,7 +4524,9 @@
    "compound-interest-calculator",
    "loan-emi-calculator",
    "date-difference-calculator"
-  ]
+  ],
+  "variantLabel": "Pay at",
+  "chip": "Any wage"
  },
  {
   "slug": "mortgage-calculator",

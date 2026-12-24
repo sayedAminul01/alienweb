@@ -13,36 +13,6 @@
   "mortgage-calculator",
   "json-formatter"
  ],
- "genericFaq": {
-  "file": [
-   {
-    "q": "Is {N} really free?",
-    "a": "Yes. {N} on {BRAND} is 100% free with no limits, no signup and no watermark. The site is supported by a few unobtrusive ads."
-   },
-   {
-    "q": "Are my files safe and private?",
-    "a": "Yes. Your files never leave your device — they are processed locally in your browser with JavaScript and WebAssembly. Nothing is uploaded to or stored on any server."
-   },
-   {
-    "q": "Does it work on my phone?",
-    "a": "Yes. It works in Chrome, Safari, Firefox, Edge and Samsung Internet on Android, iPhone, tablets and computers. Very large files are faster on a computer."
-   }
-  ],
-  "instant": [
-   {
-    "q": "Is the {N} free to use?",
-    "a": "Yes, completely free with unlimited use and no signup required."
-   },
-   {
-    "q": "Is my data stored anywhere?",
-    "a": "No. All calculations and conversions run locally in your browser; nothing you enter is sent to or saved on a server."
-   },
-   {
-    "q": "Does it work on mobile?",
-    "a": "Yes, the tool is fully responsive and works on phones, tablets and desktops."
-   }
-  ]
- },
  "home": {
   "title": "{BRAND} – {COUNT} Free Online Tools: PDF, Image, Text & Calculators",
   "meta": "{BRAND}: {COUNT} free online tools to merge, compress and convert PDF, edit images, format text and JSON, and calculate fees, taxes and loans. Private, no signup.",
@@ -148,62 +118,6 @@
    ]
   ]
  },
- "featsSmall": {
-  "file": [
-   [
-    "shield-check",
-    "Private by design",
-    "Processing happens on your own device. Files are never uploaded, stored or seen by anyone."
-   ],
-   [
-    "infinity",
-    "No limits, no watermark",
-    "Unlimited files and pages with no daily caps, no file-size paywall and no watermark."
-   ],
-   [
-    "zap",
-    "Fast — no upload wait",
-    "No upload or download queue: results are ready in seconds, even on slow connections."
-   ],
-   [
-    "monitor-smartphone",
-    "Works on every device",
-    "Android, iPhone, iPad, Windows, Mac and Linux — any modern browser."
-   ],
-   [
-    "gift",
-    "Free, no signup",
-    "No account, no email and no premium plan. Just open the tool and use it."
-   ],
-   [
-    "wifi-off",
-    "Works offline",
-    "Once the page has loaded, the tool keeps working without an internet connection."
-   ]
-  ],
-  "instant": [
-   [
-    "zap",
-    "Instant results",
-    "Output updates live as you type — no buttons to hunt for, no page reloads."
-   ],
-   [
-    "shield-check",
-    "Private",
-    "Everything runs in your browser. What you type is never sent to a server."
-   ],
-   [
-    "monitor-smartphone",
-    "Mobile friendly",
-    "Designed for touch screens as well as keyboards and large monitors."
-   ],
-   [
-    "gift",
-    "Free, no signup",
-    "Unlimited use with no account and no paywall."
-   ]
-  ]
- },
  "badges": {
   "file": [
    [
@@ -234,7 +148,6 @@
    ]
   ]
  },
- "whyToolTitle": "Why use {BRAND} {N}?",
  "pages": {
   "custom-calculators": {
    "title": "Custom Website Calculators – Mortgage, Loan & Pricing | {BRAND}",
@@ -321,5 +234,9 @@
    "Results update instantly as you type — no submit button needed.",
    "Change any input to compare scenarios or copy the results."
   ]
+ },
+ "toolNote": {
+  "file": "Free with no signup or watermark. Files are processed on your device and never uploaded.",
+  "instant": "Free with no signup. What you enter stays in your browser."
  }
 }

@@ -18,7 +18,10 @@
   /** Inputs on the left, live results on the right. */
   function calc(root, { fields, compute, cur = false, below }) {
     root.replaceChildren();
-    const curF = cur ? AT.fields([{ n: 'cur', t: 'select', l: 'Currency', v: defCur(), o: CURS }], v => { AT.store.set('cur', v.cur); run(); }) : null;
+    // pages for one amount (src/longtail.mjs) open with their own starting values
+    const def = JSON.parse(root.dataset.defaults || '{}');
+    fields = fields.map(f => f.n in def ? { ...f, v: def[f.n] } : f);
+    const curF = cur ? AT.fields([{ n: 'cur', t: 'select', l: 'Currency', v: def.cur || defCur(), o: CURS }], v => { AT.store.set('cur', v.cur); run(); }) : null;
     const f = AT.fields(fields, () => { run(); touched = true; });
     const out = h('div', { class: 'stats', style: { marginTop: 0 }, 'aria-live': 'polite' }), extra = h('div'), wide = h('div');
     root.append(h('div', { class: 'two' }, h('div', null, f.el, curF ? curF.el : ''), h('div', null, out, extra)), wide, below || '');

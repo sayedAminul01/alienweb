@@ -352,7 +352,8 @@ video.cam{width:100%;max-height:420px;border-radius:12px;background:#000}
 .hire-band h2{margin:0 0 6px;font-size:clamp(21px,3vw,26px)}.hire-band p{margin:0;color:var(--muted);max-width:640px}.hire-band .eyebrow{margin:0 0 10px}
 .hire-note{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px;padding:12px 16px;border:1px dashed var(--line2);border-radius:14px;background:var(--bg2);font-size:14.5px}
 .hire-note>.i{width:22px;height:22px;color:var(--brand);flex:none}.hire-note p{flex:1 1 260px;margin:0}
-.hire-note .btn{flex:none}
+.hire-note .btn{flex:none}.partner small{display:block;color:var(--muted)}
+.tool-note{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14.5px}.tool-note .i{flex:none;color:var(--brand)}
 @media (min-width:900px){.landing .feats{grid-template-columns:repeat(3,1fr)}}
 .lsub a,.lmore a{text-decoration:underline;text-underline-offset:2px}
 .fmore a{color:inherit;text-decoration:underline;text-underline-offset:2px}

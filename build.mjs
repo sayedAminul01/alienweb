@@ -6,11 +6,12 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import config from './src/config.mjs';
+import LONGTAIL from './src/longtail.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'public');
 const readJSON = p => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
-const TOOLS = readJSON('src/data/tools.json');
+const TOOLS = [...readJSON('src/data/tools.json'), ...LONGTAIL];
 const CATS = readJSON('src/data/categories.json');
 const SITE = readJSON('src/data/site.json');
 const REDIRECTS = existsSync(join(ROOT, 'src/data/redirects.json')) ? readJSON('src/data/redirects.json') : [];
@@ -53,6 +54,10 @@ const ic = (n, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="
 const iconTokens = s => s.replace(/\{\{icon:([a-z0-9-]+)\}\}/g, (_, n) => ic(n));
 const url = p => BASE + p;
 const ld = o => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
+// The publisher, as one entity: described in full on the home page, referred to by the same @id everywhere else.
+const ORG = { '@type': 'Organization', '@id': config.org.url + '/#organization', name: config.org.name, url: config.org.url };
+const ORG_FULL = { ...ORG, alternateName: 'AlienWeb.in', logo: { '@type': 'ImageObject', url: url('/img/icon-512.png'), width: 512, height: 512 }, description: config.org.description, email: config.contactEmail,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: config.contactEmail, url: url('/contact') }, ...(config.org.sameAs.length ? { sameAs: config.org.sameAs } : {}) };
 const toolName = t => t.h1 || t.name;            // longer name for headings and cards
 const navName = t => t.navName || toolName(t);
 // Every tool lives at /tools/<slug> (alienweb.in's original address scheme); categories and info pages at /<slug>.
@@ -64,6 +69,12 @@ const POPULAR = SITE.popular.filter(s => BY[s]);
 // "Custom calculators" service: where it is promoted
 const HIRE_CATS = ['calc', 'biz'];
 const HIRE_NOTE = `<aside class="hire-note">${ic('briefcase-business')}<p><strong>Want a calculator like this on your own website?</strong> We build custom calculators in your brand colors.</p><a class="btn btn-s" href="/custom-calculators">See how ${ic('arrow-right')}</a></aside>`;
+// Partner recommendation under a tool. Shown only when src/config.mjs has a link for that tool.
+const partnerCard = t => {
+  const p = config.partners[t.variantOf || t.slug];
+  if (!p || !/^https:\/\//.test(p.url)) return '';
+  return `<aside class="hire-note partner">${ic('badge-check')}<p><strong>${esc(p.title)}</strong> ${esc(p.text)} <small>Affiliate link: we may earn a commission at no extra cost to you.</small></p><a class="btn btn-s" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener">${esc(p.cta)} ${ic('arrow-right')}</a></aside>`;
+};
 const HIRE_BAND = `<section class="hire-band"><div><p class="eyebrow">${ic('briefcase-business')} For businesses</p><h2>Need a calculator on your own website?</h2><p>Mortgage, loan, fee, pricing and quote calculators, built in your brand colors and ready to paste into any site.</p></div><a class="btn btn-p btn-lg" href="/custom-calculators">Custom calculators ${ic('arrow-right')}</a></section>`;
 // Brand logo (</> alien web): dark-text version for the light theme, the original white version for the dark theme
 const LOGO_IMG = (loading = '') => ['dark', 'white'].map(v => `<img class="wm wm-${v}" src="/img/logo-${v}.png?v=${H[`img/logo-${v}.png`] || ''}" width="251" height="113" alt="${esc(config.name)}"${loading ? ` loading="${loading}"` : ''}>`).join('');
@@ -198,7 +209,7 @@ let lastmodChanged = false;
 const pageFile = path => join(OUT, path === '/' ? 'index.html' : path.endsWith('/') ? path + 'index.html' : path + '.html');
 const addMap = (path, freq, prio) => {
   const htmlText = readFileSync(pageFile(path), 'utf8'), m = htmlText.match(/<main[\s\S]*<\/main>/);
-  const hash = createHash('sha1').update((m ? m[0] : htmlText).replace(/\?v=[0-9a-f]+/g, '')).digest('hex').slice(0, 16);
+  const hash = createHash('sha1').update((m ? m[0] : htmlText).replace(/\r\n/g, '\n').replace(/\?v=[0-9a-f]+/g, '')).digest('hex').slice(0, 16);
   if (!lastmodDb[path] || lastmodDb[path][0] !== hash) { lastmodDb[path] = [hash, today]; lastmodChanged = true; }
   sitemap.push(`<url><loc>${url(path)}</loc><lastmod>${lastmodDb[path][1]}</lastmod><changefreq>${freq}</changefreq><priority>${prio}</priority></url>`);
 };
@@ -233,7 +244,8 @@ ${HIRE_BAND}
   write('index.html', page({
     title: fill(h.title), desc: fill(h.meta), path: '/', bodyClass: 'home', main,
     ldList: [
-      { '@type': 'WebSite', name: config.name, url: url('/'), description: fill(h.meta), inLanguage: 'en', publisher: { '@type': 'Organization', name: config.org.name, url: config.org.url, logo: { '@type': 'ImageObject', url: url('/img/icon-512.png') } } },
+      { '@type': 'WebSite', '@id': url('/#website'), name: config.name, url: url('/'), description: fill(h.meta), inLanguage: 'en', publisher: ORG },
+      ORG_FULL,
       { '@type': 'ItemList', name: 'Free online tools', numberOfItems: COUNT, itemListElement: order.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: toolName(BY[s]), url: url(toolUrl(s)) })) },
       faqLD(faqs),
     ],
@@ -252,7 +264,7 @@ ${c.groups.map(g => `<section class="csec" style="--c:${c.color}"><div class="cs
   write(`${c.slug}.html`, page({
     title: withBrand(c.title), desc: c.meta, path: catUrl(c), curCat: c.id, main,
     ldList: [crumbLD([['Home', '/'], [c.name, catUrl(c)]]),
-      { '@type': 'CollectionPage', name: c.name, description: c.meta, url: url(catUrl(c)), mainEntity: { '@type': 'ItemList', itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: toolName(BY[s]), url: url(`/${s}/`) })) } }],
+      { '@type': 'CollectionPage', name: c.name, description: c.meta, url: url(catUrl(c)), mainEntity: { '@type': 'ItemList', itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: toolName(BY[s]), url: url(toolUrl(s)) })) } }],
   }));
 }
 for (const c of CATS) addMap(catUrl(c), 'monthly', '0.6');
@@ -260,11 +272,10 @@ for (const c of CATS) addMap(catUrl(c), 'monthly', '0.6');
 // ---- tool pages
 for (const t of TOOLS) {
   const c = CAT[t.cat], name = t.name;
-  // generic questions (free? private? mobile?) are skipped when the tool's own FAQ already answers them
-  const own = (t.faqs || []).map(f => f.q).join(' | '), GEN_KEYS = [/\bfree\b/i, /upload|stored|store|server|private|safe|sent\b/i, /mobile|phone/i];
-  const faqs = [...(t.faqs || []), ...SITE.genericFaq[t.kind].filter((f, i) => !GEN_KEYS[i] || !GEN_KEYS[i].test(own)).map(f => ({ q: fillName(f.q, t.faqName || name), a: fillName(f.a, t.faqName || name) }))];
+  // Only questions about this tool. "Free? Private? Works on phones?" is answered once per page by SITE.toolNote.
+  const faqs = t.faqs || [];
   const steps = t.steps && t.steps.length ? t.steps : SITE.genericSteps[t.kind].map(s => fillName(s, name));
-  const article = existsSync(join(ROOT, 'src/content', t.slug + '.html')) ? iconTokens(fill(readFileSync(join(ROOT, 'src/content', t.slug + '.html'), 'utf8').trim())) : '';
+  const article = t.article || (existsSync(join(ROOT, 'src/content', t.slug + '.html')) ? iconTokens(fill(readFileSync(join(ROOT, 'src/content', t.slug + '.html'), 'utf8').trim())) : '');
   // an unbalanced <div> in an article breaks the page layout (content spills into the sidebar)
   for (const tag of ['div', 'section', 'table', 'ul', 'ol']) if ((article.match(new RegExp(`<${tag}\\b`, 'g')) || []).length !== (article.match(new RegExp(`</${tag}>`, 'g')) || []).length) throw new Error(`src/content/${t.slug}.html: unbalanced <${tag}> tags`);
   const articleWords = article ? article.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length : 0;
@@ -273,16 +284,17 @@ for (const t of TOOLS) {
 <div class="tlayout"><div class="tmain">
 <header class="thead" style="--c:${c.color}"><span class="tic">${ic(t.icon)}</span><div><h1>${esc(toolName(t))}</h1><p class="lead">${esc(t.lead)}</p></div></header>
 <ul class="tbadges">${SITE.badges[t.kind].map(([i, b]) => `<li>${ic(i)} ${esc(b)}</li>`).join('')}</ul>
-<section class="app" id="app" data-tool="${t.slug}" data-name="${esc(name)}" aria-label="${esc(name)} tool"><div class="skel"><span class="spin"></span>Loading tool…</div><noscript><p class="err">This tool runs in your browser and needs JavaScript enabled.</p></noscript></section>
+<section class="app" id="app" data-tool="${t.defaults ? t.variantOf : t.slug}"${t.defaults ? ` data-defaults="${esc(JSON.stringify(t.defaults))}"` : ''} data-name="${esc(name)}" aria-label="${esc(name)} tool"><div class="skel"><span class="spin"></span>Loading tool…</div><noscript><p class="err">This tool runs in your browser and needs JavaScript enabled.</p></noscript></section>
 ${variantNav(t)}
+${partnerCard(t)}
 ${HIRE_CATS.includes(t.cat) ? HIRE_NOTE : ''}
 ${adSlot('belowTool')}
 <article class="prose">
 <h2>About ${esc(name)}</h2>${t.about}
 <h2>How to use ${esc(name)}</h2><ol class="steps">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-${article ? (articleWords >= 350 ? adSlot('midArticle') + '\n' : '') + article + '\n' : ''}<h2>${esc(fillName(SITE.whyToolTitle, name))}</h2>${feats(SITE.featsSmall[t.kind], 'feats sm')}
+${article ? (articleWords >= 350 ? adSlot('midArticle') + '\n' : '') + article + '\n' : ''}<p class="tool-note">${ic('shield-check')} ${esc(fill(SITE.toolNote[t.kind]))}</p>
 ${adSlot('inArticle')}
-<h2>Frequently asked questions</h2><div class="faq">${faqHTML(faqs)}</div>
+${faqs.length ? `<h2>Frequently asked questions</h2><div class="faq">${faqHTML(faqs)}</div>` : ''}
 </article>
 <section class="related"><h2>Related tools</h2><div class="grid">${(t.related || []).map(s => card(BY[s])).join('')}</div></section>
 ${adSlot('bottom')}
@@ -292,8 +304,8 @@ ${adSlot('bottom')}
   write(`tools/${t.slug}.html`, page({
     title: withBrand(t.title), desc: t.meta, path: toolUrl(t.slug), bodyClass: 'tool', curCat: t.cat, curTool: t.slug, main, scripts: [t.script], ads: true,
     ldList: [crumbLD(trail),
-      { '@type': 'WebApplication', name: `${toolName(t)} – ${config.name}`, url: url(toolUrl(t.slug)), description: t.meta, applicationCategory: t.appCat || 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript and a modern web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: config.org.name, url: config.org.url } },
-      faqLD(faqs),
+      { '@type': ['SoftwareApplication', 'WebApplication'], name: `${toolName(t)} – ${config.name}`, url: url(toolUrl(t.slug)), description: t.meta, applicationCategory: t.appCat || 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript and a modern web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: ORG },
+      ...(faqs.length ? [faqLD(faqs)] : []),
       { '@type': 'HowTo', name: `How to use ${name}`, step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) }],
   }));
   addMap(toolUrl(t.slug), 'monthly', t.top ? '0.9' : '0.8');
@@ -309,7 +321,7 @@ for (const [slug, p] of Object.entries(SITE.pages)) {
     .replace('{{faq}}', `<div class="faq">${faqHTML(faqs)}</div>`);
   write(`${slug}.html`, page({
     title: fill(p.title), desc: fill(p.meta), path: `/${slug}`, bodyClass: p.wide ? 'landing' : undefined,
-    ldList: [crumbLD(trail), ...(faqs.length ? [faqLD(faqs)] : []), ...(p.service ? [{ '@type': 'Service', name: fill(p.service.name), serviceType: fill(p.service.type), areaServed: 'Worldwide', url: url(`/${slug}`), provider: { '@type': 'Organization', name: config.org.name, url: config.org.url }, offers: p.service.offers.map(([name, price]) => ({ '@type': 'Offer', name, price: String(price), priceCurrency: 'USD' })) }] : [])],
+    ldList: [crumbLD(trail), ...(faqs.length ? [faqLD(faqs)] : []), ...(p.service ? [{ '@type': 'Service', name: fill(p.service.name), serviceType: fill(p.service.type), areaServed: 'Worldwide', url: url(`/${slug}`), provider: ORG, offers: p.service.offers.map(([name, price]) => ({ '@type': 'Offer', name, price: String(price), priceCurrency: 'USD' })) }] : [])],
     main: p.wide
       ? `<main id="main"><div class="wrap">${crumbs(trail)}</div>${body}</main>`
       : `<main id="main"><div class="wrap narrow">${crumbs(trail)}<article class="prose page">${body}</article></div></main>`,

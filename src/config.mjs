@@ -10,10 +10,27 @@ export default {
   url: fidelity ? 'https://tools.alienweb.in' : 'https://alienweb.in',
   contactEmail: 'hello@alienweb.in',
   // Organization shown as publisher in search-engine data.
-  org: { name: 'AlienWeb', url: 'https://alienweb.in' },
+  org: {
+    name: 'AlienWeb', url: 'https://alienweb.in',
+    description: 'AlienWeb makes free online tools for PDF, images, text, developers, business and everyday calculations that run in the browser.',
+    // Full addresses of the brand's own profiles (SaaSHub, AlternativeTo, Product Hunt, YouTube…). Add only pages you control:
+    // they tell Google which "AlienWeb" this is.
+    sameAs: [],
+  },
   year: 2026,
   // Date put in sitemap.xml. Leave empty to use the build date.
   lastmod: fidelity ? '2026-12-15' : '',
+
+  // Affiliate recommendations, one per calculator (its long-tail pages show the same one).
+  // Paste your own affiliate link into "url" to switch a card on; with an empty url nothing is shown.
+  partners: {
+    'paypal-fee-calculator': { url: '', title: 'Paid by clients abroad?', text: 'Compare what you would receive with Wise Business before you send the next invoice.', cta: 'See Wise Business' },
+    'stripe-fee-calculator': { url: '', title: 'Paid by clients abroad?', text: 'Compare what you would receive with Wise Business before you send the next invoice.', cta: 'See Wise Business' },
+    'etsy-fee-calculator': { url: '', title: 'Selling printed products?', text: 'Compare Printify’s product costs in the calculator above.', cta: 'See Printify' },
+    'shopify-profit-calculator': { url: '', title: 'Starting a store?', text: 'See Shopify’s current plans and trial offer.', cta: 'See Shopify plans' },
+    'freelance-tax-calculator': { url: '', title: 'Tracking 1099 income?', text: 'See how QuickBooks records income and expenses for tax time.', cta: 'See QuickBooks' },
+    'mortgage-calculator': { url: '', title: 'Shopping for a mortgage?', text: 'Compare current offers from several lenders.', cta: 'Compare rates' },
+  },
 
   // Google AdSense. Ads appear on tool pages only, never on the home page.
   // Leave client empty to turn all ads off.
