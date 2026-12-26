@@ -427,14 +427,234 @@
    }
   ],
   "related": [
+   "compress-pdf-to-kb",
    "grayscale-pdf",
    "repair-pdf",
    "ocr-pdf",
    "flatten-pdf",
    "compare-pdf",
    "merge-pdf",
+   "split-pdf"
+  ]
+ },
+ {
+  "cat": "pdf",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "icon": "minimize-2",
+  "slug": "compress-pdf-to-kb",
+  "name": "Compress PDF to KB",
+  "chip": "Any size",
+  "variantLabel": "Compress to",
+  "title": "Compress PDF to KB or MB Online – Exact Size, Free",
+  "meta": "Reduce a PDF to the size an upload form allows: 100 KB, 200 KB, 500 KB, 1 MB or any target. Keeps text selectable when possible. Free and private.",
+  "desc": "Shrink a PDF to the exact size in KB or MB that a form allows",
+  "k": "reduce pdf size in kb compress pdf to 100kb 200kb 300kb 500kb 1mb 2mb under upload limit",
+  "about": "<p>Type the size your form allows and get a PDF at or under it. The tool first shrinks the pictures inside the PDF, so the text stays sharp and selectable. Only if that is not enough does it turn the pages into images, choosing the highest quality that still fits.</p>",
+  "steps": [
+   "Add one or more PDF files.",
+   "Enter the size you need in KB (1 MB = 1000 KB), or open one of the ready-made sizes.",
+   "Click “Compress to target size” and download. Each result shows its new size and how it was reached."
+  ],
+  "faqs": [
+   {
+    "q": "Will the text in my PDF stay selectable?",
+    "a": "Usually yes. The tool tries to reach the size by compressing only the pictures inside the PDF. If the target is too small for that, it turns the pages into images, and then the text can no longer be selected or searched. The result tells you which one happened."
+   },
+   {
+    "q": "Why is the result a little smaller than the target?",
+    "a": "Websites count 1 KB as either 1,000 or 1,024 bytes. The file is kept at or under the target in 1,000-byte kilobytes, so it is accepted either way."
+   },
+   {
+    "q": "My PDF still won’t fit. What can I do?",
+    "a": "Turn on “Black & white”, which shrinks scanned documents a lot, or split a long PDF into parts with Split PDF and upload them separately if the form allows it."
+   },
+   {
+    "q": "Is my PDF uploaded anywhere?",
+    "a": "No. Everything happens in your browser, so your documents never leave your device."
+   }
+  ],
+  "related": [
+   "compress-pdf",
    "split-pdf",
-   "remove-pdf-pages"
+   "jpg-to-pdf",
+   "grayscale-pdf",
+   "compress-image-to-kb",
+   "merge-pdf"
+  ],
+  "lead": "Reduce a PDF to the size an upload form allows: 100 KB, 200 KB, 500 KB, 1 MB or any target. Keeps text selectable when possible. Free and private."
+ },
+ {
+  "cat": "pdf",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "icon": "minimize-2",
+  "slug": "compress-pdf-to-100kb",
+  "variantOf": "compress-pdf-to-kb",
+  "chip": "100 KB",
+  "defaults": {
+   "kb": 100
+  },
+  "name": "Compress PDF to 100 KB",
+  "title": "Compress PDF to 100KB Online – Free, Under 100 KB",
+  "meta": "Reduce a PDF to under 100 KB for job applications, exam forms and government portals. Keeps text sharp when it can. Free, nothing uploaded.",
+  "lead": "Reduce a PDF to under 100 KB for job applications, exam forms and government portals. Keeps text sharp when it can. Free, nothing uploaded.",
+  "desc": "Make a PDF under 100 KB for forms and portals",
+  "k": "compress pdf to 100kb 100 KB reduce pdf size",
+  "about": "<p>100 KB is a common limit for certificates, mark sheets and ID proofs on job, exam and government portals. A one- or two-page scan usually fits in 100 KB and stays readable, especially in black and white.</p>",
+  "steps": [
+   "Add one or more PDF files.",
+   "Keep the 100 KB target, or change it if your form allows a different size.",
+   "Click “Compress to target size” and download your PDF."
+  ],
+  "faqs": [
+   {
+    "q": "How many pages fit in 100 KB?",
+    "a": "Usually one to three scanned pages stay readable at 100 KB in black and white. Typed documents with little or no pictures can fit many more pages because text takes very little space."
+   },
+   {
+    "q": "Should I use black & white?",
+    "a": "For scanned certificates and ID cards, yes: it often halves the size while keeping text clear. Keep color for photos or documents where color matters."
+   }
+  ],
+  "related": [
+   "compress-pdf-to-kb",
+   "compress-pdf",
+   "split-pdf",
+   "jpg-to-pdf",
+   "compress-image-to-kb",
+   "merge-pdf"
+  ]
+ },
+ {
+  "cat": "pdf",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "icon": "minimize-2",
+  "slug": "compress-pdf-to-200kb",
+  "variantOf": "compress-pdf-to-kb",
+  "chip": "200 KB",
+  "defaults": {
+   "kb": 200
+  },
+  "name": "Compress PDF to 200 KB",
+  "title": "Compress PDF to 200KB Online – Reduce PDF Under 200 KB",
+  "meta": "Reduce a PDF to under 200 KB for application forms, college admissions and online portals, at the best quality that fits. Free and private.",
+  "lead": "Reduce a PDF to under 200 KB for application forms, college admissions and online portals, at the best quality that fits. Free and private.",
+  "desc": "Make a PDF under 200 KB for application forms",
+  "k": "compress pdf to 200kb 200 KB reduce pdf size",
+  "about": "<p>200 KB is a frequent upload limit for documents such as mark sheets, caste or income certificates, and address proofs. It leaves enough room for two to five scanned pages in good quality.</p>",
+  "steps": [
+   "Add one or more PDF files.",
+   "Keep the 200 KB target, or change it if your form allows a different size.",
+   "Click “Compress to target size” and download your PDF."
+  ],
+  "faqs": [
+   {
+    "q": "Will my scanned certificate still be readable at 200 KB?",
+    "a": "Yes, in almost all cases. A typical scanned page needs 30–80 KB in black and white, so a few pages fit comfortably with clear text."
+   },
+   {
+    "q": "Can I compress several PDFs at once?",
+    "a": "Yes. Add all of them; each one is compressed to under 200 KB and you can download them one by one or together as a ZIP."
+   }
+  ],
+  "related": [
+   "compress-pdf-to-kb",
+   "compress-pdf",
+   "split-pdf",
+   "jpg-to-pdf",
+   "compress-image-to-kb",
+   "merge-pdf"
+  ]
+ },
+ {
+  "cat": "pdf",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "icon": "minimize-2",
+  "slug": "compress-pdf-to-500kb",
+  "variantOf": "compress-pdf-to-kb",
+  "chip": "500 KB",
+  "defaults": {
+   "kb": 500
+  },
+  "name": "Compress PDF to 500 KB",
+  "title": "Compress PDF to 500KB Online – Reduce PDF Under 500 KB",
+  "meta": "Reduce a PDF to under 500 KB for email, college and visa applications while keeping it sharp. Text stays selectable when possible. Free.",
+  "lead": "Reduce a PDF to under 500 KB for email, college and visa applications while keeping it sharp. Text stays selectable when possible. Free.",
+  "desc": "Make a PDF under 500 KB that still looks sharp",
+  "k": "compress pdf to 500kb 500 KB reduce pdf size",
+  "about": "<p>500 KB is enough for a longer document, such as a multi-page application, a portfolio or a bank statement, while staying small enough for strict upload forms and quick to email.</p>",
+  "steps": [
+   "Add one or more PDF files.",
+   "Keep the 500 KB target, or change it if your form allows a different size.",
+   "Click “Compress to target size” and download your PDF."
+  ],
+  "faqs": [
+   {
+    "q": "Will a 500 KB PDF keep its quality?",
+    "a": "For most documents, yes. With 500 KB the tool can usually keep the text selectable and only lightly compress the pictures."
+   },
+   {
+    "q": "Why did my file come out much smaller than 500 KB?",
+    "a": "If your PDF only needed a little compression, the tool stops early to keep the best quality, so the result can be well under the limit."
+   }
+  ],
+  "related": [
+   "compress-pdf-to-kb",
+   "compress-pdf",
+   "split-pdf",
+   "jpg-to-pdf",
+   "compress-image-to-kb",
+   "merge-pdf"
+  ]
+ },
+ {
+  "cat": "pdf",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "icon": "minimize-2",
+  "slug": "compress-pdf-under-1mb",
+  "variantOf": "compress-pdf-to-kb",
+  "chip": "1 MB",
+  "defaults": {
+   "kb": 1000
+  },
+  "name": "Compress PDF Under 1 MB",
+  "title": "Compress PDF Under 1MB Online – Reduce PDF to 1 MB",
+  "meta": "Reduce a PDF to under 1 MB for upload forms and email attachments, keeping text sharp and selectable whenever possible. Free and private.",
+  "lead": "Reduce a PDF to under 1 MB for upload forms and email attachments, keeping text sharp and selectable whenever possible. Free and private.",
+  "desc": "Get a PDF under 1 MB for uploads and email",
+  "k": "compress pdf to 1000kb 1 MB reduce pdf size",
+  "about": "<p>1 MB is one of the most common upload limits on application portals and job sites. Most documents get under it by compressing only their pictures, so the text stays sharp and selectable.</p>",
+  "steps": [
+   "Add one or more PDF files.",
+   "Keep the 1 MB target, or change it if your form allows a different size.",
+   "Click “Compress to target size” and download your PDF."
+  ],
+  "faqs": [
+   {
+    "q": "Is 1 MB the same as 1000 KB or 1024 KB?",
+    "a": "Websites use both. The result is kept under 1,000,000 bytes, so it is accepted whichever way the website counts."
+   },
+   {
+    "q": "My PDF is 20 MB. Can it get under 1 MB?",
+    "a": "Often yes, especially if it is large because of photos or scans. Very long documents may need to be turned into images or split into parts to fit."
+   }
+  ],
+  "related": [
+   "compress-pdf-to-kb",
+   "compress-pdf",
+   "split-pdf",
+   "jpg-to-pdf",
+   "compress-image-to-kb",
+   "merge-pdf"
   ]
  },
  {
@@ -1713,7 +1933,280 @@
    "resize-image",
    "image-compressor"
   ],
-  "lead": "Resize your photo, signature or thumb impression to the exact pixel size and KB range an exam or job form asks for, like 200×230 px, 20–50 KB. Free."
+  "lead": "Resize your photo, signature or thumb impression to the exact pixel size and KB range an exam or job form asks for, like 200×230 px, 20–50 KB. Free.",
+  "chip": "Bank exams & more",
+  "variantLabel": "Ready-made for"
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "signature",
+  "variantOf": "exam-photo-signature-resizer",
+  "slug": "ssc-photo-signature-resizer",
+  "chip": "SSC",
+  "defaults": {
+   "preset": "ssc-sign"
+  },
+  "name": "SSC Photo & Signature Resizer",
+  "title": "SSC Signature & Photo Resizer – 10–20 KB JPG for SSC Forms",
+  "meta": "Resize your signature to a 10–20 KB JPG for SSC CGL, CHSL, MTS and GD forms, with white-paper clean-up. Free, nothing uploaded. Check your notice.",
+  "desc": "Get your signature to the 10–20 KB JPG SSC forms ask for",
+  "k": "ssc signature size 10kb 20kb resize ssc cgl chsl mts gd photo signature",
+  "about": "<p>Recent SSC applications take your photo live with your webcam or phone camera while you fill in the form, so most candidates only need to upload a signature. This page opens with the signature size most SSC notices ask for: a JPG of 10–20 KB, about 4.0 × 2.0 cm. If your notice gives different numbers, choose Custom size.</p>",
+  "steps": [
+   "Sign in black ink on plain white paper and take a photo from straight above.",
+   "Keep “SSC signature”, or pick another size if your notice says so.",
+   "Drag the box tightly around your signature, keep “Clean up” on and click “Resize for the form”."
+  ],
+  "faqs": [
+   {
+    "q": "Do I need to upload a photo for SSC?",
+    "a": "Usually not: recent SSC forms capture a live photo through your camera during the application. If your form does ask for a photo upload, choose the passport-size option (3.5 × 4.5 cm, 20–50 KB) or type the numbers from your notice."
+   },
+   {
+    "q": "What size should my SSC signature be?",
+    "a": "Most SSC notices ask for a JPG of 10–20 KB, about 4.0 cm wide and 2.0 cm high; some recent notices have used 6.0 × 2.0 cm. Match the KB range exactly and check your own notice for the dimensions, then use Custom size if they differ."
+   },
+   {
+    "q": "My signature photo is grey and has shadows. Will it be accepted?",
+    "a": "Keep “Clean up signature” switched on. It turns the paper pure white and the ink dark, which is what SSC asks for."
+   }
+  ],
+  "lead": "Resize your signature to a 10–20 KB JPG for SSC CGL, CHSL, MTS and GD forms, with white-paper clean-up. Free, nothing uploaded. Check your notice.",
+  "related": [
+   "exam-photo-signature-resizer",
+   "compress-image-to-kb",
+   "compress-image-to-20kb",
+   "crop-image",
+   "compress-pdf-to-kb",
+   "image-compressor"
+  ]
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "signature",
+  "variantOf": "exam-photo-signature-resizer",
+  "slug": "upsc-photo-signature-resizer",
+  "chip": "UPSC",
+  "defaults": {
+   "preset": "upsc-photo"
+  },
+  "name": "UPSC Photo & Signature Resizer",
+  "title": "UPSC Photo & Signature Resizer – 20–200 KB Photo, 20–100 KB Sign",
+  "meta": "Resize your UPSC photo to 20–200 KB and your triple signature to 20–100 KB JPG, as the 2026 notices ask. Crop, clean up and download. Free and private.",
+  "desc": "Make the UPSC photo (20–200 KB) and triple signature (20–100 KB)",
+  "k": "upsc photo size signature size 20kb 200kb 100kb three signatures cse capf ies jpg",
+  "about": "<p>UPSC’s 2026 exam notices ask for JPG files: a photo between 20 KB and 200 KB and a signature between 20 KB and 100 KB. The signature is special: you sign three times, one below the other, on white paper in black ink, and upload all three as one image. Choose the photo or the signature option in the size list.</p>",
+  "steps": [
+   "For the photo: use a recent, clear photo on a light background. For the signature: sign three times, one below the other, on white paper.",
+   "Pick “UPSC photo” or “UPSC signature” in the size list.",
+   "Drag the box over your face, or around all three signatures, and click “Resize for the form”."
+  ],
+  "faqs": [
+   {
+    "q": "How do I make the UPSC triple signature?",
+    "a": "Sign three times, one below the other, on plain white paper with a black pen. Photograph it from straight above, choose “UPSC signature” and drag the box around all three signatures."
+   },
+   {
+    "q": "What pixel size should my UPSC photo be?",
+    "a": "The 2026 notices set file sizes, not an exact pixel size, and UPSC’s help pages have given ranges such as 350 to 1000 pixels. This tool makes a 600 × 772 px photo, inside those ranges. If your form shows different limits, use Custom size."
+   },
+   {
+    "q": "UPSC also takes a live photo. Does that matter?",
+    "a": "Yes. The application also captures a live photo, and it should match the photo you upload, so use a recent photo with your face clearly visible."
+   }
+  ],
+  "lead": "Resize your UPSC photo to 20–200 KB and your triple signature to 20–100 KB JPG, as the 2026 notices ask. Crop, clean up and download. Free and private.",
+  "related": [
+   "exam-photo-signature-resizer",
+   "compress-image-to-kb",
+   "compress-image-to-20kb",
+   "crop-image",
+   "compress-pdf-to-kb",
+   "image-compressor"
+  ]
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "signature",
+  "variantOf": "exam-photo-signature-resizer",
+  "slug": "pan-card-photo-signature-resizer",
+  "chip": "PAN card",
+  "defaults": {
+   "preset": "pan-photo"
+  },
+  "name": "PAN Card Photo & Signature Resizer",
+  "title": "PAN Card Photo & Signature Resizer – 200 DPI, Under 20 KB",
+  "meta": "Resize your photo to 2.5 × 3.5 cm and signature to 4.5 × 2 cm at 200 DPI for PAN card applications (Protean / NSDL), within the file-size limits. Free.",
+  "desc": "Photo and signature at 200 DPI for PAN applications",
+  "k": "pan card photo size signature size 200 dpi 20kb 10kb nsdl protean utiitsl resize",
+  "about": "<p>Protean’s (NSDL) guidelines for scanned PAN applications ask for colour JPEGs at 200 DPI: a photo of 3.5 × 2.5 cm and a signature of 2 × 4.5 cm. Its guideline table limits them to 20 KB and 10 KB, while newer Protean pages allow up to 50 KB. This tool keeps your files under the stricter limits, so they are accepted either way, and saves 200 DPI in the file.</p>",
+  "steps": [
+   "Pick “PAN card photo” or “PAN card signature” in the size list.",
+   "Drag the box over your face, or tightly around your signature.",
+   "Click “Resize for the form” and upload the JPG to your PAN application."
+  ],
+  "faqs": [
+   {
+    "q": "Why does the tool set 200 DPI?",
+    "a": "Protean’s guidelines specify 200 DPI for the photo and signature. Photos from phones are often saved at 72 or 96 DPI, so the tool writes 200 DPI into the file."
+   },
+   {
+    "q": "Is the photo 3.5 × 2.5 cm or 2.5 × 3.5 cm?",
+    "a": "Protean lists it as 3.5 × 2.5 cm: 3.5 cm high and 2.5 cm wide, a normal portrait photo. At 200 DPI that is 197 × 276 pixels."
+   },
+   {
+    "q": "Does this work for UTIITSL applications too?",
+    "a": "UTIITSL publishes its own requirements, which can differ. Check them on its website and use Custom size if they are different."
+   }
+  ],
+  "lead": "Resize your photo to 2.5 × 3.5 cm and signature to 4.5 × 2 cm at 200 DPI for PAN card applications (Protean / NSDL), within the file-size limits. Free.",
+  "related": [
+   "exam-photo-signature-resizer",
+   "compress-image-to-kb",
+   "compress-image-to-20kb",
+   "crop-image",
+   "compress-pdf-to-kb",
+   "image-compressor"
+  ]
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "contact",
+  "variantOf": "exam-photo-signature-resizer",
+  "slug": "us-passport-photo",
+  "chip": "US passport",
+  "defaults": {
+   "preset": "us-passport"
+  },
+  "name": "US Passport Photo Maker",
+  "title": "US Passport Photo Maker – 2×2 Inch Photo and Print Sheet",
+  "meta": "Make a 2×2 inch US passport photo from your own picture: crop with a head-size guide, then download a 600×600 file and a 4×6 print sheet. Free, private.",
+  "desc": "Make a 2×2 inch passport photo and a 4×6 print sheet",
+  "k": "us passport photo 2x2 inch maker 600x600 print 4x6 sheet online free",
+  "about": "<p>A US passport photo is 2 × 2 inches (51 × 51 mm), with your head 1 to 1 3/8 inches (25–35 mm) tall from the bottom of the chin to the top of the head, on a plain white or off-white background. Place your head inside the dashed oval, then download a 600 × 600 px photo and a 4 × 6 inch sheet with 6 copies to print at any photo shop.</p>",
+  "steps": [
+   "Take a photo facing the camera in front of a plain white wall, in even light, without glasses.",
+   "Drag the box so your head fits inside the dashed oval.",
+   "Download the 600 × 600 photo and the 4 × 6 print sheet, then print the sheet as a normal 4 × 6 photo and cut out a copy."
+  ],
+  "faqs": [
+   {
+    "q": "Can I wear glasses in a US passport photo?",
+    "a": "No. Glasses are not allowed in US passport photos unless you have a medical reason and a signed doctor’s note."
+   },
+   {
+    "q": "How do I print it?",
+    "a": "Print the 4 × 6 sheet as a normal photo print (not “fit to page”) at a photo shop or pharmacy kiosk, then cut along the thin grey lines. Each copy is exactly 2 × 2 inches."
+   },
+   {
+    "q": "Can I edit or filter the photo?",
+    "a": "Don’t. The photo must show you as you look now, without filters or retouching. This tool only crops and resizes it."
+   }
+  ],
+  "lead": "Make a 2×2 inch US passport photo from your own picture: crop with a head-size guide, then download a 600×600 file and a 4×6 print sheet. Free, private.",
+  "related": [
+   "us-visa-photo",
+   "schengen-visa-photo",
+   "exam-photo-signature-resizer",
+   "crop-image",
+   "compress-image-to-kb"
+  ]
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "contact",
+  "variantOf": "exam-photo-signature-resizer",
+  "slug": "us-visa-photo",
+  "chip": "US visa",
+  "defaults": {
+   "preset": "us-visa"
+  },
+  "name": "US Visa Photo Tool (DS-160)",
+  "title": "US Visa Photo Tool – 600×600 px, Under 240 KB for DS-160",
+  "meta": "Make a US visa photo for the DS-160 form: square 600×600 px JPEG under 240 KB, cropped with a head-size guide. Also makes a 2×2 inch print sheet. Free.",
+  "desc": "Square 600×600 px JPEG under 240 KB for the DS-160",
+  "k": "us visa photo ds-160 600x600 240kb square jpeg upload size",
+  "about": "<p>The DS-160 online visa application needs a square colour JPEG of at least 600 × 600 pixels (at most 1200 × 1200) and no larger than 240 KB. Place your head inside the dashed oval and download a 600 × 600 px photo that meets those limits, plus a 4 × 6 inch print sheet in case your interview needs a printed 2 × 2 photo.</p>",
+  "steps": [
+   "Take a photo facing the camera in front of a plain white or off-white wall, without glasses.",
+   "Drag the box so your head fits inside the dashed oval.",
+   "Download the 600 × 600 JPEG and upload it to the DS-160."
+  ],
+  "faqs": [
+   {
+    "q": "Why is my DS-160 photo rejected?",
+    "a": "The most common reasons are the wrong size or format, a photo that is not square, shadows on the face or background, and glasses. This tool fixes the size, shape and format; good light and a plain background are up to you."
+   },
+   {
+    "q": "Is the visa photo the same as the passport photo?",
+    "a": "The rules are very similar: a square photo, 2 × 2 inches when printed, with a plain light background and no glasses. The visa form adds the digital limits: 600–1200 pixels and at most 240 KB."
+   }
+  ],
+  "lead": "Make a US visa photo for the DS-160 form: square 600×600 px JPEG under 240 KB, cropped with a head-size guide. Also makes a 2×2 inch print sheet. Free.",
+  "related": [
+   "us-passport-photo",
+   "schengen-visa-photo",
+   "exam-photo-signature-resizer",
+   "crop-image",
+   "compress-image-to-kb"
+  ]
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "contact",
+  "variantOf": "exam-photo-signature-resizer",
+  "slug": "schengen-visa-photo",
+  "chip": "Schengen visa",
+  "defaults": {
+   "preset": "schengen"
+  },
+  "name": "Schengen Visa Photo Maker",
+  "title": "Schengen Visa Photo Maker – 35×45 mm Photo and Print Sheet",
+  "meta": "Make a 35×45 mm Schengen visa photo: crop with a face guide (head 70–80% of the height), then download the file and a 4×6 sheet with 8 copies. Free.",
+  "desc": "Make a 35×45 mm visa photo and a 4×6 print sheet",
+  "k": "schengen visa photo 35x45 mm size maker print europe visa photo",
+  "about": "<p>Schengen visa applications need a recent 35 × 45 mm photo showing your full face. Most consulates follow the international (ICAO) standard: your head, from chin to crown, should be 32–36 mm tall, which is 70–80% of the photo, on a plain light background. Check the consulate or visa centre handling your application, because some add their own rules.</p>",
+  "steps": [
+   "Take a recent photo facing the camera, against a plain light wall, with a neutral expression.",
+   "Drag the box so your head fills the dashed oval.",
+   "Download the photo and the 4 × 6 sheet with 8 copies, then print the sheet as a normal photo and cut out two copies."
+  ],
+  "faqs": [
+   {
+    "q": "How big should my face be in a Schengen photo?",
+    "a": "From the bottom of your chin to the top of your head should be 32–36 mm, which is 70–80% of the 45 mm height. The dashed oval shows that size."
+   },
+   {
+    "q": "How many photos do I need?",
+    "a": "Usually one or two, depending on the country and visa centre. The print sheet gives you 8 copies, so you have spares."
+   }
+  ],
+  "lead": "Make a 35×45 mm Schengen visa photo: crop with a face guide (head 70–80% of the height), then download the file and a 4×6 sheet with 8 copies. Free.",
+  "related": [
+   "us-passport-photo",
+   "us-visa-photo",
+   "exam-photo-signature-resizer",
+   "crop-image",
+   "compress-image-to-kb"
+  ]
  },
  {
   "cat": "image",

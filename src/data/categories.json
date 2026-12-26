@@ -26,6 +26,7 @@
     "name": "Optimize",
     "tools": [
      "compress-pdf",
+     "compress-pdf-to-kb",
      "grayscale-pdf",
      "repair-pdf",
      "ocr-pdf",

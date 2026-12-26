@@ -236,9 +236,18 @@
   async function padJpeg(blob, minBytes) {
     const u = new Uint8Array(await blob.arrayBuffer());
     if (u[0] !== 0xFF || u[1] !== 0xD8 || u.length >= minBytes) return blob;
+    const at = u[2] === 0xFF && u[3] === 0xE0 ? 4 + ((u[4] << 8) | u[5]) : 2;   // keep the JFIF header first
     const segs = []; let need = minBytes - u.length + 64;
     while (need > 0) { const n = Math.min(65533, Math.max(16, need - 4)), seg = new Uint8Array(4 + n); seg[0] = 0xFF; seg[1] = 0xFE; seg[2] = (n + 2) >> 8; seg[3] = (n + 2) & 255; seg.fill(0x20, 4); segs.push(seg); need -= seg.length; }
-    return new Blob([u.subarray(0, 2), ...segs, u.subarray(2)], { type: 'image/jpeg' });
+    return new Blob([u.subarray(0, at), ...segs, u.subarray(at)], { type: 'image/jpeg' });
+  }
+  // Write the print resolution (DPI) into the JPEG header; some forms (e.g. PAN at 200 DPI) check it.
+  async function setJpegDpi(blob, dpi) {
+    const u = new Uint8Array(await blob.arrayBuffer());
+    if (!dpi || u[0] !== 0xFF || u[1] !== 0xD8) return blob;
+    if (u[2] === 0xFF && u[3] === 0xE0 && String.fromCharCode(u[6], u[7], u[8], u[9]) === 'JFIF') { u[13] = 1; u[14] = dpi >> 8; u[15] = dpi & 255; u[16] = dpi >> 8; u[17] = dpi & 255; return new Blob([u], { type: 'image/jpeg' }); }
+    const app0 = new Uint8Array([0xFF, 0xE0, 0, 16, 0x4A, 0x46, 0x49, 0x46, 0, 1, 1, 1, dpi >> 8, dpi & 255, dpi >> 8, dpi & 255, 0, 0]);
+    return new Blob([u.subarray(0, 2), app0, u.subarray(2)], { type: 'image/jpeg' });
   }
   // Best quality that fits under maxB; scales the image down step by step only when quality alone is not enough
   // (unless fixed: exact pixel size required). Pads JPEGs up to minB when a minimum size is required.
@@ -258,8 +267,9 @@
       }
       if (best) {
         let blob = best.blob;
+        if (o.dpi && o.fmt === 'jpg') blob = await setJpegDpi(blob, o.dpi);
         if (o.minB && blob.size < o.minB && o.fmt === 'jpg') blob = await padJpeg(blob, o.minB);
-        return { blob, w, h: hh, q: best.q, padded: blob !== best.blob };
+        return { blob, w, h: hh, q: best.q, padded: blob.size > best.blob.size + 64 };
       }
       if (o.fixed || Math.max(w, hh) <= 24) break;
       const f = Math.min(0.9, Math.sqrt(o.maxB / smallest.size) * 0.95);
@@ -290,17 +300,26 @@
   });
 
   // ================================================================ PHOTO & SIGNATURE FOR EXAM / JOB FORMS
-  // Presets: sizes widely reported for recent bank-exam forms, plus common photo sizes. Forms differ, so Custom is always there.
+  // Ready-made sizes. Only numbers that official pages or several sources agree on; forms change, so Custom is always there.
+  // dpi: written into the JPEG header. head: chin-to-top-of-head share of the height (draws a face guide). sheet: offer a 4×6 in print sheet.
   const FORM_SIZES = [
-    ['photo', 'Photo · 200×230 px · 20–50 KB (bank exams)', 200, 230, 20, 50],
-    ['sign', 'Signature · 140×60 px · 10–20 KB (bank exams)', 140, 60, 10, 20],
-    ['thumb', 'Thumb impression · 240×240 px · 20–50 KB', 240, 240, 20, 50],
-    ['decl', 'Handwritten declaration · 800×400 px · 50–100 KB', 800, 400, 50, 100],
-    ['passport', 'Passport-size photo · 3.5×4.5 cm (413×531 px) · 20–50 KB', 413, 531, 20, 50],
-    ['square', 'Square photo · 600×600 px · 20–200 KB', 600, 600, 20, 200],
-    ['custom', 'Custom size…', 0, 0, 0, 0],
+    { k: 'photo', l: 'Photo · 200×230 px · 20–50 KB (bank exams)', w: 200, h: 230, min: 20, max: 50 },
+    { k: 'sign', l: 'Signature · 140×60 px · 10–20 KB (bank exams)', w: 140, h: 60, min: 10, max: 20, ink: 1 },
+    { k: 'thumb', l: 'Thumb impression · 240×240 px · 20–50 KB', w: 240, h: 240, min: 20, max: 50, ink: 1 },
+    { k: 'decl', l: 'Handwritten declaration · 800×400 px · 50–100 KB', w: 800, h: 400, min: 50, max: 100, ink: 1 },
+    { k: 'passport', l: 'Passport-size photo · 3.5×4.5 cm (413×531 px) · 20–50 KB', w: 413, h: 531, min: 20, max: 50, dpi: 300 },
+    { k: 'square', l: 'Square photo · 600×600 px · 20–200 KB', w: 600, h: 600, min: 20, max: 200 },
+    { k: 'ssc-sign', l: 'SSC signature · 4.0×2.0 cm (315×157 px) · 10–20 KB', w: 315, h: 157, min: 10, max: 20, ink: 1, dpi: 200 },
+    { k: 'upsc-photo', l: 'UPSC photo · 600×772 px · 20–200 KB', w: 600, h: 772, min: 20, max: 200 },
+    { k: 'upsc-sign', l: 'UPSC signature (signed 3 times) · 480×420 px · 20–100 KB', w: 480, h: 420, min: 20, max: 100, ink: 1 },
+    { k: 'pan-photo', l: 'PAN card photo · 2.5×3.5 cm at 200 DPI (197×276 px) · under 20 KB', w: 197, h: 276, min: 0, max: 20, dpi: 200 },
+    { k: 'pan-sign', l: 'PAN card signature · 4.5×2 cm at 200 DPI (354×157 px) · under 10 KB', w: 354, h: 157, min: 0, max: 10, ink: 1, dpi: 200 },
+    { k: 'us-passport', l: 'US passport photo · 2×2 in (600×600 px)', w: 600, h: 600, min: 0, max: 240, dpi: 300, head: [0.5, 0.69], sheet: 1, free: 1 },
+    { k: 'us-visa', l: 'US visa photo (DS-160) · 600×600 px · under 240 KB', w: 600, h: 600, min: 0, max: 240, dpi: 300, head: [0.5, 0.69], sheet: 1 },
+    { k: 'schengen', l: 'Schengen visa photo · 35×45 mm (413×531 px)', w: 413, h: 531, min: 0, max: 500, dpi: 300, head: [0.71, 0.8], sheet: 1, free: 1 },
+    { k: 'custom', l: 'Custom size…', w: 0, h: 0, min: 0, max: 0 },
   ];
-  const INKY = new Set(['sign', 'thumb', 'decl']);
+  const sizeOf = k => FORM_SIZES.find(x => x.k === k);
   // Signature / thumb clean-up: grey scale, paper to pure white, ink to dark
   function cleanInk(src) {
     const c = AT.canvas(src.width, src.height), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, 0, 0);
@@ -311,49 +330,73 @@
     for (let i = 0; i < n; i++) { let v = (L[i] - ink) / span * 255; v = v > 225 ? 255 : v < 0 ? 0 : v; p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = v; p[i * 4 + 3] = 255; }
     x.putImageData(d, 0, 0); return c;
   }
-  AT.tool('exam-photo-signature-resizer', root => AT.singleFile(root, { accept: IMG, label: 'a photo or signature', onFile: async (file, area) => {
-    const img = await AT.loadImage(file), [nw, nh] = nat(img);
-    const ds = Math.min(1, 1400 / Math.max(nw, nh)), disp = AT.scaleImage(img, nw * ds, nh * ds);
-    disp.style.cssText = 'max-width:100%;max-height:60vh;width:auto;height:auto';
-    const wrap = h('div', { class: 'pagewrap' }, disp), cb = cropBox(wrap, nw, nh, () => {});
-    let preset = 'photo';
-    const f = AT.fields([
-      { n: 'preset', t: 'select', l: 'Size the form asks for', v: 'photo', o: FORM_SIZES.map(p => [p[0], p[1]]), w: 1 },
-      { n: 'w', t: 'number', l: 'Width (px)', v: 200, min: 10, max: 5000 },
-      { n: 'h', t: 'number', l: 'Height (px)', v: 230, min: 10, max: 5000 },
-      { n: 'min', t: 'number', l: 'Minimum size (KB)', v: 20, min: 0, step: 'any' },
-      { n: 'max', t: 'number', l: 'Maximum size (KB)', v: 50, min: 1, step: 'any' },
-      { n: 'clean', t: 'check', l: 'Clean up signature or thumb (white paper, dark ink)', v: false, w: 1 },
-    ], v => {
-      if (v.preset !== preset) {
-        preset = v.preset; const p = FORM_SIZES.find(x => x[0] === v.preset);
-        if (p && p[2]) { f.set('w', p[2]); f.set('h', p[3]); f.set('min', p[4]); f.set('max', p[5]); f.set('clean', INKY.has(p[0])); }
-      } else if (preset !== 'custom') {
-        const p = FORM_SIZES.find(x => x[0] === preset);
-        if (p && (v.w !== p[2] || v.h !== p[3] || v.min !== p[4] || v.max !== p[5])) { preset = 'custom'; f.set('preset', 'custom'); }
-      }
-      const g = f.get(); if (g.w > 0 && g.h > 0) cb.setRatio(g.w / g.h);
-    });
-    cb.setRatio(200 / 230);
-    const work = h('div');
-    const go = async () => {
-      work.replaceChildren();
-      try {
-        const o = f.get(), W = Math.round(o.w), H = Math.round(o.h);
-        if (!(W >= 10 && H >= 10)) throw new AT.UserError('Enter the width and height in pixels.');
-        if (!(o.max > 0) || o.min >= o.max) throw new AT.UserError('Check the size range: the maximum KB must be larger than the minimum.');
-        const b = cb.get(), c = AT.canvas(b.w, b.h); c.getContext('2d').drawImage(img, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h);
-        let out = AT.scaleImage(c, W, H); if (o.clean) out = cleanInk(out);
-        const r = await fitToSize(out, { w: W, h: H, maxB: kbMax(o.max), minB: o.min > 0 ? kbMin(o.min) : 0, fmt: 'jpg', fixed: true, kb: o.max });
-        const size = r.blob.size, ok = size <= kbMax(o.max) && (!o.min || size >= kbMin(o.min));
-        AT.results(work, [{ name: `${base(file)}-${W}x${H}.jpg`, blob: r.blob, preview: true }], { title: `${W}×${H} px · ${(size / 1024).toFixed(1)} KB ${ok ? '— within ' + (o.min ? o.min + '–' : 'under ') + o.max + ' KB' : ''}` });
-        AT.track();
-      } catch (e) { AT.showError(work, e); }
-    };
-    area.append(h('div', { class: 'stage' }, wrap),
-      h('p', { class: 'note', html: ic('info') + ' Drag the box to choose what to keep: the face and shoulders for a photo, just the signature for a signature. Its shape matches the size you pick.' }),
-      f.el, h('div', { class: 'actbar stick' }, btn('Resize for the form', 'scaling', go, 'btn btn-p btn-lg')), work);
-  } }));
+  // 4×6 inch print sheet at 300 DPI with as many copies as fit, and thin cut lines
+  async function printSheet(photo) {
+    const SW = 1800, SH = 1200, w = photo.width, hh = photo.height;
+    let gap = 12; if (Math.floor((SW + gap) / (w + gap)) < Math.floor(SW / w) || Math.floor((SH + gap) / (hh + gap)) < Math.floor(SH / hh)) gap = 0;
+    const cols = Math.max(1, Math.floor((SW + gap) / (w + gap))), rows = Math.max(1, Math.floor((SH + gap) / (hh + gap)));
+    const ox = Math.round((SW - cols * w - (cols - 1) * gap) / 2), oy = Math.round((SH - rows * hh - (rows - 1) * gap) / 2);
+    const c = AT.canvas(SW, SH), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, SW, SH);
+    x.strokeStyle = '#bdbdbd'; x.lineWidth = 1;
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) { const px = ox + q * (w + gap), py = oy + r * (hh + gap); x.drawImage(photo, px, py); x.strokeRect(px + 0.5, py + 0.5, w - 1, hh - 1); }
+    return { blob: await setJpegDpi(await AT.toBlob(c, 'image/jpeg', 0.95), 300), copies: cols * rows };
+  }
+  AT.tool('exam-photo-signature-resizer', root => {
+    const def = JSON.parse(root.dataset.defaults || '{}'), start = sizeOf(def.preset) || FORM_SIZES[0];
+    return AT.singleFile(root, { accept: IMG, label: 'a photo or signature', onFile: async (file, area) => {
+      const img = await AT.loadImage(file), [nw, nh] = nat(img);
+      const ds = Math.min(1, 1400 / Math.max(nw, nh)), disp = AT.scaleImage(img, nw * ds, nh * ds);
+      disp.style.cssText = 'max-width:100%;max-height:60vh;width:auto;height:auto';
+      const wrap = h('div', { class: 'pagewrap' }, disp), cb = cropBox(wrap, nw, nh, () => {});
+      const guide = h('div', { class: 'faceguide', 'aria-hidden': 'true' }); $('.selbox', wrap).append(guide);
+      const showGuide = p => {
+        guide.hidden = !(p && p.head); if (guide.hidden) return;
+        const hf = (p.head[0] + p.head[1]) / 2, top = (1 - hf) * 0.42, ar = p.w / p.h;
+        Object.assign(guide.style, { top: top * 100 + '%', height: hf * 100 + '%', width: Math.min(96, hf * 0.74 / ar * 100) + '%', left: (100 - Math.min(96, hf * 0.74 / ar * 100)) / 2 + '%' });
+      };
+      let preset = start.k;
+      const f = AT.fields([
+        { n: 'preset', t: 'select', l: 'Size the form asks for', v: start.k, o: FORM_SIZES.map(p => [p.k, p.l]), w: 1 },
+        { n: 'w', t: 'number', l: 'Width (px)', v: start.w, min: 10, max: 5000 },
+        { n: 'h', t: 'number', l: 'Height (px)', v: start.h, min: 10, max: 5000 },
+        { n: 'min', t: 'number', l: 'Minimum size (KB)', v: start.min, min: 0, step: 'any' },
+        { n: 'max', t: 'number', l: 'Maximum size (KB)', v: start.max, min: 1, step: 'any' },
+        { n: 'clean', t: 'check', l: 'Clean up signature or thumb (white paper, dark ink)', v: !!start.ink, w: 1 },
+      ], v => {
+        if (v.preset !== preset) {
+          preset = v.preset; const p = sizeOf(v.preset);
+          if (p && p.w) { f.set('w', p.w); f.set('h', p.h); f.set('min', p.min); f.set('max', p.max); f.set('clean', !!p.ink); }
+        } else if (preset !== 'custom') {
+          const p = sizeOf(preset);
+          if (p && (v.w !== p.w || v.h !== p.h || v.min !== p.min || v.max !== p.max)) { preset = 'custom'; f.set('preset', 'custom'); }
+        }
+        const g = f.get(); if (g.w > 0 && g.h > 0) cb.setRatio(g.w / g.h);
+        showGuide(sizeOf(preset));
+      });
+      cb.setRatio(start.w / start.h); showGuide(start);
+      const work = h('div');
+      const go = async () => {
+        work.replaceChildren();
+        try {
+          const o = f.get(), W = Math.round(o.w), H = Math.round(o.h), p = sizeOf(preset);
+          if (!(W >= 10 && H >= 10)) throw new AT.UserError('Enter the width and height in pixels.');
+          if (!(o.max > 0) || o.min >= o.max) throw new AT.UserError('Check the size range: the maximum KB must be larger than the minimum.');
+          const b = cb.get(), c = AT.canvas(b.w, b.h); c.getContext('2d').drawImage(img, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h);
+          let out = AT.scaleImage(c, W, H); if (o.clean) out = cleanInk(out);
+          const r = await fitToSize(out, { w: W, h: H, maxB: kbMax(o.max), minB: o.min > 0 ? kbMin(o.min) : 0, fmt: 'jpg', fixed: true, kb: o.max, dpi: p && p.dpi });
+          const size = r.blob.size, ok = size <= kbMax(o.max) && (!o.min || size >= kbMin(o.min));
+          const items = [{ name: `${base(file)}-${W}x${H}.jpg`, blob: r.blob, preview: true }];
+          if (p && p.sheet) { const sh = await printSheet(out); items.push({ name: `${base(file)}-print-4x6.jpg`, blob: sh.blob, note: `${sh.copies} copies on a 4×6 in photo print` }); }
+          const rule = p && p.free ? '' : ok ? (o.min ? ` — within ${o.min}–${o.max} KB` : ` — under ${o.max} KB`) : '';
+          AT.results(work, items, { title: `${W}×${H} px · ${(size / 1024).toFixed(1)} KB${rule}${p && p.dpi ? ' · ' + p.dpi + ' DPI' : ''}` });
+          AT.track();
+        } catch (e) { AT.showError(work, e); }
+      };
+      area.append(h('div', { class: 'stage' }, wrap),
+        h('p', { class: 'note', html: ic('info') + ' Drag the box to choose what to keep: the face and shoulders for a photo, just the signature for a signature. Its shape matches the size you pick. For passport and visa photos, fit your head (chin to top of hair) inside the dashed oval.' }),
+        f.el, h('div', { class: 'actbar stick' }, btn('Resize for the form', 'scaling', go, 'btn btn-p btn-lg')), work);
+    } });
+  });
 
   // ================================================================ RESIZE
   const PRESETS = [['1080x1080', 'Instagram post · 1080×1080'], ['1080x1350', 'Instagram portrait · 1080×1350'], ['1080x1920', 'Story / Reel / TikTok · 1080×1920'], ['1200x630', 'Facebook / LinkedIn share · 1200×630'],
