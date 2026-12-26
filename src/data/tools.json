@@ -4851,7 +4851,9 @@
    "discount-calculator",
    "percentage-calculator",
    "invoice-generator"
-  ]
+  ],
+  "chip": "Any price",
+  "variantLabel": "Fees on"
  },
  {
   "slug": "ebay-fee-calculator",
@@ -5159,7 +5161,7 @@
   "lead": "Free 2026 US 1099 tax calculator: 15.3% self-employment tax, federal brackets, QBI deduction, state tax and your Q1–Q4 estimated payments.",
   "desc": "2026 self-employment tax, federal and state income tax and quarterly payments",
   "k": "1099 self employment tax freelancer quarterly estimated irs qbi 2026 us",
-  "about": "<p>Enter your 1099 income, business expenses and filing status to estimate your 2026 self-employment tax (Social Security and Medicare), federal income tax with the 2026 brackets and standard deduction, the 20% QBI deduction and an approximate state tax. You also get your four quarterly estimated payments and due dates.</p>",
+  "about": "<p>Enter your 1099 income, business expenses and filing status to estimate your 2026 self-employment tax (Social Security and Medicare), federal income tax with the 2026 brackets and standard deduction, the 20% QBI deduction and state tax: the real 2026 brackets for California, New York State and New York City, or a flat rate for other states. You also get your four quarterly estimated payments and due dates.</p>",
   "steps": [
    "Enter your 2026 1099 income and deductible business expenses.",
    "Pick your filing status, your state and any retirement contributions.",
@@ -5176,7 +5178,7 @@
    },
    {
     "q": "Is this tax estimate exact?",
-    "a": "No. It is a planning estimate based on 2026 federal figures and a simplified state rate. Credits, other income and local rules can change your bill, so check with a tax professional before you file."
+    "a": "No. It is a planning estimate based on 2026 federal figures and 2026 state rules (California, New York and NYC brackets, or a flat rate for other states). Credits, other income and local rules can change your bill, so check with a tax professional before you file."
    },
    {
     "q": "Why is self-employment tax multiplied by 92.35%?",
@@ -5198,7 +5200,13 @@
    "compound-interest-calculator",
    "percentage-calculator",
    "loan-emi-calculator"
-  ]
+  ],
+  "scripts": [
+   "tax-us",
+   "finance"
+  ],
+  "chip": "All states",
+  "variantLabel": "Your state"
  },
  {
   "slug": "hourly-to-salary-calculator",

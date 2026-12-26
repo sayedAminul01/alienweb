@@ -184,36 +184,32 @@
   }));
 
   // ================================================================ US 1099 SELF-EMPLOYMENT TAX (tax year 2026)
-  const TAX_YEAR = 2026, SS_CAP = 184500;
-  const BRACKETS = {
-    single: { std: 16100, t: [[12400, .10], [50400, .12], [105700, .22], [201775, .24], [256225, .32], [640600, .35], [Infinity, .37]] },
-    mfj: { std: 32200, t: [[24800, .10], [100800, .12], [211400, .22], [403550, .24], [512450, .32], [768700, .35], [Infinity, .37]] },
-    hoh: { std: 24150, t: [[17700, .10], [67450, .12], [105700, .22], [201750, .24], [256200, .32], [640600, .35], [Infinity, .37]] },
-  };
-  const progTax = (inc, tiers) => { let tax = 0, prev = 0; for (const [lim, r] of tiers) { if (inc <= prev) break; tax += (Math.min(inc, lim) - prev) * r; prev = lim; } return tax; };
-  AT.tool('freelance-tax-calculator', root => calc(root, {
+  // Tax rules live in tax-us.js (shared with the state pages that build.mjs writes)
+  AT.tool('freelance-tax-calculator', root => {
+    const T = window.USTax; if (!T) { root.textContent = 'The tax engine did not load. Reload the page.'; return; }
+    const Y = T.YEAR;
+    return calc(root, {
     fields: [
-      { n: 'gross', t: 'number', l: `Gross 1099 income in ${TAX_YEAR} ($)`, v: 95000, min: 0, step: 'any' }, { n: 'exp', t: 'number', l: 'Deductible business expenses ($)', v: 12000, min: 0, step: 'any' },
+      { n: 'gross', t: 'number', l: `Gross 1099 income in ${Y} ($)`, v: 95000, min: 0, step: 'any' }, { n: 'exp', t: 'number', l: 'Deductible business expenses ($)', v: 12000, min: 0, step: 'any' },
       { n: 'st', t: 'select', l: 'Filing status', v: 'single', o: [['single', 'Single ($16,100 standard deduction)'], ['mfj', 'Married filing jointly ($32,200)'], ['hoh', 'Head of household ($24,150)']] },
-      { n: 'state', t: 'select', l: 'State income tax (approximate effective rate)', v: '0', o: [['0', '0% – TX, FL, WA, NV, WY, TN, SD, AK, NH'], ['3.07', '3.07% – Pennsylvania'], ['4.25', '4.25% – Michigan'], ['4.4', '4.40% – Colorado'], ['4.5', '4.50% – North Carolina'], ['4.95', '4.95% – Illinois'], ['5', '5.00% – Massachusetts / Utah'], ['5.39', '5.39% – Georgia'], ['6.5', '6.50% – New York (average effective)'], ['7.5', '7.50% – California (average effective)'], ['custom', 'Custom state rate…']] },
-      { n: 'sc', t: 'number', l: 'Custom state rate (%)', v: 5, min: 0, max: 15, step: 'any', show: v => v.state === 'custom' },
+      { n: 'state', t: 'select', l: 'State income tax', v: '0', o: T.STATES },
+      { n: 'sc', t: 'number', l: 'Your state’s income tax rate (%)', v: 5, min: 0, max: 15, step: 'any', show: v => v.state === 'custom' },
       { n: 'qbi', t: 'check', l: 'Apply the 20% QBI deduction (Section 199A)', v: true },
       { n: 'sep', t: 'number', l: 'Solo 401(k) / SEP-IRA / HSA contributions ($)', v: 0, min: 0, step: 'any' },
     ],
     compute(o, { extra, wide }) {
-      const m = v => money(v, 'USD'), profit = Math.max(0, pos(o.gross) - pos(o.exp)), seBase = profit * 0.9235;
-      const ss = Math.min(seBase, SS_CAP) * 0.124, med = seBase * 0.029, addMed = Math.max(0, seBase - (o.st === 'mfj' ? 250000 : 200000)) * 0.009, seTax = ss + med + addMed;
-      const b = BRACKETS[o.st], agi = Math.max(0, profit - (ss + med) / 2 - pos(o.sep)), preQbi = Math.max(0, agi - b.std);
-      const qbi = o.qbi ? Math.min(profit * 0.2, preQbi * 0.2) : 0, fed = progTax(Math.max(0, preQbi - qbi), b.t);
-      const stRate = (o.state === 'custom' ? pos(o.sc) : +o.state) / 100, stTax = Math.max(0, agi - b.std * 0.5) * stRate;
-      const total = seTax + fed + stTax, take = Math.max(0, profit - total), q = total / 4;
-      extra.replaceChildren(kv([['Net profit (income − expenses)', m(profit)], ['Self-employment tax (15.3%)', m(seTax)], ['Federal income tax', m(fed)], ['State income tax (estimate)', m(stTax)], ['Take-home after tax', m(take)]]));
-      wide.replaceChildren(h('p', { class: 'lbl', style: { margin: '18px 0 8px' } }, `Estimated quarterly payments for ${TAX_YEAR} (Form 1040-ES)`),
-        table(['Payment', 'Due date', 'Amount'], [['Q1', `April 15, ${TAX_YEAR}`, m(q)], ['Q2', `June 15, ${TAX_YEAR}`, m(q)], ['Q3', `September 15, ${TAX_YEAR}`, m(q)], ['Q4', `January 15, ${TAX_YEAR + 1}`, m(q)]]),
-        h('p', { class: 'muted', style: { fontSize: '13px', marginTop: '10px' } }, `Uses ${TAX_YEAR} IRS brackets, standard deductions and the $${SS_CAP.toLocaleString('en-US')} Social Security wage base. It is an estimate, not tax advice: credits, other income and state rules can change your result.`));
-      return [['Quarterly estimated payment', m(q), 1], ['Total tax for the year', m(total)], ['Effective tax rate', pct(profit > 0 ? total / profit * 100 : 0, 1)], ['Monthly take-home', m(take / 12)]];
+      const m = v => money(v, 'USD'), r = T.compute(o), hasSt = r.stTax > 0;
+      extra.replaceChildren(kv([['Net profit (income − expenses)', m(r.profit)], ['Self-employment tax (15.3%)', m(r.seTax)], ['Federal income tax', m(r.fed)],
+        ...(r.parts.length ? r.parts.map(([k, v]) => [k, m(v)]) : [['State income tax', m(0)]]), ['Take-home after tax', m(r.take)]]));
+      const head = ['Payment', 'Due date', 'Federal (1040-ES)'].concat(hasSt ? [`${r.stateName}`, 'Total'] : []);
+      wide.replaceChildren(h('p', { class: 'lbl', style: { margin: '18px 0 8px' } }, `Estimated quarterly payments for ${Y}`),
+        table(head, r.quarters.map(q => [q.q, q.due, m(q.fed)].concat(hasSt ? [m(q.state), m(q.total)] : []))),
+        h('p', { class: 'muted', style: { fontSize: '13px', marginTop: '10px' } }, `Uses ${Y} IRS brackets, standard deductions and the $${T.SS_CAP.toLocaleString('en-US')} Social Security wage base${o.state === 'CA' ? ', and California’s 2026 brackets, $' + (T.CA.std[o.st] || T.CA.std.single).toLocaleString('en-US') + ' standard deduction, exemption credit and 30/40/0/30% payment schedule' : o.state === 'NY' || o.state === 'NYC' ? ', and New York’s 2026 rate schedule, standard deduction and high-income recapture' + (o.state === 'NYC' ? ', the NYC resident tax and the MCTMT (not the NYC Unincorporated Business Tax)' : '') : ''}. It is an estimate, not tax advice: credits, other income and local taxes can change your bill.`));
+      const same = r.quarters.every(q => Math.abs(q.total - r.quarters[0].total) < 0.5);
+      return [[same ? 'Quarterly estimated payment' : 'First payment (April 15)', m(r.quarters[0].total), 1], ['Total tax for the year', m(r.total)], ['Effective tax rate', pct(r.rate * 100, 1)], ['Monthly take-home', m(r.take / 12)]];
     },
-  }));
+  });
+  });
 
   // ================================================================ HOURLY ⇄ SALARY
   AT.tool('hourly-to-salary-calculator', root => calc(root, {
