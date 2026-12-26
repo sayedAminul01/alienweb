@@ -16,7 +16,8 @@
       if (!list.includes(i)) continue;
       const c = await AT.renderPage(js, i, { scale: dpi / 72 });
       if (mode !== 'color') toGray(c, mode === 'bw');
-      const png = mode === 'bw';
+      if (mode === 'bw') { addBwPage(out, c, vp.width, vp.height); if (i % 3 === 0) await AT.tick(); continue; }
+      const png = false;
       const blob = await AT.toBlob(c, png ? 'image/png' : 'image/jpeg', q);
       const buf = new Uint8Array(await blob.arrayBuffer());
       const img = png ? await out.embedPng(buf) : await out.embedJpg(buf);
@@ -25,6 +26,15 @@
     }
     js.destroy();
     return out;
+  }
+  /** Add a page holding a black-and-white canvas as a 1-bit image (Flate): pure black and white pages stay sharp and tiny. */
+  function addBwPage(out, c, pw, ph) {
+    const w = c.width, hh = c.height, d = c.getContext('2d').getImageData(0, 0, w, hh).data, row = (w + 7) >> 3, bits = new Uint8Array(row * hh);
+    for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4] >= 128) bits[y * row + (x >> 3)] |= 0x80 >> (x & 7);   // 1 = white
+    const { pushGraphicsState, popGraphicsState, concatTransformationMatrix, drawObject } = PDFLib;
+    const ref = out.context.register(out.context.flateStream(bits, { Type: 'XObject', Subtype: 'Image', Width: w, Height: hh, ColorSpace: 'DeviceGray', BitsPerComponent: 1 }));
+    const page = out.addPage([pw, ph]), name = page.node.newXObject('BW', ref);
+    page.pushOperators(pushGraphicsState(), concatTransformationMatrix(pw, 0, 0, ph, 0, 0), drawObject(name), popGraphicsState());
   }
   function toGray(c, bw, threshold = 160) {
     const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height), a = d.data;
@@ -75,6 +85,8 @@
   // Upload forms count 1 KB as 1,000 or 1,024 bytes; the result is kept under target × 1,000 bytes so it passes either way.
   // First try to keep the text selectable (recompress the images inside); only if that is not enough, turn pages into images.
   const QPDF_OPT = ['--object-streams=generate', '--compress-streams=y', '--recompress-flate', '--compression-level=9', '--remove-unreferenced-resources=yes', 'IN', 'OUT'];
+  // 1-bit pages are tiny, so black & white can afford sharper resolutions
+  const BW_STEPS = [[300, 1], [240, 1], [200, 1], [150, 1], [120, 1], [100, 1], [84, 1], [72, 1], [62, 1], [52, 1], [44, 1]];
   const RASTER_STEPS = [[150, 0.75], [130, 0.7], [110, 0.62], [96, 0.55], [84, 0.5], [72, 0.45], [62, 0.4], [52, 0.35], [44, 0.3]];
   async function pdfToTarget(orig, maxB, { gray }, step) {
     if (orig.length <= maxB) return { bytes: orig, how: 'already under the target, original kept' };
@@ -86,15 +98,16 @@
       let b = await doc.save({ useObjectStreams: true });
       try { const q = await AT.qpdf(b, QPDF_OPT); if (q.length < b.length) b = q; } catch (e) { console.warn('qpdf pass skipped', e); }
       if (b.length < best.length) best = b;
-      if (b.length <= maxB) return { bytes: b, how: 'text kept selectable' };
+      if (b.length <= maxB) return { bytes: b, how: 'only the pictures inside were compressed, so any text stays selectable' };
     }
     // Pages as images: binary search over quality steps for the best quality that fits. Colour first; if colour would be
     // blurry (under 84 DPI) or cannot fit, also try black & white, which stays sharper at the same size.
     let tries = 0;
     const search = async mode => {
-      let lo = 0, hi = RASTER_STEPS.length - 1, found = null, smallest = null;
+      const steps = mode === 'bw' ? BW_STEPS : RASTER_STEPS;
+      let lo = 0, hi = steps.length - 1, found = null, smallest = null;
       while (lo <= hi) {
-        const mid = (lo + hi) >> 1, [dpi, q] = RASTER_STEPS[mid], from = Math.min(0.9, 0.38 + tries++ * 0.1);
+        const mid = (lo + hi) >> 1, [dpi, q] = steps[mid], from = Math.min(0.9, 0.38 + tries++ * 0.1);
         const d = await rasterize(orig, { dpi, q, mode, prog: { set: (p, t) => step(Math.min(0.95, from + p * 0.1), t) }, label: `Fitting the size (${dpi} DPI${mode === 'gray' ? ', black & white' : ''})` });
         const b = await d.save({ useObjectStreams: true });
         if (!smallest || b.length < smallest.length) smallest = b;
@@ -103,16 +116,23 @@
       return { found, smallest };
     };
     // "Black & white" ticked: pure black-and-white pages (PNG) first, which keep text sharp at a fraction of the size.
-    const order = gray ? ['bw', 'gray'] : ['color', 'gray'];
+    // If nothing fits in colour or greyscale, fall back to black & white rather than giving up.
+    const order = gray ? ['bw', 'gray'] : ['color', 'gray', 'bw'];
     let pick = null, smallest = null;
     for (const mode of order) {
-      if (pick && pick.dpi >= 84) break;
+      if (pick && (pick.dpi >= 84 || mode === 'bw')) break;
       const r = await search(mode);
       if (r.found && (!pick || r.found.dpi > pick.dpi)) pick = r.found;
       if (r.smallest && (!smallest || r.smallest.length < smallest.length)) smallest = r.smallest;
     }
+    // Colour this blurry is hard to read: use sharp black & white instead when it fits at 150 DPI or more.
+    if (!gray && pick && pick.mode !== 'bw' && pick.dpi < 72) {
+      const r = await search('bw');
+      if (r.found && r.found.dpi >= 150) pick = { ...r.found, auto: true };
+    }
     const NAMES = { color: '', gray: ', greyscale', bw: ', black & white' };
-    if (pick) return { bytes: pick.bytes, how: `pages turned into images at ${pick.dpi} DPI${NAMES[pick.mode]} to fit${pick.dpi < 84 && !gray ? ' · tip: tick “Black & white” for sharper text' : ''}` };
+    if (pick && pick.auto) return { bytes: pick.bytes, how: `pages turned into sharp black & white images at ${pick.dpi} DPI, because colour would be blurry at this size` };
+    if (pick) return { bytes: pick.bytes, how: `pages turned into images at ${pick.dpi} DPI${NAMES[pick.mode]} to fit${pick.dpi < 84 && !gray && pick.mode !== 'bw' ? ' · tip: tick “Black & white” for sharper text' : ''}` };
     if (smallest && smallest.length < best.length) best = smallest;
     return { bytes: best, tooBig: true };
   }
@@ -121,24 +141,59 @@
     return AT.fileTool(root, {
       accept: PDF, label: 'PDF files', thumbs: 'pdf', action: 'Compress to target size', actionIcon: 'minimize-2', zipName: 'compressed-pdfs.zip',
       fields: [
-        { n: 'kb', t: 'number', l: 'Target size (KB)', v: def.kb || 200, min: 10, step: 'any', hint: '1 MB = 1000 KB. Each PDF will be this size or smaller.' },
+        { n: 'kb', t: 'number', l: 'Target size (KB)', v: def.kb || 200, min: 2, step: 'any', hint: '1 MB = 1000 KB. Each PDF will be this size or smaller.' },
         { n: 'gray', t: 'check', l: 'Black & white (much smaller, good for scanned documents)', v: !!def.gray },
       ],
       note: `${ic('info')} Text stays selectable whenever possible. If the target is very small, pages are turned into images to fit, so text can no longer be copied.`,
       async run(items, o, prog) {
-        const target = +o.kb; if (!(target >= 10)) throw new AT.UserError('Enter a target size of at least 10 KB.');
+        const target = +o.kb; if (!(target >= 2)) throw new AT.UserError('Enter a target size of at least 2 KB.');
         const maxB = Math.floor(target * 1000), res = [];
         for (const [k, it] of items.entries()) {
           const step = (p, t) => prog.set((k + p) / items.length, `${it.file.name}: ${t}`);
           const orig = await bytesOf(it.file);
           const r = await pdfToTarget(orig, maxB, { gray: o.gray }, step);
           if (r.tooBig) {
-            if (items.length === 1) throw new AT.UserError(`This PDF can't fit in ${target} KB. The smallest version was ${AT.fmtBytes(r.bytes.length)}. Try “Black & white”, a larger target, or split it into parts with Split PDF.`);
+            if (items.length === 1) throw new AT.UserError(`This PDF can't fit in ${target} KB. The smallest version was ${AT.fmtBytes(r.bytes.length)}. Try a larger target, or split it into parts with Split PDF.`);
             AT.toast(`${it.file.name}: could not reach ${target} KB (smallest: ${AT.fmtBytes(r.bytes.length)})`, 'err'); continue;
           }
           res.push({ name: base(it.file) + `-${target >= 1000 && target % 1000 === 0 ? target / 1000 + 'mb' : target + 'kb'}.pdf`, blob: pdfBlob(r.bytes), orig: orig.length, note: r.how });
         }
         if (!res.length) throw new AT.UserError(`None of the PDFs could fit in ${target} KB. Try a larger target or “Black & white”.`);
+        return res;
+      },
+    });
+  });
+
+  const sizeName = kb => kb >= 1000 && kb % 1000 === 0 ? kb / 1000 + 'mb' : kb + 'kb';
+  /** One PDF file to a target size; used by the combined JPG + PDF tool. Throws a friendly error if it can't fit. */
+  AT.pdfToKB = async (file, target, { gray }, step) => {
+    const orig = await bytesOf(file), r = await pdfToTarget(orig, Math.floor(target * 1000), { gray }, step);
+    if (r.tooBig) throw new AT.UserError(`${file.name} can't fit in ${target} KB (smallest: ${AT.fmtBytes(r.bytes.length)}). Use a larger size, or split it with Split PDF.`);
+    return { name: base(file) + `-${sizeName(target)}.pdf`, blob: pdfBlob(r.bytes), orig: orig.length, note: r.how };
+  };
+  // ----------------------------------------------------------- COMPRESS JPG OR PDF TO ANY SIZE (images + PDFs together)
+  const isPdf = f => /pdf/i.test(f.type || '') || /\.pdf$/i.test(f.name || '');
+  AT.tool('compress-jpg-pdf-to-kb', root => {
+    const def = JSON.parse(root.dataset.defaults || '{}');
+    return AT.fileTool(root, {
+      accept: 'image/*,.heic,.heif,.jfif,' + PDF, label: 'JPG, PNG or PDF files', action: 'Compress to target size', actionIcon: 'minimize-2', zipName: 'compressed-files.zip',
+      fields: [
+        { n: 'kb', t: 'number', l: 'Target size (KB)', v: def.kb || 20, min: 2, step: 'any', hint: 'Type any size, for example 5, 10, 20 or 100. 1 MB = 1000 KB.' },
+        { n: 'gray', t: 'check', l: 'Black & white for PDFs (much smaller for scanned documents)', v: false },
+      ],
+      note: `${ic('info')} Photos come out as JPG and PDFs stay PDFs, each at or under your size with the best quality that fits. Files pass forms that count 1 KB as 1,000 or 1,024 bytes. Nothing is uploaded.`,
+      async run(items, o, prog) {
+        const target = +o.kb; if (!(target >= 2)) throw new AT.UserError('Enter a target size of at least 2 KB, for example 10.');
+        if (!AT.imageToKB) throw new AT.UserError('The image engine did not load. Reload the page and try again.');
+        const res = [], failed = [];
+        for (const [k, it] of items.entries()) {
+          const step = (p, t) => prog.set((k + p) / items.length, `${it.file.name}: ${t}`);
+          try {
+            if (isPdf(it.file)) res.push(await AT.pdfToKB(it.file, target, { gray: o.gray }, step));
+            else { step(0.2, 'compressing…'); res.push(await AT.imageToKB(it.file, target, { fmt: 'jpg' })); }
+          } catch (e) { if (items.length === 1) throw e; failed.push(e.message); }
+        }
+        if (failed.length) { if (!res.length) throw new AT.UserError(failed.join(' ')); AT.toast(failed.join(' '), 'err'); }
         return res;
       },
     });

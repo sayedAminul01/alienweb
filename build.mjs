@@ -29,7 +29,7 @@ if (Object.keys(BY).length !== TOOLS.length) problems.push('duplicate tool slug'
 for (const t of TOOLS) {
   for (const k of ['slug', 'cat', 'name', 'icon', 'kind', 'script', 'title', 'meta', 'lead', 'desc', 'about']) if (!t[k]) problems.push(`${t.slug}: missing "${k}"`);
   if (!CAT[t.cat]) problems.push(`${t.slug}: unknown category "${t.cat}"`);
-  if (!existsSync(join(ROOT, 'static/assets/js/tools', t.script + '.js'))) problems.push(`${t.slug}: script ${t.script}.js not found`);
+  for (const sc of t.scripts || [t.script]) if (!existsSync(join(ROOT, 'static/assets/js/tools', sc + '.js'))) problems.push(`${t.slug}: script ${sc}.js not found`);
   for (const r of t.related || []) if (!BY[r]) problems.push(`${t.slug}: related tool "${r}" does not exist`);
 }
 const grouped = new Set(CATS.flatMap(c => c.groups.flatMap(g => g.tools)));
@@ -302,7 +302,7 @@ ${adSlot('bottom')}
 <aside class="tside"><div class="sbox"><p class="sh">Popular tools</p>${POPULAR.filter(s => s !== t.slug).slice(0, 10).map(s => `<a href="${toolUrl(s)}" style="--c:${CAT[BY[s].cat].color}">${ic(BY[s].icon)}<span>${esc(toolName(BY[s]))}</span></a>`).join('')}</div>${adSlot('sidebar')}</aside>
 </div></div></main>`;
   write(`tools/${t.slug}.html`, page({
-    title: withBrand(t.title), desc: t.meta, path: toolUrl(t.slug), bodyClass: 'tool', curCat: t.cat, curTool: t.slug, main, scripts: [t.script], ads: true,
+    title: withBrand(t.title), desc: t.meta, path: toolUrl(t.slug), bodyClass: 'tool', curCat: t.cat, curTool: t.slug, main, scripts: t.scripts || [t.script], ads: true,
     ldList: [crumbLD(trail),
       { '@type': ['SoftwareApplication', 'WebApplication'], name: `${toolName(t)} – ${config.name}`, url: url(toolUrl(t.slug)), description: t.meta, applicationCategory: t.appCat || 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript and a modern web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: ORG },
       ...(faqs.length ? [faqLD(faqs)] : []),

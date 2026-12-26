@@ -432,9 +432,7 @@
    "repair-pdf",
    "ocr-pdf",
    "flatten-pdf",
-   "compare-pdf",
-   "merge-pdf",
-   "split-pdf"
+   "compress-jpg-pdf-to-kb"
   ]
  },
  {
@@ -468,7 +466,7 @@
    },
    {
     "q": "My PDF still won’t fit. What can I do?",
-    "a": "Turn on “Black & white”, which shrinks scanned documents a lot, or split a long PDF into parts with Split PDF and upload them separately if the form allows it."
+    "a": "The tool already switches to black & white when colour can’t fit. If it still doesn’t fit, choose a larger size, or split a long PDF into parts with Split PDF and upload them separately if the form allows it."
    },
    {
     "q": "Is my PDF uploaded anywhere?",
@@ -481,9 +479,140 @@
    "jpg-to-pdf",
    "grayscale-pdf",
    "compress-image-to-kb",
-   "merge-pdf"
+   "compress-jpg-pdf-to-kb"
   ],
   "lead": "Reduce a PDF to the size an upload form allows: 100 KB, 200 KB, 500 KB, 1 MB or any target. Keeps text selectable when possible. Free and private."
+ },
+ {
+  "cat": "pdf",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "icon": "minimize-2",
+  "variantOf": "compress-pdf-to-kb",
+  "slug": "compress-pdf-to-10kb",
+  "chip": "10 KB",
+  "defaults": {
+   "kb": 10,
+   "gray": true
+  },
+  "name": "Compress PDF to 10 KB",
+  "title": "Compress PDF to 10KB Online – Free, Under 10 KB",
+  "meta": "Reduce a one-page PDF to under 10 KB for forms with a tiny limit. Black & white pages keep text readable at a very small size. Free and private.",
+  "lead": "Reduce a one-page PDF to under 10 KB for forms with a tiny limit. Black & white pages keep text readable at a very small size. Free and private.",
+  "desc": "Make a one-page PDF under 10 KB",
+  "k": "compress pdf to 10kb 10 kb reduce pdf size under 10kb",
+  "about": "<p>10 KB is a very small limit, usually for a one-page document such as an ID card, a signature sheet or a short certificate. The page is saved as sharp black and white, which takes far less space than colour.</p>",
+  "steps": [
+   "Add one or more PDF files.",
+   "Keep the 10 KB target, or change it if your form allows a different size.",
+   "Click “Compress to target size” and download your PDF."
+  ],
+  "faqs": [
+   {
+    "q": "Can a PDF really be under 10 KB?",
+    "a": "Yes, for one page, and sometimes two, in black and white. Text and lines stay readable; photos inside the page become rough. More pages need a larger size or Split PDF."
+   },
+   {
+    "q": "Why is “Black & white” already ticked?",
+    "a": "At 10 KB, a colour page would have to be so blurry that it becomes hard to read. Pure black and white keeps letters crisp. Untick it if you need colour and can use a larger size."
+   }
+  ],
+  "related": [
+   "compress-pdf-to-kb",
+   "compress-jpg-pdf-to-kb",
+   "split-pdf",
+   "compress-pdf",
+   "grayscale-pdf",
+   "jpg-to-pdf"
+  ]
+ },
+ {
+  "cat": "pdf",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "icon": "minimize-2",
+  "variantOf": "compress-pdf-to-kb",
+  "slug": "compress-pdf-to-20kb",
+  "chip": "20 KB",
+  "defaults": {
+   "kb": 20,
+   "gray": true
+  },
+  "name": "Compress PDF to 20 KB",
+  "title": "Compress PDF to 20KB Online – Reduce PDF Under 20 KB",
+  "meta": "Reduce a PDF to under 20 KB for exam and government forms. Sharp black & white pages keep one or two scanned pages readable. Free, nothing uploaded.",
+  "lead": "Reduce a PDF to under 20 KB for exam and government forms. Sharp black & white pages keep one or two scanned pages readable. Free, nothing uploaded.",
+  "desc": "Make a PDF under 20 KB for exam and job forms",
+  "k": "compress pdf to 20kb 20 kb reduce pdf size under 20kb",
+  "about": "<p>20 KB limits are common for small documents such as a caste certificate, an ID card or a signed declaration. One or two scanned pages fit in sharp black and white, with text that stays easy to read.</p>",
+  "steps": [
+   "Add one or more PDF files.",
+   "Keep the 20 KB target, or change it if your form allows a different size.",
+   "Click “Compress to target size” and download your PDF."
+  ],
+  "faqs": [
+   {
+    "q": "How many pages fit in 20 KB?",
+    "a": "Usually one or two scanned pages in black and white. A typed PDF without pictures can hold more, because text takes very little space."
+   },
+   {
+    "q": "My certificate has a colour stamp. Should I keep colour?",
+    "a": "Most forms accept a black-and-white scan, and colour needs much more room. If colour is required, untick “Black & white” and try a larger size."
+   }
+  ],
+  "related": [
+   "compress-pdf-to-kb",
+   "compress-jpg-pdf-to-kb",
+   "split-pdf",
+   "compress-pdf",
+   "grayscale-pdf",
+   "jpg-to-pdf"
+  ]
+ },
+ {
+  "cat": "pdf",
+  "kind": "file",
+  "script": "pdf-optimize",
+  "appCat": "BusinessApplication",
+  "icon": "minimize-2",
+  "variantOf": "compress-pdf-to-kb",
+  "slug": "compress-pdf-to-50kb",
+  "chip": "50 KB",
+  "defaults": {
+   "kb": 50
+  },
+  "name": "Compress PDF to 50 KB",
+  "title": "Compress PDF to 50KB Online – Reduce PDF Under 50 KB",
+  "meta": "Reduce a PDF to under 50 KB for application forms and portals, at the best quality that fits. Text stays selectable when possible. Free and private.",
+  "lead": "Reduce a PDF to under 50 KB for application forms and portals, at the best quality that fits. Text stays selectable when possible. Free and private.",
+  "desc": "Make a PDF under 50 KB for application portals",
+  "k": "compress pdf to 50kb 50 kb reduce pdf size under 50kb",
+  "about": "<p>50 KB is a frequent limit for single documents on application portals: a mark sheet, an address proof or a short letter. Typed PDFs often fit while keeping their text selectable; scanned pages fit in black and white.</p>",
+  "steps": [
+   "Add one or more PDF files.",
+   "Keep the 50 KB target, or change it if your form allows a different size.",
+   "Click “Compress to target size” and download your PDF."
+  ],
+  "faqs": [
+   {
+    "q": "Will my scanned page be readable at 50 KB?",
+    "a": "Yes. A scanned A4 page in black and white usually needs 10–30 KB, so one to three pages stay clear. In colour, 50 KB fits about one page at lower sharpness."
+   },
+   {
+    "q": "Why did my typed PDF stay the same size?",
+    "a": "If it was already under 50 KB, the original is kept unchanged so nothing is lost."
+   }
+  ],
+  "related": [
+   "compress-pdf-to-kb",
+   "compress-jpg-pdf-to-kb",
+   "split-pdf",
+   "compress-pdf",
+   "grayscale-pdf",
+   "jpg-to-pdf"
+  ]
  },
  {
   "cat": "pdf",
@@ -1880,7 +2009,7 @@
    "resize-image",
    "crop-image",
    "heic-to-jpg",
-   "image-converter"
+   "compress-jpg-pdf-to-kb"
   ],
   "lead": "Reduce a JPG or photo to the size in KB you need: 20 KB, 50 KB, 100 KB or any target. Keeps the best quality that fits. Free, private, no upload."
  },
@@ -2214,6 +2343,46 @@
   "script": "image",
   "appCat": "MultimediaApplication",
   "icon": "scaling",
+  "slug": "compress-image-to-5kb",
+  "variantOf": "compress-image-to-kb",
+  "name": "Compress Image to 5 KB",
+  "chip": "5 KB",
+  "title": "Compress Image to 5KB Online – JPG Under 5 KB",
+  "meta": "Reduce a photo or signature to under 5 KB as a JPG for forms with a tiny upload limit. Keeps it as clear as possible. Free, nothing uploaded.",
+  "desc": "Make a photo or signature JPG under 5 KB",
+  "k": "compress image to 5kb jpg under 5 kb signature photo 5kb reduce size",
+  "about": "<p>5 KB is the smallest limit most people meet, usually for a signature or a tiny thumbnail. That is too little for a full phone photo, so the image is also made smaller in pixels, which keeps it far clearer than squeezing a big picture. A signature on white paper fits easily.</p>",
+  "steps": [
+   "Add one or more images (JPG, PNG, WebP or iPhone HEIC).",
+   "Keep the 5 KB target, or change it if your form allows a different size.",
+   "Click “Compress to target size” and download your JPG."
+  ],
+  "faqs": [
+   {
+    "q": "How big can a 5 KB photo be?",
+    "a": "Roughly 100–150 pixels wide for a face photo. If your form also gives an exact pixel size, set it in “Max width or height”, or use the Exam Photo & Signature Resizer, which crops to the exact size."
+   },
+   {
+    "q": "My signature looks grey and blotchy at 5 KB. What can I do?",
+    "a": "Grey paper and shadows take a lot of space. The Exam Photo & Signature Resizer turns the paper pure white and the ink dark, which makes a signature both clearer and smaller."
+   }
+  ],
+  "related": [
+   "compress-image-to-kb",
+   "exam-photo-signature-resizer",
+   "compress-jpg-pdf-to-kb",
+   "compress-image-to-10kb",
+   "resize-image",
+   "crop-image"
+  ],
+  "lead": "Reduce a photo or signature to under 5 KB as a JPG for forms with a tiny upload limit. Keeps it as clear as possible. Free, nothing uploaded."
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "appCat": "MultimediaApplication",
+  "icon": "scaling",
   "slug": "compress-image-to-10kb",
   "variantOf": "compress-image-to-kb",
   "name": "Compress Image to 10 KB",
@@ -2407,6 +2576,60 @@
    "crop-image",
    "jpg-to-pdf"
   ]
+ },
+ {
+  "cat": "image",
+  "kind": "file",
+  "script": "image",
+  "scripts": [
+   "image",
+   "pdf-optimize"
+  ],
+  "appCat": "MultimediaApplication",
+  "icon": "minimize-2",
+  "slug": "compress-jpg-pdf-to-kb",
+  "name": "Compress JPG & PDF to KB",
+  "title": "Compress JPG & PDF to KB Online – 5 KB, 10 KB, 20 KB, Any Size",
+  "meta": "Type any size, like 5 KB, 10 KB or 50 KB, and compress JPG, PNG and PDF files to it together. Best quality that fits, free, nothing uploaded.",
+  "desc": "Compress photos and PDFs to any size you type, together",
+  "k": "compress jpg and pdf to kb file size reducer 5kb 10kb 15kb 20kb 30kb 50kb 100kb reduce file size online",
+  "about": "<p>Forms often want a photo, a signature and a few PDF documents, each under a size limit. Add them all here, type the size, for example 10 KB, and every file comes back at or under it. Photos are saved as JPG; PDFs stay PDFs.</p><p>Each file keeps the best quality that fits. Photos are first compressed and only made smaller in pixels if needed. PDFs first have their pictures compressed so the text stays sharp; only very small targets turn the pages into images. For scanned PDFs, “Black & white” keeps the text crisp at a fraction of the size.</p>",
+  "steps": [
+   "Add your JPG, PNG, HEIC or PDF files: you can mix them.",
+   "Type the size you need in KB, for example 5, 10, 20 or 100.",
+   "Click “Compress to target size” and download each file, or all of them as a ZIP."
+  ],
+  "faqs": [
+   {
+    "q": "What is the smallest size I can choose?",
+    "a": "You can type anything from 2 KB. Photos and signatures fit almost any size because they can be made smaller in pixels. A PDF needs more room: about 5–10 KB per page in black and white, or more in colour."
+   },
+   {
+    "q": "Can I compress JPG and PDF files at the same time?",
+    "a": "Yes. Add both kinds together. Each file is compressed to your size on its own, so one large PDF does not affect your photos."
+   },
+   {
+    "q": "Why did one of my PDFs not fit?",
+    "a": "Some PDFs, such as long scans, can’t fit a very small size and stay readable, even in black and white. Choose a larger size, or split the PDF into parts with Split PDF. The other files are still compressed."
+   },
+   {
+    "q": "Will my photo keep its width and height?",
+    "a": "If compression alone reaches the size, yes. For very small targets such as 5 KB, the photo is also made smaller in pixels, because that keeps it much clearer than heavy compression."
+   },
+   {
+    "q": "Are my files uploaded to a server?",
+    "a": "No. Everything runs in your browser, so your photos and documents never leave your device."
+   }
+  ],
+  "related": [
+   "compress-image-to-kb",
+   "compress-pdf-to-kb",
+   "exam-photo-signature-resizer",
+   "compress-image-to-5kb",
+   "compress-pdf-to-10kb",
+   "jpg-to-pdf"
+  ],
+  "lead": "Type any size, like 5 KB, 10 KB or 50 KB, and compress JPG, PNG and PDF files to it together. Best quality that fits, free, nothing uploaded."
  },
  {
   "slug": "resize-image",

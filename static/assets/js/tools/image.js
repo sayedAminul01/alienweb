@@ -280,7 +280,16 @@
       : `Couldn't get this image under ${o.kb} KB. Try a larger target size.`);
   }
   // Target-size compressor, plus pages with a preset target ("compress image to 20 KB", …)
-  for (const [slug, kb] of [['compress-image-to-kb', 50], ['compress-image-to-10kb', 10], ['compress-image-to-20kb', 20], ['compress-image-to-50kb', 50], ['compress-image-to-100kb', 100], ['compress-image-to-200kb', 200]]) batch(slug, {
+  /** One image file to a target size (shared with the combined JPG + PDF tool). */
+  AT.imageToKB = async (file, target, { fmt = 'jpg', maxw } = {}, it = { file }) => {
+    const img = await imgOf(it), [w0, h0] = nat(img); let w = w0, hh = h0;
+    if (maxw > 0 && Math.max(w, hh) > maxw) { const k = maxw / Math.max(w, hh); w = Math.round(w * k); hh = Math.round(hh * k); }
+    const f = fmt === 'webp' && await supports(MIME.webp) ? 'webp' : 'jpg', maxB = kbMax(target);
+    if (file.size <= maxB && srcFmt(file) === f && w === w0) return { name: file.name, blob: file, orig: file.size, note: `already under ${target} KB, original kept` };
+    const r = await fitToSize(img, { w, h: hh, maxB, fmt: f, kb: target });
+    return { name: `${base(file)}-${target}kb.${f}`, blob: r.blob, orig: file.size, note: `${r.w}×${r.h} px · quality ${Math.round(r.q * 100)}%` };
+  };
+  for (const [slug, kb] of [['compress-image-to-kb', 50], ['compress-image-to-5kb', 5], ['compress-image-to-10kb', 10], ['compress-image-to-20kb', 20], ['compress-image-to-50kb', 50], ['compress-image-to-100kb', 100], ['compress-image-to-200kb', 200]]) batch(slug, {
     action: 'Compress to target size', icon: 'scaling',
     fields: [
       { n: 'kb', t: 'number', l: 'Target size (KB)', v: kb, min: 1, step: 'any', hint: 'Each image will be this size or smaller' },
@@ -290,12 +299,7 @@
     note: `${ic('info')} Each image keeps the best quality that fits. If quality alone isn't enough, it is scaled down a little. Files pass forms that count 1 KB as 1,000 or 1,024 bytes.`,
     async each(it, o) {
       const target = +o.kb; if (!(target > 0)) throw new AT.UserError('Enter the target size in KB, for example 50.');
-      const img = await imgOf(it), [w0, h0] = nat(img); let w = w0, hh = h0;
-      if (o.maxw > 0 && Math.max(w, hh) > o.maxw) { const k = o.maxw / Math.max(w, hh); w = Math.round(w * k); hh = Math.round(hh * k); }
-      const fmt = o.fmt === 'webp' && await supports(MIME.webp) ? 'webp' : 'jpg', maxB = kbMax(target);
-      if (it.file.size <= maxB && srcFmt(it.file) === fmt && w === w0) return { name: it.file.name, blob: it.file, orig: it.file.size, note: `already under ${target} KB, original kept` };
-      const r = await fitToSize(img, { w, h: hh, maxB, fmt, kb: target });
-      return { name: `${base(it.file)}-${target}kb.${fmt}`, blob: r.blob, orig: it.file.size, note: `${r.w}×${r.h} px · quality ${Math.round(r.q * 100)}%` };
+      return AT.imageToKB(it.file, target, { fmt: o.fmt, maxw: o.maxw }, it);
     },
   });
 
