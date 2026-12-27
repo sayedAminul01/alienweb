@@ -356,6 +356,12 @@
      "freelance-fee-calculator",
      "invoice-generator"
     ]
+   },
+   {
+    "name": "Productivity",
+    "tools": [
+     "todo-list"
+    ]
    }
   ],
   "title": "Business Tools – Seller Fee Calculators & Invoice Maker",
@@ -365,6 +371,7 @@
   "whyTitle": "Why use our business tools?",
   "feats": "instant",
   "menu": [
+   "todo-list",
    "etsy-fee-calculator",
    "ebay-fee-calculator",
    "shopify-profit-calculator",

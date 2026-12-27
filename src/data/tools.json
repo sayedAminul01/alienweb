@@ -5303,6 +5303,62 @@
   ]
  },
  {
+  "cat": "biz",
+  "kind": "instant",
+  "script": "productivity",
+  "appCat": "BusinessApplication",
+  "icon": "list-checks",
+  "top": true,
+  "slug": "todo-list",
+  "name": "To-Do List & Focus Timer",
+  "h1": "To-Do List with Focus Timer",
+  "title": "Online To-Do List with Pomodoro Focus Timer – Free, No Signup",
+  "meta": "Plan tasks with priorities and due dates, then focus with a Pomodoro timer. Track focus time, daily goals, streaks and weekly progress. Free, private.",
+  "lead": "A to-do list and Pomodoro focus timer in one: plan your tasks, focus on one at a time and watch your progress grow. Saved in your browser, no signup.",
+  "desc": "To-do list with a Pomodoro timer, focus mode and progress tracking",
+  "k": "to do list online todo list app task list pomodoro timer focus timer study timer task tracker productivity daily planner checklist",
+  "about": "<p>Write down what you need to do, give each task a priority, a due date and how many focus sessions it needs, then press ▶ to work on it. The built-in Pomodoro timer counts down a focus session, tracks the time against that task and reminds you to take a break. <strong>Focus mode</strong> hides everything except the timer and your task, so nothing pulls you away.</p><p>Your progress is tracked automatically: a daily goal ring, your streak of productive days, focus time per task and a chart of the last 7 days. Everything is saved in your own browser, with no account and nothing uploaded.</p>",
+  "steps": [
+   "Type a task and press Enter. Optionally pick a priority, a due date and the number of focus sessions it needs.",
+   "Press ▶ next to a task to start a 25-minute focus session on it, or open Focus mode for a distraction-free screen.",
+   "Take the break when the timer tells you, tick tasks as you finish them and watch your daily goal and streak grow."
+  ],
+  "faqs": [
+   {
+    "q": "Where is my to-do list saved?",
+    "a": "In your own browser on this device, so it is private and works offline. Nothing is uploaded. To move your list to another device or browser, use “Back up (JSON)” and then “Restore backup” there."
+   },
+   {
+    "q": "Does the timer keep running if I switch tabs or close the page?",
+    "a": "Yes. The timer works from its end time, so it stays correct in a background tab, and if you close and reopen the page it picks up where it was. The tab title shows the time left."
+   },
+   {
+    "q": "How is focus time tracked?",
+    "a": "While a focus session runs, every minute is added to today’s focus total and to the task you picked under “Working on”. A finished session also adds one session dot to that task, so you can compare planned and done sessions."
+   },
+   {
+    "q": "Can I change the 25-minute timer?",
+    "a": "Yes. Open “Timer settings & backup” to set the focus, short break and long break lengths, how many sessions come before a long break, your daily goal, and whether the next timer starts by itself."
+   },
+   {
+    "q": "Does it work on my phone?",
+    "a": "Yes. The list, timer and focus mode work on phones and tablets. Keep the page open while the timer runs; a sound plays when it ends, and you can turn on notifications in the settings."
+   },
+   {
+    "q": "I used aW Todo at todo.alienweb.in. Where are my tasks?",
+    "a": "aW Todo moved here. Open todo.alienweb.in once in the same browser you used before: your saved tasks are carried over to this list automatically."
+   }
+  ],
+  "related": [
+   "invoice-generator",
+   "freelance-fee-calculator",
+   "hourly-to-salary-calculator",
+   "date-difference-calculator",
+   "word-counter",
+   "text-to-speech"
+  ]
+ },
+ {
   "slug": "freelance-tax-calculator",
   "cat": "calc",
   "name": "Self-Employment Tax Calculator",
