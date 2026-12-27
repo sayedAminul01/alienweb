@@ -33,6 +33,7 @@ for (const t of TOOLS) {
   for (const r of t.related || []) if (!BY[r]) problems.push(`${t.slug}: related tool "${r}" does not exist`);
 }
 const grouped = new Set(CATS.flatMap(c => c.groups.flatMap(g => g.tools)));
+for (const c of CATS) for (const m of c.menu || []) if (!c.groups.some(g => g.tools.includes(m))) problems.push(`${c.id}: menu tool "${m}" is not in this category`);
 for (const t of MAIN_TOOLS) if (!grouped.has(t.slug)) problems.push(`${t.slug}: not listed in any category group`);
 for (const t of TOOLS) if (t.variantOf && (!BY[t.variantOf] || BY[t.variantOf].variantOf || grouped.has(t.slug))) problems.push(`${t.slug}: variantOf must name a main tool, and variants are not listed in groups`);
 for (const s of grouped) if (!BY[s]) problems.push(`category lists unknown tool "${s}"`);
@@ -121,14 +122,20 @@ ${ldList.map(ld).join('\n')}
 </head>`;
 }
 
+// Search palette data: every main tool, in menu order ([href, name, keywords, category id, icon, colour, category label])
+const SEARCH_JSON = JSON.stringify(CATS.flatMap(c => c.groups.flatMap(g => g.tools).map(sl => { const t = BY[sl]; return [toolUrl(sl), navName(t), String(t.k || '').toLowerCase(), t.cat, t.icon, c.color, c.label]; })));
+const SEARCH_URL = `/assets/search.json?v=${sha(SEARCH_JSON)}`;
+
 function header(curCat, curTool) {
   const items = CATS.map(c => {
-    const cols = c.groups.map(g => `<div class="mcol">${g.name ? `<p class="mh">${esc(g.name)}</p>` : ''}${g.tools.map(s => {
+    // Only the category's most-used tools; the full list is on the category page and in search (assets/search.json)
+    const n = c.groups.reduce((a, g) => a + g.tools.length, 0), pick = c.menu || c.groups.flatMap(g => g.tools).slice(0, 8);
+    const cols = pick.map(s => {
       const t = BY[s], cur = s === curTool;
       return `<a class="mlink${cur ? ' cur' : ''}" href="${toolUrl(s)}" data-k="${esc(t.k)}" data-c="${t.cat}"${cur ? ' aria-current="page"' : ''}>${ic(t.icon)}<span>${esc(navName(t))}</span></a>`;
-    }).join('')}</div>`).join('');
+    }).join('');
     return `<li class="nitem${c.id === curCat ? ' cur' : ''}" style="--c:${c.color}"><button class="nbtn" type="button" aria-expanded="false">${ic(c.icon, 'i ni')}<span>${esc(c.label)}</span>${ic('chevron-down', 'i chev')}</button>
-<div class="mega"><div class="mega-in"><div class="mcols g${c.groups.length}">${cols}</div><a class="mall" href="${catUrl(c)}">${esc(c.allLabel)} ${ic('arrow-right')}</a></div></div></li>`;
+<div class="mega"><div class="mega-in"><div class="mcols gm">${cols}</div><a class="mall" href="${catUrl(c)}">${esc(c.allLabel)} (${n}) ${ic('arrow-right')}</a></div></div></li>`;
   }).join('');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap hdr">
@@ -149,7 +156,7 @@ function footer(scripts = []) {
 <div class="fpop"><p class="fh">Popular tools</p>${POPULAR.map(s => `<a href="${toolUrl(s)}">${esc(toolName(BY[s]))}</a>`).join('')}</div>
 <div><p class="fh">Company</p><a href="/custom-calculators">Custom calculators</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a>${fill(SITE.footerExtraLink || '')}</div>
 </div><div class="wrap fbot"><span>${fill(SITE.footerCopy).replaceAll('{YEAR}', config.year)}</span><nav class="fmore" aria-label="More from AlienWeb">More from AlienWeb: <a href="https://games.alienweb.in/">Free online games</a> · <a href="https://creators.alienweb.in/">YouTube Creator Index</a> · <a href="https://computer.alienweb.in/">Computer courses</a></nav></div></footer>
-<div class="palette" id="palette" hidden><div class="pal-box" role="dialog" aria-modal="true" aria-label="Search tools">
+<div class="palette" id="palette" data-idx="${SEARCH_URL}" hidden><div class="pal-box" role="dialog" aria-modal="true" aria-label="Search tools">
 <div class="pal-in">${ic('search')}<input id="pal-q" type="search" placeholder="Search ${COUNT} tools… e.g. merge, compress, qr" autocomplete="off" spellcheck="false" aria-label="Search tools"><button class="ibtn pal-x" type="button" aria-label="Close">${ic('x')}</button></div>
 <ul class="pal-res" id="pal-res" role="listbox"></ul><p class="pal-hint"><kbd>↑</kbd><kbd>↓</kbd> to navigate · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -259,7 +266,7 @@ for (const c of CATS) {
   const main = `<main id="main"><div class="wrap">${crumbs([['Home', '/'], [c.name, catUrl(c)]])}
 <header class="cat-head" style="--c:${c.color}"><span class="tic">${ic(c.icon)}</span><div><h1>${esc(c.name)}</h1><p class="lead">${esc(c.lead)}</p></div></header>
 ${c.groups.map(g => `<section class="csec" style="--c:${c.color}"><div class="csec-h"><h2>${esc(g.name || c.name)}</h2></div><div class="grid">${g.tools.map(s => card(BY[s])).join('')}</div></section>`).join('')}
-<section class="why"><h2>${esc(fill(c.whyTitle))}</h2>${feats(SITE.feats[c.feats])}</section></div>
+<ul class="tbadges cat-badges" aria-label="${esc(fill(c.whyTitle))}">${SITE.feats[c.feats].map(([i, h3]) => `<li>${ic(i)} ${esc(h3)}</li>`).join('')}</ul></div>
 </main>`;
   write(`${c.slug}.html`, page({
     title: withBrand(c.title), desc: c.meta, path: catUrl(c), curCat: c.id, main,
@@ -344,6 +351,7 @@ write('offline/index.html', page({
 // ---- sitemap, robots, ads.txt, manifest, redirects, service worker
 if (lastmodChanged) writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.entries(lastmodDb).sort()), null, 0).replace(/\],"/g, '],\n"') + '\n');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`);
+write('assets/search.json', SEARCH_JSON);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${url('/sitemap.xml')}\n`);
 if (AD_CLIENT) write('ads.txt', `google.com, ${AD_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 write('manifest.webmanifest', JSON.stringify({
@@ -360,7 +368,7 @@ write('manifest.webmanifest', JSON.stringify({
   if (REDIRECTS.filter(dyn).length > 100 || REDIRECTS.length > 2100) throw new Error('src/data/redirects.json: too many redirect rules for Cloudflare (max 2000 exact + 100 wildcard)');
 }
 if (REDIRECTS.length) write('_redirects', REDIRECTS.map(r => `${r[0]} ${r[1]} ${r[2] || 301}`).join('\n') + '\n');
-const PRE = ['/', '/offline/', `/assets/css/app.css?v=${H['assets/css/app.css']}`, `/assets/js/core.js?v=${H['assets/js/core.js']}`, `/assets/js/theme.js?v=${H['assets/js/theme.js']}`, SPRITE, '/favicon.svg'];
+const PRE = ['/', '/offline/', SEARCH_URL, `/assets/css/app.css?v=${H['assets/css/app.css']}`, `/assets/js/core.js?v=${H['assets/js/core.js']}`, `/assets/js/theme.js?v=${H['assets/js/theme.js']}`, SPRITE, '/favicon.svg'];
 write('sw.js', `// Service worker: offline support + fast repeat visits. Version changes on every build.
 const V = 'at-${BUILD}';
 const PRE = ${JSON.stringify(PRE)};

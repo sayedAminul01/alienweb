@@ -522,9 +522,15 @@
   }
 
   // ------------------------------------------------------------------ search palette
-  let INDEX;
-  const index = () => INDEX || (INDEX = $$('.mlink').map(a => ({ href: a.getAttribute('href'), name: a.textContent.trim(), k: (a.dataset.k || '').toLowerCase(), c: a.dataset.c,
+  // Every tool comes from /assets/search.json (the menu only shows the popular ones); menu links stand in until it loads
+  let INDEX, MENU, LOADING;
+  const index = () => INDEX || MENU || (MENU = $$('.mlink').map(a => ({ href: a.getAttribute('href'), name: a.textContent.trim(), k: (a.dataset.k || '').toLowerCase(), c: a.dataset.c,
     color: getComputedStyle(a.closest('.nitem')).getPropertyValue('--c'), icon: $('use', a)?.getAttribute('href').split('#')[1], cat: a.closest('.nitem').querySelector('.nbtn span').textContent })));
+  const loadIndex = () => INDEX ? Promise.resolve(INDEX) : LOADING || (LOADING = fetch(($('#palette') || {}).dataset?.idx || '/assets/search.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(a => (INDEX = a.map(([href, name, k, c, icon, color, cat]) => ({ href, name, k, c, icon, color, cat }))))
+    .catch(() => { LOADING = null; return index(); }));
+  AT.loadToolIndex = loadIndex;
   AT.searchTools = q => {
     const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
     if (!words.length) return index().slice(0, 0);
@@ -543,10 +549,10 @@
       res.innerHTML = list.length ? list.map((t, i) => `<li><a href="${t.href}" class="${i === act ? 'act' : ''}" style="--c:${t.color}" role="option">${AT.ic(t.icon)}<span>${AT.esc(t.name)}</span><small>${AT.esc(t.cat)}</small></a></li>`).join('')
         : '<li class="note" style="padding:14px">No tools found. Try “pdf”, “image”, “convert”…</li>';
     };
-    const open = () => { pal.hidden = false; q.value = ''; act = 0; render(); setTimeout(() => q.focus(), 20); document.body.style.overflow = 'hidden'; };
+    const open = () => { pal.hidden = false; q.value = ''; act = 0; render(); setTimeout(() => q.focus(), 20); document.body.style.overflow = 'hidden'; if (!INDEX) loadIndex().then(() => { if (!pal.hidden) render(); }); };
     const close = () => { pal.hidden = true; document.body.style.overflow = ''; };
     AT.openSearch = open;
-    $$('[data-search]').forEach(b => b.addEventListener('click', open));
+    $$('[data-search]').forEach(b => { b.addEventListener('click', open); b.addEventListener('pointerenter', () => loadIndex(), { once: true }); });
     q.addEventListener('input', () => { act = 0; render(); });
     pal.addEventListener('click', e => { if (e.target === pal || e.target.closest('.pal-x')) close(); });
     q.addEventListener('keydown', e => {

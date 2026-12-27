@@ -35,6 +35,10 @@
    {
     "q": "How do I merge files for double-sided printing?",
     "a": "Tick “Start each file on an odd page”. A blank page is added after any document with an odd number of pages, so the next one always starts on the front of a new sheet."
+   },
+   {
+    "q": "In what order are the files merged?",
+    "a": "In the order shown in the list, top to bottom. Drag a file up or down to move it before you click Merge PDF."
    }
   ],
   "related": [
@@ -84,6 +88,10 @@
    {
     "q": "How are the split files named and downloaded?",
     "a": "Each part is named after the original plus its pages, such as report-pages-1-3.pdf. You can download parts one by one or all together as a ZIP."
+   },
+   {
+    "q": "What if one page is bigger than my size limit?",
+    "a": "That page gets a file of its own, which will be larger than the limit, because a single page cannot be split. Compress it first with Compress PDF if you need it smaller."
    }
   ],
   "related": [
@@ -248,6 +256,10 @@
    {
     "q": "Will the pages stay rotated in other apps?",
     "a": "Yes. The rotation is saved in the file, unlike the rotate button in many PDF viewers, which only changes your view."
+   },
+   {
+    "q": "Does rotating reduce the quality?",
+    "a": "No. Rotation is stored as a page setting, so text and images stay exactly as they were, and the file size barely changes."
    }
   ],
   "related": [
@@ -424,6 +436,10 @@
    {
     "q": "Why did my PDF barely get smaller?",
     "a": "Most savings come from large photos and scans. A PDF that is mainly text, or whose images are already compressed, has little left to remove. If the result would be bigger than the original, you get the original back."
+   },
+   {
+    "q": "What does “Remove metadata” delete?",
+    "a": "The document properties, such as title, author and the program that made the file, plus any embedded XMP metadata. The pages themselves look exactly the same."
    }
   ],
   "related": [
@@ -991,6 +1007,10 @@
    {
     "q": "Does converting reduce the photo quality?",
     "a": "Normal JPG files are placed in the PDF without being compressed again. Photos with a rotation flag, which is common on phones, and formats such as HEIC or WebP are re-encoded first."
+   },
+   {
+    "q": "Can I add iPhone HEIC photos?",
+    "a": "Yes. HEIC, PNG, WebP, BMP and GIF images can be added along with JPGs and mixed in one PDF."
    }
   ],
   "related": [
@@ -1067,6 +1087,10 @@
    {
     "q": "Will my layout stay the same?",
     "a": "Headings, bold and italic text, lists, tables and pictures are kept. Page breaks and fonts can shift, and complex layouts such as text boxes or multiple columns may look different, so check the PDF before you send it."
+   },
+   {
+    "q": "Is my document uploaded to convert it?",
+    "a": "No. The .docx file is read and turned into a PDF inside your browser, so confidential documents never leave your device."
    }
   ],
   "related": [
@@ -1111,6 +1135,10 @@
    {
     "q": "Are charts and cell colors included?",
     "a": "No. The PDF contains the cell values as clean tables, without charts, pictures or cell colors. Use Excel’s own PDF export if you need those."
+   },
+   {
+    "q": "Are my formulas included in the PDF?",
+    "a": "The PDF shows the result of each formula as it was last saved in the spreadsheet, not the formula itself, just like printing the sheet."
    }
   ],
   "related": [
@@ -1143,7 +1171,24 @@
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “PowerPoint to PDF” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Which PowerPoint files can I convert?",
+    "a": "Modern .pptx files from PowerPoint 2007 or later, Google Slides (File → Download → .pptx) and Keynote exports. For an old .ppt file, open it and save it as .pptx first."
+   },
+   {
+    "q": "Are animations and transitions kept?",
+    "a": "No. A PDF shows each slide as one still page, the way it looks at the end of its animations. Charts and SmartArt are not drawn either, so check those slides."
+   },
+   {
+    "q": "Can I select or search the text in the PDF?",
+    "a": "No, each slide becomes an image. If you need searchable text, run the PDF through OCR PDF afterwards."
+   },
+   {
+    "q": "Is my presentation uploaded?",
+    "a": "No. The slides are read and drawn in your browser, so confidential decks never leave your device."
+   }
+  ],
   "related": [
    "jpg-to-pdf",
    "png-to-pdf",
@@ -1311,6 +1356,10 @@
    {
     "q": "Should I choose JPG or PNG?",
     "a": "JPG is smaller and good for photos and scans. For sharp text, diagrams or a transparent background, use PDF to PNG instead."
+   },
+   {
+    "q": "How do I convert only one page?",
+    "a": "Type the page number in the Pages box, for example 3. You can also type ranges such as 1-3,5. Leave it empty to convert every page."
    }
   ],
   "related": [
@@ -1387,6 +1436,10 @@
    {
     "q": "Can I convert only some pages?",
     "a": "Yes. Type pages such as 1-3,5 in the Pages box. Leave it empty to convert the whole document."
+   },
+   {
+    "q": "Are pictures from my PDF copied into Word?",
+    "a": "Not in “Editable text” mode, which keeps only the text and its formatting. Choose “Exact layout” to see every page as it looks, including pictures, or save pictures separately with Extract Images from PDF."
    }
   ],
   "related": [
@@ -1431,6 +1484,10 @@
    {
     "q": "Can I convert a scanned table?",
     "a": "Not directly, because a scan has no text to read. Run OCR PDF first, then convert the result and check the figures carefully."
+   },
+   {
+    "q": "Can I get a CSV file instead of Excel?",
+    "a": "Yes. Choose CSV under Format. CSV opens in Excel, Google Sheets and almost any program, but keeps only the values, one sheet per file."
    }
   ],
   "related": [
@@ -1569,6 +1626,10 @@
    {
     "q": "Can I add text in Hindi, Arabic or other scripts?",
     "a": "Yes. Text the standard PDF font cannot show is placed as an image, so it looks right but cannot be selected in the finished PDF."
+   },
+   {
+    "q": "Does editing make the PDF blurry?",
+    "a": "No. The original pages are kept as they are and your text, images and shapes are added on top, so the rest of the document keeps its quality."
    }
   ],
   "related": [
@@ -1614,6 +1675,10 @@
    {
     "q": "Where is my signature saved?",
     "a": "Only in this browser on your device, so you can reuse it next time. On a shared computer, remove the saved signature when you finish."
+   },
+   {
+    "q": "Can I sign on my phone?",
+    "a": "Yes. Open the page on your phone, choose Draw and sign with your finger, then tap where the signature should go."
    }
   ],
   "related": [
@@ -1858,6 +1923,10 @@
    {
     "q": "Do the printing and copying limits really stop people?",
     "a": "They depend on the PDF reader respecting them, and some do not. Only the open password truly keeps people out."
+   },
+   {
+    "q": "Will the protected PDF open on every device?",
+    "a": "Yes. AES-256 is the standard PDF encryption, supported by Adobe Acrobat Reader, the PDF viewers in Chrome, Edge and Safari, and the built-in viewers on phones. Each reader asks for the password."
    }
   ],
   "related": [
@@ -1902,6 +1971,10 @@
    {
     "q": "Does unlocking change the content?",
     "a": "No. Only the encryption is removed. Text, images and quality stay the same, and your original file is not touched."
+   },
+   {
+    "q": "Is it legal to unlock a PDF?",
+    "a": "Unlocking your own documents, or ones you have the password and permission for, is fine. Do not use it to get around protection on documents you are not allowed to open or copy."
    }
   ],
   "related": [
@@ -2667,6 +2740,10 @@
    {
     "q": "What if my form asks for a size in KB?",
     "a": "Use Compress Image to KB, which aims for a file size. This tool sets the dimensions in pixels."
+   },
+   {
+    "q": "Does resizing make the file smaller?",
+    "a": "Yes, when you make the picture smaller. Halving the width and height leaves a quarter of the pixels, so the file usually shrinks to roughly a quarter. To hit an exact size in KB, use Compress Image to KB."
    }
   ],
   "related": [
@@ -2711,6 +2788,10 @@
    {
     "q": "Can I crop a picture into a circle?",
     "a": "Yes. Set Shape to Circle. The file is saved as a PNG with transparent corners, ready for a profile picture or logo."
+   },
+   {
+    "q": "Does cropping lower the quality?",
+    "a": "No. The pixels you keep stay exactly as they were. Saving as JPG compresses the picture once more, so pick PNG if you will edit it again."
    }
   ],
   "related": [
@@ -2831,6 +2912,10 @@
    {
     "q": "Does it make the background transparent?",
     "a": "No, the picture stays the same. To remove a plain background, use Remove Background Color after or instead of converting."
+   },
+   {
+    "q": "Is PNG better quality than JPG?",
+    "a": "PNG keeps every pixel without loss, but a PNG made from a JPG can only be as good as that JPG. Use PNG for graphics and editing, and JPG for sharing photos."
    }
   ],
   "related": [
@@ -2875,6 +2960,10 @@
    {
     "q": "When should I keep PNG?",
     "a": "Keep PNG for logos, screenshots with small text and anything transparent. JPG can leave faint marks around sharp edges."
+   },
+   {
+    "q": "What quality should I choose?",
+    "a": "Keep 92% for photos you care about. 80–85% is a good balance for websites and uploads. Go lower only when a form has a strict size limit, or use Compress Image to KB to hit an exact size."
    }
   ],
   "related": [
@@ -2919,6 +3008,10 @@
    {
     "q": "Why is the JPG bigger than the WebP?",
     "a": "WebP compresses better than JPG, so growth is normal. Lower the Quality slider to around 80% for a smaller file with little visible change."
+   },
+   {
+    "q": "Why do websites use WebP?",
+    "a": "WebP files are usually smaller than JPG and PNG at the same visual quality, so pages load faster. All current browsers show WebP, but some older programs and upload forms still do not accept it."
    }
   ],
   "related": [
@@ -2964,6 +3057,10 @@
    {
     "q": "Are the date and location kept?",
     "a": "No. The new file contains only the picture, without the date, camera or GPS details. Keep the HEIC originals if you need that information."
+   },
+   {
+    "q": "How do I make my iPhone save photos as JPG?",
+    "a": "Open Settings → Camera → Formats and choose Most Compatible. New photos are then saved as JPG; photos you took before stay HEIC."
    }
   ],
   "related": [
@@ -3334,6 +3431,10 @@
    {
     "q": "How do I improve the result?",
     "a": "Use a sharp, straight, evenly lit picture and crop away anything that is not text. A screenshot usually works better than a photo of a screen."
+   },
+   {
+    "q": "Can it read the text in a PDF?",
+    "a": "For a PDF, use OCR PDF, which adds searchable text to scanned pages, or PDF to Text if the PDF already contains text. This tool is for pictures such as screenshots and photos."
    }
   ],
   "related": [
@@ -3825,7 +3926,24 @@
    "Browse 30+ font styles generated instantly.",
    "Tap any style to copy it and paste anywhere."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Why do some styles show as boxes?",
+    "a": "The device viewing the text has no symbol for those characters. Popular styles like Bold, Italic and Script show almost everywhere; rarer ones may appear as empty boxes on older phones."
+   },
+   {
+    "q": "How do I copy a style?",
+    "a": "Type your text, then tap the style you like: it is copied right away and you can paste it anywhere."
+   },
+   {
+    "q": "Will fancy text work in my Instagram bio?",
+    "a": "Yes. Instagram accepts these Unicode characters in your bio, name field and captions. Your @username itself can only use letters, numbers, dots and underscores."
+   },
+   {
+    "q": "Is fancy text bad for accessibility?",
+    "a": "It can be. Screen readers may read each fancy letter as a symbol name or skip it, so keep important information in normal text."
+   }
+  ],
   "related": [
    "lorem-ipsum-generator",
    "text-to-speech",
@@ -3900,7 +4018,24 @@
    "Pick a voice and adjust speed and pitch.",
    "Click “Speak” — pause or stop at any time."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Can I download the speech as an MP3?",
+    "a": "No. Browsers play speech directly and do not let websites record it to an audio file. You can listen as often as you like, with any voice."
+   },
+   {
+    "q": "Why do I only see a few voices?",
+    "a": "The voices come from your device and browser. Edge and Chrome add online voices; you can also install more voices in your phone’s or computer’s speech settings."
+   },
+   {
+    "q": "Does it work offline?",
+    "a": "Voices installed on your device work without internet. Voices marked “online” need a connection."
+   },
+   {
+    "q": "Is my text sent anywhere?",
+    "a": "Voices on your device read the text locally. Online voices are provided by your browser maker (for example Microsoft or Google), which processes the text to speak it."
+   }
+  ],
   "related": [
    "fancy-text-generator",
    "lorem-ipsum-generator",
@@ -4441,18 +4576,39 @@
   "kind": "instant",
   "script": "calc",
   "appCat": "UtilitiesApplication",
-  "title": "GST / VAT / Sales Tax Calculator – Add or Remove Tax",
-  "meta": "Add or remove GST, VAT or sales tax from any amount. Shows net, tax and gross plus CGST/SGST split. Free.",
-  "lead": "Add or remove GST, VAT or sales tax from any amount. Shows net, tax and gross plus CGST/SGST split. Free.",
+  "title": "GST Calculator India 2026 & VAT Calculator – Add or Remove Tax",
+  "meta": "Add or remove GST at 5%, 18% or 40% (India’s 2025 slabs), or any VAT or sales tax rate. Shows the tax, total and the CGST/SGST or IGST split. Free.",
+  "lead": "Add or remove GST at 5%, 18% or 40% (India’s 2025 slabs), or any VAT or sales tax rate. Shows the tax, total and the CGST/SGST or IGST split. Free.",
   "desc": "Add or remove GST, VAT or sales tax from any amount",
-  "k": "gst vat sales tax inclusive exclusive",
-  "about": "<p>Works for GST in India, VAT in the UK and EU and sales tax anywhere: add tax to a net price or extract it from a gross price.</p>",
+  "k": "gst calculator india 18% 5% 40% inclusive exclusive cgst sgst igst vat sales tax",
+  "about": "<p>Add GST to a price, or work out how much GST is inside a price that already includes it. The calculator shows the amount before tax, the tax and the total, plus how the GST splits into CGST and SGST within a state, or IGST between states. It also works for VAT in the UK and EU and for any sales tax.</p>",
   "steps": [
-   "Enter your values in the GST / VAT Calculator fields.",
-   "Results update instantly as you type — no submit button needed.",
-   "Change any input to compare scenarios or copy the results."
+   "Enter the amount.",
+   "Choose “Add tax” if the amount is before tax, or “Remove tax” if it already includes tax.",
+   "Pick the rate: 5%, 18% or 40% GST, a VAT rate or Custom, and read the tax, the total and the CGST/SGST split."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "How do I calculate GST on an amount?",
+    "a": "Multiply the amount by the rate and divide by 100. At 18%, ₹2,500 × 18 ÷ 100 = ₹450 GST, so the total is ₹2,950."
+   },
+   {
+    "q": "How do I remove GST from a price that includes it?",
+    "a": "Divide the price by 1 plus the rate. For 18%: ₹2,950 ÷ 1.18 = ₹2,500 before GST, and ₹450 is the GST. Choose “Remove tax (inclusive)” to do this automatically."
+   },
+   {
+    "q": "What is the difference between CGST, SGST and IGST?",
+    "a": "Within one state, GST is split equally between the central (CGST) and state (SGST) government, for example 9% + 9% at 18%. Between states, the full rate is charged as IGST."
+   },
+   {
+    "q": "Are 12% and 28% GST still used?",
+    "a": "For most items, no: since 22 September 2025 the main slabs are 5% and 18%, plus 40% for luxury and sin goods. The calculator still offers 12% and 28% for older invoices and for tobacco, which kept its old rates for now."
+   },
+   {
+    "q": "Can I use it for VAT and sales tax?",
+    "a": "Yes. Choose a VAT rate such as 20% for the UK, or pick Custom and enter any sales tax rate, then add or remove it the same way."
+   }
+  ],
   "related": [
    "loan-emi-calculator",
    "compound-interest-calculator",

@@ -70,6 +70,10 @@ body.nav-open::after{content:"";position:fixed;inset:0;background:rgba(10,8,20,.
   .mcols{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:4px 14px}
   .mcols.g1{--cols:3}.mcols.g1 .mcol{display:contents}
   .mcols.g2{--cols:2}.mcols.g3{--cols:3}.mcols.g4{--cols:4}.mcols.g6{--cols:6}
+  .mcols.gm{--cols:2}
+  .nitem{position:relative}
+  .mega{left:0;right:auto;width:500px;top:calc(100% + 6px)}
+  .nitem:nth-last-child(-n+3) .mega{left:auto;right:0}
   .mlink{font-size:14px;padding:7px 8px}
   .mh{margin:4px 8px 6px}
   .search-btn{min-width:230px}.search-btn span{display:inline}.search-btn kbd{display:inline;margin-left:auto}
@@ -382,3 +386,6 @@ video.cam{width:100%;max-height:420px;border-radius:12px;background:#000}
 .adw.ad-bottom{margin-top:8px}
 /* passport / visa face guide inside the crop box */
 .selbox .faceguide{position:absolute;border:2px dashed rgba(255,255,255,.95);border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
+
+/* category pages: short trust line instead of a repeated feature block */
+.cat-badges{justify-content:center;margin:34px 0 10px}

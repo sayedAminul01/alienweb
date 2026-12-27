@@ -89,7 +89,7 @@
     cur: true,
     fields: [
       { n: 'amt', t: 'number', l: 'Amount', v: 1000, min: 0, step: 'any' }, { n: 'mode', t: 'seg', l: 'Calculation', v: 'add', o: [['add', 'Add tax (exclusive)'], ['rem', 'Remove tax (inclusive)']] },
-      { n: 'rate', t: 'select', l: 'Tax rate', v: '18', o: [['5', '5%'], ['12', '12%'], ['18', '18% (GST India)'], ['28', '28%'], ['20', '20% (VAT UK, FR)'], ['19', '19% (VAT DE)'], ['21', '21% (VAT NL, ES)'], ['22', '22% (VAT IT)'], ['10', '10%'], ['15', '15%'], ['3', '3%'], ['c', 'Custom…']] },
+      { n: 'rate', t: 'select', l: 'Tax rate', v: '18', o: [['5', '5% (GST India)'], ['18', '18% (GST India, standard)'], ['40', '40% (GST India, luxury & sin goods)'], ['3', '3% (GST India, gold & silver)'], ['20', '20% (VAT UK, FR)'], ['19', '19% (VAT DE)'], ['21', '21% (VAT NL, ES)'], ['22', '22% (VAT IT)'], ['12', '12% (old GST slab)'], ['28', '28% (old GST slab, tobacco)'], ['10', '10%'], ['15', '15%'], ['c', 'Custom…']] },
       { n: 'custom', t: 'number', l: 'Custom rate (%)', v: 7.5, step: 'any', show: v => v.rate === 'c' },
     ],
     compute(o, { extra }) {

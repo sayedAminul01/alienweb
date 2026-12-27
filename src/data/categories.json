@@ -86,7 +86,17 @@
   "name": "PDF Tools",
   "lead": "Merge, split, compress, convert, edit, sign and secure PDF files right in your browser — free, unlimited and private.",
   "whyTitle": "Why use our pdf tools?",
-  "feats": "file"
+  "feats": "file",
+  "menu": [
+   "merge-pdf",
+   "split-pdf",
+   "compress-pdf",
+   "compress-pdf-to-kb",
+   "pdf-to-word",
+   "jpg-to-pdf",
+   "pdf-to-jpg",
+   "edit-pdf"
+  ]
  },
  {
   "id": "image",
@@ -149,7 +159,17 @@
   "name": "Image Tools",
   "lead": "Compress, resize, crop, convert and edit photos, plus QR codes, barcodes and image-to-text OCR. Batch-ready and private.",
   "whyTitle": "Why use our image tools?",
-  "feats": "file"
+  "feats": "file",
+  "menu": [
+   "image-compressor",
+   "compress-image-to-kb",
+   "compress-jpg-pdf-to-kb",
+   "resize-image",
+   "exam-photo-signature-resizer",
+   "heic-to-jpg",
+   "image-to-text",
+   "qr-code-generator"
+  ]
  },
  {
   "id": "text",
@@ -193,7 +213,17 @@
   "name": "Text Tools",
   "lead": "Count words, change case, compare text, remove duplicates, summarize, speak and transcribe — instant text utilities.",
   "whyTitle": "Why use our text tools?",
-  "feats": "instant"
+  "feats": "instant",
+  "menu": [
+   "word-counter",
+   "case-converter",
+   "text-diff-checker",
+   "remove-duplicate-lines",
+   "fancy-text-generator",
+   "text-to-speech",
+   "speech-to-text",
+   "text-summarizer"
+  ]
  },
  {
   "id": "dev",
@@ -236,7 +266,17 @@
   "name": "Developer Tools",
   "lead": "Format JSON, encode Base64 and URLs, generate hashes, UUIDs and passwords, decode JWTs and test regex.",
   "whyTitle": "Why use our developer tools?",
-  "feats": "instant"
+  "feats": "instant",
+  "menu": [
+   "json-formatter",
+   "password-generator",
+   "base64-converter",
+   "url-encoder",
+   "regex-tester",
+   "hash-generator",
+   "uuid-generator",
+   "jwt-decoder"
+  ]
  },
  {
   "id": "calc",
@@ -280,7 +320,17 @@
   "name": "Calculators",
   "lead": "Free finance, tax, health and everyday calculators: mortgage, EMI, auto loan, compound interest, 1099 tax, salary, BMI, age and more.",
   "whyTitle": "Why use our calculators?",
-  "feats": "instant"
+  "feats": "instant",
+  "menu": [
+   "loan-emi-calculator",
+   "mortgage-calculator",
+   "percentage-calculator",
+   "freelance-tax-calculator",
+   "hourly-to-salary-calculator",
+   "compound-interest-calculator",
+   "gst-vat-calculator",
+   "age-calculator"
+  ]
  },
  {
   "id": "biz",
@@ -313,7 +363,16 @@
   "name": "Business Tools",
   "lead": "Free tools for online sellers and freelancers: Etsy, eBay, PayPal, Stripe and Upwork fee calculators, Shopify profit calculator and a PDF invoice generator.",
   "whyTitle": "Why use our business tools?",
-  "feats": "instant"
+  "feats": "instant",
+  "menu": [
+   "etsy-fee-calculator",
+   "ebay-fee-calculator",
+   "shopify-profit-calculator",
+   "paypal-fee-calculator",
+   "stripe-fee-calculator",
+   "freelance-fee-calculator",
+   "invoice-generator"
+  ]
  },
  {
   "id": "convert",
@@ -338,6 +397,12 @@
   "name": "Converters",
   "lead": "Convert units, time zones, Unix timestamps and number bases instantly with accurate, offline-ready converters.",
   "whyTitle": "Why use our converters?",
-  "feats": "instant"
+  "feats": "instant",
+  "menu": [
+   "unit-converter",
+   "time-zone-converter",
+   "timestamp-converter",
+   "number-base-converter"
+  ]
  }
 ]
