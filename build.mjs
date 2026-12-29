@@ -154,7 +154,7 @@ function footer(scripts = []) {
 <p class="trust">${ic('shield-check')} Files never leave your device</p></div>
 <div><p class="fh">Categories</p>${CATS.map(c => `<a href="${catUrl(c)}">${esc(c.name)}</a>`).join('')}</div>
 <div class="fpop"><p class="fh">Popular tools</p>${POPULAR.map(s => `<a href="${toolUrl(s)}">${esc(toolName(BY[s]))}</a>`).join('')}</div>
-<div><p class="fh">Company</p><a href="/custom-calculators">Custom calculators</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a>${fill(SITE.footerExtraLink || '')}</div>
+<div><p class="fh">Company</p><a href="https://agency.alienweb.in/">Website design for businesses</a><a href="/custom-calculators">Custom calculators</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms of Use</a>${fill(SITE.footerExtraLink || '')}</div>
 </div><div class="wrap fbot"><span>${fill(SITE.footerCopy).replaceAll('{YEAR}', config.year)}</span><nav class="fmore" aria-label="More from AlienWeb">More from AlienWeb: <a href="https://games.alienweb.in/">Free online games</a> · <a href="https://creators.alienweb.in/">YouTube Creator Index</a> · <a href="https://computer.alienweb.in/">Computer courses</a></nav></div></footer>
 <div class="palette" id="palette" data-idx="${SEARCH_URL}" hidden><div class="pal-box" role="dialog" aria-modal="true" aria-label="Search tools">
 <div class="pal-in">${ic('search')}<input id="pal-q" type="search" placeholder="Search ${COUNT} tools… e.g. merge, compress, qr" autocomplete="off" spellcheck="false" aria-label="Search tools"><button class="ibtn pal-x" type="button" aria-label="Close">${ic('x')}</button></div>
@@ -352,6 +352,16 @@ write('offline/index.html', page({
 if (lastmodChanged) writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.entries(lastmodDb).sort()), null, 0).replace(/\],"/g, '],\n"') + '\n');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`);
 write('assets/search.json', SEARCH_JSON);
+// llms.txt: a Markdown map of the site for AI assistants (https://llmstxt.org), built from the same data as the pages
+{
+  const line = (t, href) => `- [${toolName(t)}](${url(href)}): ${String(t.desc || '').replace(/\s+/g, ' ').trim()}`;
+  const md = [`# ${config.name}`, '', `> ${config.name} (alienweb.in) has ${COUNT} free online tools for PDF, images, text, developers, calculators, business and unit conversion. Tools run in the browser: files are not uploaded, and there is no signup and no watermark.`, '',
+    '## Tool categories', ...CATS.map(c => `- [${c.name}](${url(catUrl(c))}): ${String(c.lead || '').replace(/\s+/g, ' ').trim()}`), '',
+    ...CATS.flatMap(c => [`## ${c.name}`, ...c.groups.flatMap(g => g.tools).map(sl => line(BY[sl], toolUrl(sl))), '']),
+    '## Services', `- [Custom calculators](${url('/custom-calculators')}): custom calculators and tools built for other websites`, '- [AlienWeb Agency](https://agency.alienweb.in/): business websites with WhatsApp booking for small businesses in India', '',
+    '## About', `- [About](${url('/about')})`, `- [Contact](${url('/contact')}): ${config.contactEmail}`, `- [Privacy Policy](${url('/privacy-policy')})`, ''].join('\n');
+  write('llms.txt', md);
+}
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${url('/sitemap.xml')}\n`);
 if (AD_CLIENT) write('ads.txt', `google.com, ${AD_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 write('manifest.webmanifest', JSON.stringify({
