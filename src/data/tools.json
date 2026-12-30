@@ -136,6 +136,10 @@
    {
     "q": "Will the PDF get smaller?",
     "a": "Usually, especially if the removed pages had photos or scans. To shrink it further, run the result through Compress PDF."
+   },
+   {
+    "q": "How do I remove just one page from a PDF?",
+    "a": "Open the PDF, tap the thumbnail of that page so it is marked, then click “Remove 1 page”. Every other page stays exactly as it was."
    }
   ],
   "related": [
@@ -746,8 +750,16 @@
     "a": "For most documents, yes. With 500 KB the tool can usually keep the text selectable and only lightly compress the pictures."
    },
    {
-    "q": "Why did my file come out much smaller than 500 KB?",
-    "a": "If your PDF only needed a little compression, the tool stops early to keep the best quality, so the result can be well under the limit."
+    "q": "How close to 500 KB will my file be?",
+    "a": "For a scan or a PDF with photos, usually 450–500 KB, because the tool searches for the highest quality that still fits. A PDF made mostly of typed text can be much smaller, since there is little to compress."
+   },
+   {
+    "q": "My form asks for a PDF between 400 KB and 500 KB. What should I do?",
+    "a": "Compress a colour scan here and check the size shown before you download. If your PDF is typed text and comes out below the minimum, scan or photograph the page at a higher quality and compress that instead."
+   },
+   {
+    "q": "How do I reduce several PDFs to 500 KB each?",
+    "a": "Add them all at once. Each file is compressed to 500 KB or less separately, and you can download them together as a ZIP."
    }
   ],
   "related": [
@@ -791,6 +803,10 @@
    {
     "q": "My PDF is 20 MB. Can it get under 1 MB?",
     "a": "Often yes, especially if it is large because of photos or scans. Very long documents may need to be turned into images or split into parts to fit."
+   },
+   {
+    "q": "How do I make a PDF less than 1 MB on my phone?",
+    "a": "Open this page in your phone’s browser, tap to select the PDF and tap the compress button. The file is processed on the phone and saved to your downloads."
    }
   ],
   "related": [
@@ -1043,7 +1059,20 @@
    "Adjust the options if needed — the defaults work great for most files.",
    "Click “PNG to PDF” and download your result instantly."
   ],
-  "faqs": [],
+  "faqs": [
+   {
+    "q": "Will my PNG lose quality in the PDF?",
+    "a": "No. The picture is stored in the PDF without loss, so screenshots and text stay sharp. That also means a large PNG makes a large PDF."
+   },
+   {
+    "q": "The PDF is too big to upload. What can I do?",
+    "a": "Run it through Compress PDF to KB and type the limit of your form, for example 500 KB."
+   },
+   {
+    "q": "How do I put several PNG files into one PDF?",
+    "a": "Add all the images, drag them into the right order and convert. Each image gets its own page."
+   }
+  ],
   "related": [
    "jpg-to-pdf",
    "word-to-pdf",

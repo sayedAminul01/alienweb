@@ -7,14 +7,18 @@
   const pdfBlob = b => new Blob([b], { type: 'application/pdf' });
 
   /** Re-render every page as an image into a new PDF (used by extreme compression, grayscale, flatten-all, repair fallback). */
-  async function rasterize(bytes, { dpi = 150, q = 0.75, mode = 'color', pages, prog, label = 'Rendering' } = {}) {
+  async function rasterize(bytes, { dpi = 150, q = 0.75, mode = 'color', pages, prog, label = 'Rendering', cache } = {}) {
     const js = await AT.openPdf(bytes); const out = await AT.newPdf(); const n = js.numPages;
     const list = pages || Array.from({ length: n }, (_, i) => i + 1);
     for (let i = 1; i <= n; i++) {
       prog && prog.set((i - 1) / n, `${label} page ${i} of ${n}…`);
       const page = await js.getPage(i); const vp = page.getViewport({ scale: 1 });
       if (!list.includes(i)) continue;
-      const c = await AT.renderPage(js, i, { scale: dpi / 72 });
+      let c;
+      if (cache && n <= 8 && dpi <= 200) {                               // several tries on a short PDF: draw each page once at 200 DPI, then scale it down
+        if (!cache.has(i)) cache.set(i, await AT.renderPage(js, i, { scale: 200 / 72 }));
+        const src = cache.get(i), k = dpi / 200; c = AT.scaleImage(src, src.width * k, src.height * k);
+      } else c = await AT.renderPage(js, i, { scale: dpi / 72 });
       if (mode !== 'color') toGray(c, mode === 'bw');
       if (mode === 'bw') { addBwPage(out, c, vp.width, vp.height); if (i % 3 === 0) await AT.tick(); continue; }
       const png = false;
@@ -36,10 +40,41 @@
     const page = out.addPage([pw, ph]), name = page.node.newXObject('BW', ref);
     page.pushOperators(pushGraphicsState(), concatTransformationMatrix(pw, 0, 0, ph, 0, 0), drawObject(name), popGraphicsState());
   }
-  function toGray(c, bw, threshold = 160) {
-    const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height), a = d.data;
-    for (let i = 0; i < a.length; i += 4) { let g = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; if (bw) g = g > threshold ? 255 : 0; a[i] = a[i + 1] = a[i + 2] = g; }
+  function toGray(c, bw) {
+    const w = c.width, hh = c.height, x = c.getContext('2d'), d = x.getImageData(0, 0, w, hh), a = d.data;
+    for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2];
+    if (bw) {                                                            // compare with the paper brightness nearby, so shadows and grey paper stay white
+      const B = Math.max(24, Math.round(Math.max(w, hh) / 36)), cols = Math.ceil(w / B), rows = Math.ceil(hh / B), paper = new Float32Array(cols * rows), all = new Uint32Array(256);
+      const pct = (hist, n, f) => { let k = n * f, v = 255; while (v > 0 && (k -= hist[v]) > 0) v--; return v; };
+      for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+        const hist = new Uint32Array(256); let n = 0;
+        for (let y = r * B; y < Math.min(hh, r * B + B); y++) for (let z = q * B; z < Math.min(w, q * B + B); z++) { const v = a[(y * w + z) * 4]; hist[v]++; all[v]++; n++; }
+        paper[r * cols + q] = pct(hist, n, 0.2);
+      }
+      const usual = pct(all, w * hh, 0.3); for (let i = 0; i < paper.length; i++) paper[i] = Math.max(paper[i], usual * 0.55);   // inside a dark picture or a solid bar
+      const at = (r, q) => paper[Math.min(rows - 1, Math.max(0, r)) * cols + Math.min(cols - 1, Math.max(0, q))];
+      for (let y = 0; y < hh; y++) {
+        const fy = y / B - 0.5, r = Math.floor(fy), ty = fy - r;
+        for (let z = 0; z < w; z++) {
+          const fx = z / B - 0.5, q = Math.floor(fx), tx = fx - q, i = (y * w + z) * 4;
+          const p = (at(r, q) * (1 - tx) + at(r, q + 1) * tx) * (1 - ty) + (at(r + 1, q) * (1 - tx) + at(r + 1, q + 1) * tx) * ty;
+          a[i] = a[i + 1] = a[i + 2] = a[i] > p * 0.7 ? 255 : 0;
+        }
+      }
+    }
     x.putImageData(d, 0, 0);
+  }
+  /** Is the first page mostly paper with writing on it? Photos must never be switched to black & white without asking. */
+  async function looksLikeDocument(bytes) {
+    const js = await AT.openPdf(bytes);
+    try {
+      const c = await AT.renderPage(js, 1, { scale: 0.5 }), a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, hist = new Uint32Array(256), n = a.length / 4;
+      for (let i = 0; i < a.length; i += 4) hist[(a[i] * 299 + a[i + 1] * 587 + a[i + 2] * 114) / 1000 | 0]++;
+      let k = n * 0.3, paper = 255; while (paper > 0 && (k -= hist[paper]) > 0) paper--;
+      let near = 0, sat = 0; for (let v = Math.max(0, paper - 28); v < 256; v++) near += hist[v];
+      for (let i = 0; i < a.length; i += 4) if (Math.max(a[i], a[i + 1], a[i + 2]) - Math.min(a[i], a[i + 1], a[i + 2]) > 60) sat++;
+      return paper > 110 && near > n * 0.5 && sat < n * 0.25;
+    } finally { js.destroy(); }
   }
 
   // =========================================================== COMPRESS
@@ -86,19 +121,33 @@
   // First try to keep the text selectable (recompress the images inside); only if that is not enough, turn pages into images.
   const QPDF_OPT = ['--object-streams=generate', '--compress-streams=y', '--recompress-flate', '--compression-level=9', '--remove-unreferenced-resources=yes', 'IN', 'OUT'];
   // 1-bit pages are tiny, so black & white can afford sharper resolutions
-  const BW_STEPS = [[300, 1], [240, 1], [200, 1], [150, 1], [120, 1], [100, 1], [84, 1], [72, 1], [62, 1], [52, 1], [44, 1]];
-  const RASTER_STEPS = [[150, 0.75], [130, 0.7], [110, 0.62], [96, 0.55], [84, 0.5], [72, 0.45], [62, 0.4], [52, 0.35], [44, 0.3]];
+  const BW_STEPS = [[300, 1], [240, 1], [200, 1], [170, 1], [150, 1], [134, 1], [120, 1], [100, 1], [84, 1], [72, 1], [62, 1], [52, 1], [44, 1]];
+  const RASTER_STEPS = [[200, 0.8], [175, 0.78], [150, 0.75], [130, 0.7], [110, 0.62], [96, 0.55], [84, 0.5], [72, 0.45], [62, 0.4], [52, 0.35], [44, 0.3]];
   async function pdfToTarget(orig, maxB, { gray }, step) {
     if (orig.length <= maxB) return { bytes: orig, how: 'already under the target, original kept' };
-    let best = orig;
-    const levels = [{ maxDim: 1700, q: 0.72 }, { maxDim: 1300, q: 0.6 }, { maxDim: 1000, q: 0.5 }, { maxDim: 800, q: 0.4 }];
-    for (const [i, cfg] of levels.entries()) {
-      step(0.05 + i * 0.08, 'compressing images…');
-      const doc = await AT.pdfLib(orig); await recompressImages(doc, { ...cfg, gray }, () => {}); stripMeta(doc);
+    let best = orig; const t0 = performance.now(), cache = new Map();
+    // Pictures inside the PDF: one setting t from 0 (800 px, quality 40%) to 1 (3000 px, 85%). Search for the largest t that fits, so a
+    // 1 MB limit gives a much sharper file than a 100 KB limit instead of stopping at the first small one.
+    const cfgOf = t => ({ maxDim: Math.round(800 * Math.pow(3000 / 800, t)), q: 0.4 + 0.45 * t });
+    let lo = null, hi = null, t = 0.55, fit = null;
+    for (let i = 0; i < 7; i++) {
+      step(0.04 + i * 0.045, `finding the best quality (try ${i + 1})…`);
+      const doc = await AT.pdfLib(orig); await recompressImages(doc, { ...cfgOf(t), gray }, () => {}); stripMeta(doc);
       let b = await doc.save({ useObjectStreams: true });
       try { const q = await AT.qpdf(b, QPDF_OPT); if (q.length < b.length) b = q; } catch (e) { console.warn('qpdf pass skipped', e); }
       if (b.length < best.length) best = b;
-      if (b.length <= maxB) return { bytes: b, how: 'only the pictures inside were compressed, so any text stays selectable' };
+      if (b.length <= maxB) { fit = { bytes: b, t }; lo = { t, n: b.length }; if (t >= 1 || b.length >= maxB * 0.92) break; }
+      else { if (hi && b.length > hi.n * 0.99) break; hi = { t, n: b.length }; if (t <= 0) break; }     // no change: the size is not in the pictures
+      if (fit && performance.now() - t0 > 20000) break;                  // a long document: a good fit is enough
+      if (lo && hi) { const k = Math.log(maxB * 0.96 / lo.n) / Math.log(hi.n / lo.n); t = lo.t + (hi.t - lo.t) * Math.min(0.9, Math.max(0.1, k)); if (hi.t - lo.t < 0.015) break; }
+      else t = lo ? Math.min(1, t + 0.45) : Math.max(0, t - 0.275);
+    }
+    const KEPT = { how: 'only the pictures inside were compressed, so any text stays selectable' + (fit && fit.t < 0.15 && !gray ? ' · tip: for a scan, tick “Black & white” for sharper text' : '') };
+    // A plain scan squeezed below about 80 DPI is hard to read. It has no text to protect, so sharp black & white pages may be better.
+    let weak = false;
+    if (fit) {
+      if (fit.t < 0.4) { const js = await AT.openPdf(orig); try { const pg = await js.getPage(1), v = pg.getViewport({ scale: 1 }), tx = await pg.getTextContent(); weak = !tx.items.some(x => x.str.trim()) && cfgOf(fit.t).maxDim / (Math.max(v.width, v.height) / 72) < (gray ? 110 : 80) && (gray || await looksLikeDocument(orig)); } finally { js.destroy(); } }
+      if (!weak) return { bytes: fit.bytes, ...KEPT };
     }
     // Pages as images: binary search over quality steps for the best quality that fits. Colour first; if colour would be
     // blurry (under 84 DPI) or cannot fit, also try black & white, which stays sharper at the same size.
@@ -108,7 +157,7 @@
       let lo = 0, hi = steps.length - 1, found = null, smallest = null;
       while (lo <= hi) {
         const mid = (lo + hi) >> 1, [dpi, q] = steps[mid], from = Math.min(0.9, 0.38 + tries++ * 0.1);
-        const d = await rasterize(orig, { dpi, q, mode, prog: { set: (p, t) => step(Math.min(0.95, from + p * 0.1), t) }, label: `Fitting the size (${dpi} DPI${mode === 'gray' ? ', black & white' : ''})` });
+        const d = await rasterize(orig, { dpi, q, mode, cache, prog: { set: (p, t) => step(Math.min(0.95, from + p * 0.1), t) }, label: `Fitting the size (${dpi} DPI${mode === 'gray' ? ', black & white' : ''})` });
         const b = await d.save({ useObjectStreams: true });
         if (!smallest || b.length < smallest.length) smallest = b;
         if (b.length <= maxB) { found = { bytes: b, dpi, mode }; hi = mid - 1; } else lo = mid + 1;
@@ -117,6 +166,10 @@
     };
     // "Black & white" ticked: pure black-and-white pages (PNG) first, which keep text sharp at a fraction of the size.
     // If nothing fits in colour or greyscale, fall back to black & white rather than giving up.
+    if (weak) {
+      const r = await search('bw');
+      return r.found && r.found.dpi >= 100 ? { bytes: r.found.bytes, how: `pages turned into sharp black & white images at ${r.found.dpi} DPI, because ${gray ? 'grey' : 'colour'} would be blurry at this size` } : { bytes: fit.bytes, ...KEPT };
+    }
     const order = gray ? ['bw', 'gray'] : ['color', 'gray', 'bw'];
     let pick = null, smallest = null;
     for (const mode of order) {
@@ -125,10 +178,10 @@
       if (r.found && (!pick || r.found.dpi > pick.dpi)) pick = r.found;
       if (r.smallest && (!smallest || r.smallest.length < smallest.length)) smallest = r.smallest;
     }
-    // Colour this blurry is hard to read: use sharp black & white instead when it fits at 150 DPI or more.
-    if (!gray && pick && pick.mode !== 'bw' && pick.dpi < 72) {
+    // Colour this blurry is hard to read: use black & white instead when it is clearly sharper.
+    if (!gray && pick && pick.mode !== 'bw' && pick.dpi < 72 && await looksLikeDocument(orig)) {
       const r = await search('bw');
-      if (r.found && r.found.dpi >= 150) pick = { ...r.found, auto: true };
+      if (r.found && (r.found.dpi >= 150 || (pick.dpi < 60 && r.found.dpi >= pick.dpi * 1.6))) pick = { ...r.found, auto: true };
     }
     const NAMES = { color: '', gray: ', greyscale', bw: ', black & white' };
     if (pick && pick.auto) return { bytes: pick.bytes, how: `pages turned into sharp black & white images at ${pick.dpi} DPI, because colour would be blurry at this size` };

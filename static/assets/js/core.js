@@ -50,7 +50,17 @@
   AT.baseName = n => String(n).replace(/\.[^./]+$/, '');
   AT.ext = n => (String(n).match(/\.([^./]+)$/) || [])[1]?.toLowerCase() || '';
   AT.sleep = ms => new Promise(r => setTimeout(r, ms));
-  AT.tick = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+  // Browsers stop animation frames in a background tab. Work that waits for one would freeze as soon as the visitor opens another
+  // tab, so nextFrame continues through a message channel (not slowed down in the background) whenever the page is hidden.
+  const frame = window.requestAnimationFrame.bind(window);
+  const nextFrame = cb => {
+    let ran = false; const go = t => { if (ran) return; ran = true; document.removeEventListener('visibilitychange', hid); cb(t || performance.now()); };
+    const post = () => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); go(); }; c.port2.postMessage(0); };
+    const hid = () => { if (document.hidden) post(); };
+    if (document.hidden) post(); else { frame(go); document.addEventListener('visibilitychange', hid); }
+    return 0;
+  };
+  AT.tick = () => new Promise(r => nextFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); }));
   AT.debounce = (fn, ms = 200) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
   AT.num = (v, d = 0) => { const n = parseFloat(String(v).replace(/,/g, '')); return Number.isFinite(n) ? n : d; };
   AT.fmt = (n, dp = 2) => Number.isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: dp }) : '—';
@@ -114,6 +124,7 @@
     }
   };
   const MAX_PX = 16e6; // stay under iOS Safari canvas limits
+  let rendering = 0;                                                       // pdf.js draws in animation frames: swap in nextFrame only while it draws
   AT.renderPage = async (pdf, n, { scale = 1, width, maxW, bg = '#ffffff', canvas, intent, annotationMode = 1 } = {}) => {
     const page = await pdf.getPage(n);
     const vp1 = page.getViewport({ scale: 1 });
@@ -125,7 +136,9 @@
     c.width = Math.max(1, Math.floor(vp.width)); c.height = Math.max(1, Math.floor(vp.height));
     const ctx = c.getContext('2d', { willReadFrequently: false });
     if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height); } else ctx.clearRect(0, 0, c.width, c.height);
-    await page.render({ canvasContext: ctx, viewport: vp, intent: intent || 'display', annotationMode, background: bg || 'rgba(0,0,0,0)' }).promise;
+    if (!rendering++) window.requestAnimationFrame = nextFrame;
+    try { await page.render({ canvasContext: ctx, viewport: vp, intent: intent || 'display', annotationMode, background: bg || 'rgba(0,0,0,0)' }).promise; }
+    finally { if (!--rendering) window.requestAnimationFrame = frame; }
     page.cleanup();
     return c;
   };
