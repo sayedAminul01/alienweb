@@ -484,3 +484,18 @@ body.td-noscroll{overflow:hidden}
   .td-ringwrap{width:52px;height:52px}.td-ringwrap.big{width:200px;height:200px}.td-acts .ibtn{width:30px;height:30px}.td-task{padding:10px 8px;gap:8px}.td-grip{display:none}.td-time{font-size:44px}}
 @media (max-width:640px){.td-tabs{width:100%}.td-tabs button{flex:1;justify-content:center;padding:7px 6px;font-size:13px;gap:4px}.td-n{padding:1px 5px}}
 @media (hover:none){.td-fmtip{display:none}}
+/* biodata, resume and CV maker */
+.bio-sec{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 10px}.bio-sec.off{opacity:.6}
+.bio-sec summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none}.bio-sec summary::-webkit-details-marker{display:none}
+.bio-sec summary .i{width:18px;height:18px;color:var(--brand);display:block}.bio-sec summary::after{content:"+";margin-left:auto;font-size:20px;line-height:1;color:var(--muted)}.bio-sec[open] summary::after{content:"–"}
+.bio-in{padding:0 14px 14px}.bio-in .opts{margin:4px 0 12px}.bio-bar{gap:4px}.bio-title{margin:4px 0 10px}
+textarea.bio-ta{min-height:0;font-family:inherit;font-size:15px}
+.bio-kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:6px;margin-bottom:6px;align-items:center}.bio-kv .inp:first-child{background:var(--bg2);font-size:13px;padding:9px 8px;font-weight:600}
+.bio-card{display:flex;gap:4px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:var(--bg2)}
+.bio-4{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.bio-4 textarea{grid-column:1/-1}.bio-4>*{min-width:0}
+.bio-photo{display:flex;gap:16px;align-items:center;margin-top:12px}.bio-photo .field+.field{margin-top:8px}.bio-photo input{width:100%}.bio-thumb canvas{width:105px;height:135px;border-radius:8px;border:1px solid var(--line2);display:block}
+.bio-pad{width:100%;height:auto;aspect-ratio:3/1;background:#fff;border:2px dashed var(--line2);border-radius:12px;touch-action:none;cursor:crosshair;margin-bottom:8px;display:block}
+.bio-sig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}.bio-sig img{max-height:70px;max-width:100%}
+.bio-prev{display:grid;gap:12px;margin-top:6px}.bio-prev canvas{width:100%;height:auto;border:1px solid var(--line2);border-radius:6px;box-shadow:var(--sh)}
+@media (min-width:860px){.bio-side{position:sticky;top:calc(var(--hh) + 12px);align-self:start;max-height:calc(100vh - var(--hh) - 24px);overflow:auto}}
+@media (max-width:699px){.bio~.actbar .btn-lg{min-height:46px;padding:0 8px;font-size:15px}}

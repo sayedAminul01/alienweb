@@ -490,12 +490,12 @@
    }
   ],
   "related": [
+   "resume-maker",
    "compress-pdf",
    "split-pdf",
    "jpg-to-pdf",
    "grayscale-pdf",
-   "compress-image-to-kb",
-   "compress-jpg-pdf-to-kb"
+   "compress-image-to-kb"
   ],
   "lead": "Reduce a PDF to the size an upload form allows: 100 KB, 200 KB, 500 KB, 1 MB or any target. Keeps text selectable when possible. Free and private."
  },
@@ -1682,14 +1682,14 @@
    }
   ],
   "related": [
+   "biodata-maker",
    "edit-pdf",
    "watermark-pdf",
    "add-page-numbers",
    "header-footer-pdf",
    "crop-pdf",
    "redact-pdf",
-   "pdf-metadata-editor",
-   "merge-pdf"
+   "pdf-metadata-editor"
   ]
  },
  {
@@ -2128,12 +2128,12 @@
    }
   ],
   "related": [
+   "biodata-maker",
+   "resume-maker",
    "compress-image-to-kb",
    "compress-image-to-20kb",
    "compress-image-to-50kb",
-   "crop-image",
-   "resize-image",
-   "image-compressor"
+   "crop-image"
   ],
   "lead": "Resize your photo, signature or thumb impression to the exact pixel size and KB range an exam or job form asks for, like 200×230 px, 20–50 KB. Free.",
   "chip": "Bank exams & more",
@@ -3652,14 +3652,14 @@
    }
   ],
   "related": [
+   "resume-maker",
    "text-diff-checker",
    "text-summarizer",
    "case-converter",
    "remove-duplicate-lines",
    "sort-text-lines",
    "find-and-replace",
-   "text-cleaner",
-   "fancy-text-generator"
+   "text-cleaner"
   ]
  },
  {
@@ -4740,13 +4740,13 @@
    }
   ],
   "related": [
+   "marriage-biodata-maker",
    "percentage-calculator",
    "bmi-calculator",
    "date-difference-calculator",
    "loan-emi-calculator",
    "compound-interest-calculator",
-   "gst-vat-calculator",
-   "discount-calculator"
+   "gst-vat-calculator"
   ]
  },
  {
@@ -5294,12 +5294,217 @@
    }
   ],
   "related": [
+   "resume-maker",
    "freelance-fee-calculator",
    "paypal-fee-calculator",
    "stripe-fee-calculator",
    "freelance-tax-calculator",
-   "gst-vat-calculator",
-   "hourly-to-salary-calculator"
+   "gst-vat-calculator"
+  ]
+ },
+ {
+  "cat": "biz",
+  "kind": "instant",
+  "script": "resume",
+  "appCat": "BusinessApplication",
+  "slug": "biodata-maker",
+  "top": true,
+  "icon": "contact",
+  "name": "Biodata Maker",
+  "title": "Biodata Maker with Photo & Signature – Free PDF Download",
+  "chip": "For a job",
+  "meta": "Make a bio data for a job with photo, signature, date and place. Fill in the form, pick a design and download a PDF or JPG free. No signup or watermark.",
+  "lead": "Fill in a simple bio data form, add your photo and signature, and download a clean A4 PDF or JPG. No signup, no watermark, and nothing is uploaded.",
+  "desc": "Make a job biodata with photo, signature, date and place",
+  "k": "biodata bio data maker format for job simple biodata form with photo signature date place declaration pdf",
+  "about": "<p>This biodata maker creates the format most Indian employers, schools and offices expect: your contact details and photo at the top, then personal details, educational qualification, experience and skills, and a declaration with date, place and signature at the end. The preview shows the finished A4 page while you type.</p><p>Every heading and label can be renamed, moved or hidden, and any field you leave empty is left out, so the page never shows blank lines.</p>",
+  "steps": [
+   "Type your name and contact details, and add a photo if the job asks for one.",
+   "Fill in personal details, education, experience and skills. Skip anything that does not apply.",
+   "Open “Signature, date and place”, upload or draw your signature and enter the place.",
+   "Choose a design and colour, then download the PDF or JPG."
+  ],
+  "faqs": [
+   {
+    "q": "What is the difference between a biodata, a resume and a CV?",
+    "a": "A biodata starts with personal details such as father’s name, date of birth and address, and is common for local, government-related and traditional jobs in South Asia. A resume is one or two pages about your skills and work for a specific job. A CV is a full record of your education and career, mostly used for academic and medical posts."
+   },
+   {
+    "q": "Should I put a photo on my biodata?",
+    "a": "Add one if the employer asks for it or if it is normal where you are applying. The photo is optional here: without it, the text simply uses the full width of the page."
+   },
+   {
+    "q": "How do I add my signature?",
+    "a": "Sign on white paper with dark ink, take a photo and upload it; the paper is made transparent. You can also draw it with a finger or mouse. If you add neither, a line is printed so you can sign by hand."
+   },
+   {
+    "q": "Can I make a biodata in Hindi or another Indian language?",
+    "a": "Yes. Type in Hindi, Bengali, Tamil, Marathi or any language your device can show, and rename the headings too. Those pages are saved as a sharp image inside the PDF, so the text cannot be selected."
+   },
+   {
+    "q": "Can I edit my biodata later?",
+    "a": "Yes. Open this page again in the same browser and your details, photo and signature are still there. Use “Clear all” if you are on a shared computer."
+   }
+  ],
+  "related": [
+   "resume-maker",
+   "marriage-biodata-maker",
+   "cv-maker",
+   "exam-photo-signature-resizer",
+   "sign-pdf",
+   "compress-pdf-to-kb"
+  ]
+ },
+ {
+  "cat": "biz",
+  "kind": "instant",
+  "script": "resume",
+  "appCat": "BusinessApplication",
+  "slug": "marriage-biodata-maker",
+  "icon": "heart",
+  "name": "Marriage Biodata Maker",
+  "variantOf": "biodata-maker",
+  "chip": "For marriage",
+  "defaults": {
+   "type": "marriage"
+  },
+  "title": "Marriage Biodata Maker – Free PDF & JPG, No Watermark",
+  "meta": "Make a marriage biodata with photo, family details, horoscope fields and a border design. Download it as PDF or as a JPG for WhatsApp. Free, no signup.",
+  "lead": "Create a marriage biodata with photo, family and horoscope details, then download it as a PDF or as a JPG to share on WhatsApp. Free, with no watermark.",
+  "desc": "Biodata for marriage with photo, family details and border design",
+  "k": "marriage biodata maker shaadi biodata format for marriage matrimonial boy girl vivah",
+  "about": "<p>Enter the details families usually ask for: date, time and place of birth, height, education, occupation, family members and a contact person. The lines for gotra, rashi and manglik are optional. Leave them empty, or rename them to suit your religion and community, and they adjust or disappear.</p><p>The page opens with a bordered design. You can change its colour, swap the design and write your own line, such as a blessing, at the very top.</p>",
+  "steps": [
+   "Enter the name and add a clear photo.",
+   "Fill in personal, family and contact details. Rename or delete any line you do not want.",
+   "Pick the border design and a colour you like.",
+   "Download a JPG for WhatsApp or a PDF for printing."
+  ],
+  "faqs": [
+   {
+    "q": "What should a marriage biodata include?",
+    "a": "Name, photo, date of birth, height, education, occupation, a short family introduction and one contact person. Birth time and place are needed only if the families match horoscopes."
+   },
+   {
+    "q": "How long should a marriage biodata be?",
+    "a": "One page is best, because it is usually read on a phone. Keep the “About me” part to two or three sentences and leave the rest for the first conversation."
+   },
+   {
+    "q": "Can I write a blessing or mantra at the top?",
+    "a": "Yes. Type it in “Heading at the top”, in any language. For example, replace BIODATA with your own line."
+   },
+   {
+    "q": "Is it safe to share a biodata on WhatsApp?",
+    "a": "A shared picture can be forwarded to anyone. Leave out your full address, exact income and ID numbers, and give the phone number of a parent instead of your own if you prefer."
+   }
+  ],
+  "related": [
+   "biodata-maker",
+   "resume-maker",
+   "resize-image",
+   "age-calculator",
+   "jpg-to-pdf",
+   "compress-image-to-kb"
+  ]
+ },
+ {
+  "cat": "biz",
+  "kind": "instant",
+  "script": "resume",
+  "appCat": "BusinessApplication",
+  "slug": "resume-maker",
+  "top": true,
+  "icon": "file-text",
+  "name": "Resume Maker",
+  "title": "Free Resume Maker – PDF Download, No Signup or Watermark",
+  "meta": "Create a resume online and download it as a PDF free. Simple one-column design with selectable text, optional photo and signature. No signup or watermark.",
+  "lead": "Create a clean resume and download it as a PDF. Simple one-column design, selectable text, optional photo, and no signup or watermark.",
+  "desc": "Create a clean one-column resume and download the PDF",
+  "k": "resume maker resume builder free online fresher ats resume format pdf no sign up create resume",
+  "about": "<p>Write your summary, work experience, education, skills and projects, and watch the A4 page fill up as you type. The resume uses one column, standard headings and real text, which is the layout that applicant tracking systems (ATS) can read most easily.</p><p>Freshers can move Education and Projects to the top and hide Work Experience. If an employer in India asks for a declaration, one tick adds it with your signature, date and place.</p>",
+  "steps": [
+   "Enter your name, job title and contact details.",
+   "Add your experience with one result per line, then education and skills.",
+   "Move the most important section to the top and hide the ones you do not need.",
+   "Check that the preview fits on one or two pages, then download the PDF."
+  ],
+  "faqs": [
+   {
+    "q": "Is the PDF really free, with no watermark?",
+    "a": "Yes. There is no paid plan, trial or account, and no logo is printed on your resume."
+   },
+   {
+    "q": "Can an ATS read this resume?",
+    "a": "For English and other Latin-script text, yes: the words in the PDF are real text in a single column. No tool can promise a high score, though. What matters most is using the same terms as the job advert."
+   },
+   {
+    "q": "How do I make a resume with no experience?",
+    "a": "Hide Work Experience and lead with a two-line summary, Education and Projects. Count internships, college projects, volunteering and part-time work, and say what you did in each."
+   },
+   {
+    "q": "Should a resume have a photo?",
+    "a": "For the US, UK and Canada, leave it out. In India, the Gulf and parts of Europe it is often accepted or expected, so follow the job advert."
+   },
+   {
+    "q": "Do I need a declaration and signature?",
+    "a": "Private companies rarely need one. It is still common for freshers, schools and government-related posts in India. Tick “Add signature, date and place” if you are asked for it."
+   }
+  ],
+  "related": [
+   "cv-maker",
+   "biodata-maker",
+   "word-counter",
+   "sign-pdf",
+   "compress-pdf-to-kb",
+   "exam-photo-signature-resizer"
+  ]
+ },
+ {
+  "cat": "biz",
+  "kind": "instant",
+  "script": "resume",
+  "appCat": "BusinessApplication",
+  "slug": "cv-maker",
+  "top": true,
+  "icon": "files",
+  "name": "CV Maker",
+  "title": "Free CV Maker – Create a CV Online & Download the PDF",
+  "meta": "Make a curriculum vitae with education, publications, awards and references. Runs to as many pages as you need. Free PDF, no signup, no watermark.",
+  "lead": "Make a complete curriculum vitae with education, experience, publications, awards and references. It runs to as many pages as you need, and the PDF is free.",
+  "desc": "Create a full academic or professional CV as a PDF",
+  "k": "cv maker curriculum vitae maker academic cv format cv builder free pdf cv with photo",
+  "about": "<p>A curriculum vitae is the long form of your career. This page starts with the sections academic, medical and research employers look for, including research interests, publications, awards, conferences and references. New pages are added and numbered automatically as your list grows.</p><p>For most company jobs a short resume works better. Use the resume maker for that.</p>",
+  "steps": [
+   "Enter your name, position and contact details.",
+   "Fill in education and experience, starting with the most recent.",
+   "Paste your publications, awards and training, one per line.",
+   "Hide the sections you do not need and download the PDF."
+  ],
+  "faqs": [
+   {
+    "q": "How long should a CV be?",
+    "a": "As long as your record needs. Two pages suit most early careers, while a senior academic CV can run much longer. Put the newest and most relevant items first."
+   },
+   {
+    "q": "Is a CV the same as a resume?",
+    "a": "It depends on the country. In the US and Canada a CV is a long academic record and a resume is a short job document. In the UK, Ireland and much of Europe, “CV” simply means the two-page document you send for any job."
+   },
+   {
+    "q": "How should I list publications?",
+    "a": "Use one citation style throughout, put the newest first and start each entry on a new line. You can separate journal papers and conference papers by adding your own section."
+   },
+   {
+    "q": "Should I write the names of my references?",
+    "a": "List them only if the advert asks, and get their permission first. Otherwise “Available on request” is enough, or hide the section."
+   }
+  ],
+  "related": [
+   "resume-maker",
+   "biodata-maker",
+   "merge-pdf",
+   "sign-pdf",
+   "word-counter",
+   "add-page-numbers"
   ]
  },
  {
@@ -5350,12 +5555,12 @@
    }
   ],
   "related": [
+   "resume-maker",
    "invoice-generator",
    "freelance-fee-calculator",
    "hourly-to-salary-calculator",
    "date-difference-calculator",
-   "word-counter",
-   "text-to-speech"
+   "word-counter"
   ]
  },
  {

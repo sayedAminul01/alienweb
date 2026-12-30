@@ -297,7 +297,7 @@ for (const t of TOOLS) {
 <section class="app" id="app" data-tool="${t.defaults ? t.variantOf : t.slug}"${t.defaults ? ` data-defaults="${esc(JSON.stringify(t.defaults))}"` : ''} data-name="${esc(name)}" aria-label="${esc(name)} tool"><div class="skel"><span class="spin"></span>Loading tool…</div><noscript><p class="err">This tool runs in your browser and needs JavaScript enabled.</p></noscript></section>
 ${variantNav(t)}
 ${partnerCard(t)}
-${HIRE_CATS.includes(t.cat) ? HIRE_NOTE : ''}
+${HIRE_CATS.includes(t.cat) && t.script !== 'resume' ? HIRE_NOTE : ''}
 ${adSlot('belowTool')}
 <article class="prose">
 <h2>About ${esc(name)}</h2>${t.about}

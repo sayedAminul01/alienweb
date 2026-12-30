@@ -578,19 +578,30 @@
     ]
    },
    {
+    "name": "Resume, CV & biodata",
+    "tools": [
+     "resume-maker",
+     "cv-maker",
+     "biodata-maker"
+    ]
+   },
+   {
     "name": "Productivity",
     "tools": [
      "todo-list"
     ]
    }
   ],
-  "title": "Free Business Tools – Seller Fee Calculators & Invoice Maker",
-  "meta": "Free tools for online sellers and freelancers: Etsy, eBay, PayPal, Stripe and Upwork fee calculators, Shopify profit calculator and a PDF invoice generator.",
+  "title": "Free Business Tools – Fee Calculators, Invoices & Resumes",
+  "meta": "Free tools for sellers, freelancers and job seekers: Etsy, eBay, PayPal and Stripe fee calculators, a PDF invoice generator and resume, CV and biodata makers.",
   "name": "Business Tools",
-  "lead": "Free tools for online sellers and freelancers: Etsy, eBay, PayPal, Stripe and Upwork fee calculators, Shopify profit calculator and a PDF invoice generator.",
+  "lead": "Free tools for sellers, freelancers and job seekers: Etsy, eBay, PayPal and Stripe fee calculators, a PDF invoice generator and resume, CV and biodata makers.",
   "whyTitle": "Why use our business tools?",
   "feats": "instant",
   "menu": [
+   "resume-maker",
+   "cv-maker",
+   "biodata-maker",
    "todo-list",
    "etsy-fee-calculator",
    "ebay-fee-calculator",
@@ -637,6 +648,11 @@
     "You need to bill someone today:",
     "invoice-generator",
     "Fill in the lines and download a PDF."
+   ],
+   [
+    "You are applying for a job:",
+    "resume-maker",
+    "Use the CV maker for academic posts, or the biodata maker if the employer asks for a bio data with signature."
    ]
   ],
   "faqs": [
