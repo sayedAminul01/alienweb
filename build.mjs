@@ -14,6 +14,8 @@ const readJSON = p => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const TOOLS = [...readJSON('src/data/tools.json'), ...LONGTAIL];
 const CATS = readJSON('src/data/categories.json');
 const SITE = readJSON('src/data/site.json');
+// Tool page → a maker that fits what the visitor is probably doing (one small card under the tool)
+const NEXT = readJSON('src/data/next-steps.json');
 const REDIRECTS = existsSync(join(ROOT, 'src/data/redirects.json')) ? readJSON('src/data/redirects.json') : [];
 const BASE = config.url.replace(/\/$/, '');
 // Variant pages (variantOf: '<tool slug>') reuse a tool with different defaults, e.g. "compress image to 20 KB".
@@ -32,6 +34,7 @@ for (const t of TOOLS) {
   for (const sc of t.scripts || [t.script]) if (!existsSync(join(ROOT, 'static/assets/js/tools', sc + '.js'))) problems.push(`${t.slug}: script ${sc}.js not found`);
   for (const r of t.related || []) if (!BY[r]) problems.push(`${t.slug}: related tool "${r}" does not exist`);
 }
+for (const [s, x] of Object.entries(NEXT)) if (!BY[s] || !BY[x.to]) problems.push(`next-steps.json: "${s}" or "${x.to}" is not a tool`);
 const grouped = new Set(CATS.flatMap(c => c.groups.flatMap(g => g.tools)));
 for (const c of CATS) for (const m of c.menu || []) if (!c.groups.some(g => g.tools.includes(m))) problems.push(`${c.id}: menu tool "${m}" is not in this category`);
 for (const t of MAIN_TOOLS) if (!grouped.has(t.slug)) problems.push(`${t.slug}: not listed in any category group`);
@@ -76,6 +79,7 @@ const partnerCard = t => {
   if (!p || !/^https:\/\//.test(p.url)) return '';
   return `<aside class="hire-note partner">${ic('badge-check')}<p><strong>${esc(p.title)}</strong> ${esc(p.text)} <small>Affiliate link: we may earn a commission at no extra cost to you.</small></p><a class="btn btn-s" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener">${esc(p.cta)} ${ic('arrow-right')}</a></aside>`;
 };
+const nextCard = t => { const x = NEXT[t.slug]; return x ? `<aside class="hire-note">${ic(BY[x.to].icon)}<p><strong>${esc(x.title)}</strong> ${esc(x.text)}</p><a class="btn btn-s" href="${toolUrl(x.to)}">${esc(x.cta)} ${ic('arrow-right')}</a></aside>` : ''; };
 const HIRE_BAND = `<section class="hire-band"><div><p class="eyebrow">${ic('briefcase-business')} For businesses</p><h2>Need a calculator on your own website?</h2><p>Mortgage, loan, fee, pricing and quote calculators, built in your brand colors and ready to paste into any site.</p></div><a class="btn btn-p btn-lg" href="/custom-calculators">Custom calculators ${ic('arrow-right')}</a></section>`;
 // Brand logo (</> alien web): dark-text version for the light theme, the original white version for the dark theme
 const LOGO_IMG = (loading = '') => ['dark', 'white'].map(v => `<img class="wm wm-${v}" src="/img/logo-${v}.png?v=${H[`img/logo-${v}.png`] || ''}" width="251" height="113" alt="${esc(config.name)}"${loading ? ` loading="${loading}"` : ''}>`).join('');
@@ -296,6 +300,7 @@ for (const t of TOOLS) {
 <ul class="tbadges">${SITE.badges[t.kind].map(([i, b]) => `<li>${ic(i)} ${esc(b)}</li>`).join('')}</ul>
 <section class="app" id="app" data-tool="${t.defaults ? t.variantOf : t.slug}"${t.defaults ? ` data-defaults="${esc(JSON.stringify(t.defaults))}"` : ''} data-name="${esc(name)}" aria-label="${esc(name)} tool"><div class="skel"><span class="spin"></span>Loading tool…</div><noscript><p class="err">This tool runs in your browser and needs JavaScript enabled.</p></noscript></section>
 ${variantNav(t)}
+${nextCard(t)}
 ${partnerCard(t)}
 ${HIRE_CATS.includes(t.cat) && t.script !== 'resume' ? HIRE_NOTE : ''}
 ${adSlot('belowTool')}

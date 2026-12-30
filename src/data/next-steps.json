@@ -1,0 +1,104 @@
+{
+ "exam-photo-signature-resizer": {
+  "to": "biodata-maker",
+  "title": "Need a biodata for the same application?",
+  "text": "Put your photo, signature, date and place on one clean A4 page.",
+  "cta": "Make a biodata"
+ },
+ "ssc-photo-signature-resizer": {
+  "to": "biodata-maker",
+  "title": "Need a biodata for the same application?",
+  "text": "Put your photo, signature, date and place on one clean A4 page.",
+  "cta": "Make a biodata"
+ },
+ "upsc-photo-signature-resizer": {
+  "to": "biodata-maker",
+  "title": "Need a biodata for the same application?",
+  "text": "Put your photo, signature, date and place on one clean A4 page.",
+  "cta": "Make a biodata"
+ },
+ "compress-jpg-pdf-to-kb": {
+  "to": "biodata-maker",
+  "title": "Need a biodata for the same application?",
+  "text": "Put your photo, signature, date and place on one clean A4 page.",
+  "cta": "Make a biodata"
+ },
+ "sign-pdf": {
+  "to": "biodata-maker",
+  "title": "Signing a biodata or resume?",
+  "text": "Make it here with your signature, date and place already on the page.",
+  "cta": "Make a biodata"
+ },
+ "compress-pdf-to-kb": {
+  "to": "resume-maker",
+  "title": "Uploading a resume?",
+  "text": "Make a new one here. The PDF is usually far below the size limit, so there is nothing to compress.",
+  "cta": "Make a resume"
+ },
+ "compress-pdf-to-50kb": {
+  "to": "resume-maker",
+  "title": "Uploading a resume?",
+  "text": "Make a new one here. The PDF is usually far below the size limit, so there is nothing to compress.",
+  "cta": "Make a resume"
+ },
+ "compress-pdf-to-100kb": {
+  "to": "resume-maker",
+  "title": "Uploading a resume?",
+  "text": "Make a new one here. The PDF is usually far below the size limit, so there is nothing to compress.",
+  "cta": "Make a resume"
+ },
+ "compress-pdf-to-200kb": {
+  "to": "resume-maker",
+  "title": "Uploading a resume?",
+  "text": "Make a new one here. The PDF is usually far below the size limit, so there is nothing to compress.",
+  "cta": "Make a resume"
+ },
+ "compress-pdf-to-500kb": {
+  "to": "resume-maker",
+  "title": "Uploading a resume?",
+  "text": "Make a new one here. The PDF is usually far below the size limit, so there is nothing to compress.",
+  "cta": "Make a resume"
+ },
+ "compress-pdf": {
+  "to": "resume-maker",
+  "title": "Uploading a resume?",
+  "text": "Make a new one here. The PDF is usually far below the size limit, so there is nothing to compress.",
+  "cta": "Make a resume"
+ },
+ "word-to-pdf": {
+  "to": "resume-maker",
+  "title": "Converting a resume?",
+  "text": "Fill in a form instead and get a neat PDF, with no Word layout to fix.",
+  "cta": "Make a resume"
+ },
+ "pdf-to-word": {
+  "to": "resume-maker",
+  "title": "Editing an old resume?",
+  "text": "It can be quicker to retype it into a clean layout and download a new PDF.",
+  "cta": "Make a resume"
+ },
+ "edit-pdf": {
+  "to": "resume-maker",
+  "title": "Updating a resume?",
+  "text": "Make a fresh one that you can come back and edit at any time.",
+  "cta": "Make a resume"
+ },
+ "merge-pdf": {
+  "to": "cv-maker",
+  "title": "Joining certificates to a CV?",
+  "text": "Create the CV first, then merge it with your certificates here.",
+  "cta": "Make a CV"
+ },
+ "scan-to-pdf": {
+  "to": "biodata-maker",
+  "title": "Scanning papers for a job form?",
+  "text": "Make a matching biodata with photo and signature.",
+  "cta": "Make a biodata"
+ },
+ "word-counter": {
+  "to": "resume-maker",
+  "title": "Writing a resume or cover letter?",
+  "text": "Put your points into a one-page resume and download the PDF.",
+  "cta": "Make a resume"
+ }
+}

@@ -43,13 +43,13 @@
   ],
   "related": [
    "split-pdf",
+   "cv-maker",
    "remove-pdf-pages",
    "extract-pdf-pages",
    "organize-pdf",
    "rotate-pdf",
    "reverse-pdf",
-   "n-up-pdf",
-   "alternate-mix-pdf"
+   "n-up-pdf"
   ]
  },
  {
@@ -444,11 +444,11 @@
   ],
   "related": [
    "compress-pdf-to-kb",
+   "resume-maker",
    "grayscale-pdf",
    "repair-pdf",
    "ocr-pdf",
-   "flatten-pdf",
-   "compress-jpg-pdf-to-kb"
+   "flatten-pdf"
   ]
  },
  {
@@ -623,11 +623,11 @@
   ],
   "related": [
    "compress-pdf-to-kb",
+   "resume-maker",
    "compress-jpg-pdf-to-kb",
    "split-pdf",
    "compress-pdf",
-   "grayscale-pdf",
-   "jpg-to-pdf"
+   "grayscale-pdf"
   ]
  },
  {
@@ -666,11 +666,11 @@
   ],
   "related": [
    "compress-pdf-to-kb",
+   "resume-maker",
    "compress-pdf",
    "split-pdf",
    "jpg-to-pdf",
-   "compress-image-to-kb",
-   "merge-pdf"
+   "compress-image-to-kb"
   ]
  },
  {
@@ -709,11 +709,11 @@
   ],
   "related": [
    "compress-pdf-to-kb",
+   "resume-maker",
    "compress-pdf",
    "split-pdf",
    "jpg-to-pdf",
-   "compress-image-to-kb",
-   "merge-pdf"
+   "compress-image-to-kb"
   ]
  },
  {
@@ -752,11 +752,11 @@
   ],
   "related": [
    "compress-pdf-to-kb",
+   "resume-maker",
    "compress-pdf",
    "split-pdf",
    "jpg-to-pdf",
-   "compress-image-to-kb",
-   "merge-pdf"
+   "compress-image-to-kb"
   ]
  },
  {
@@ -1015,13 +1015,13 @@
   ],
   "related": [
    "png-to-pdf",
+   "biodata-maker",
    "word-to-pdf",
    "excel-to-pdf",
    "powerpoint-to-pdf",
    "html-to-pdf",
    "text-to-pdf",
-   "markdown-to-pdf",
-   "scan-to-pdf"
+   "markdown-to-pdf"
   ]
  },
  {
@@ -1095,13 +1095,13 @@
   ],
   "related": [
    "jpg-to-pdf",
+   "resume-maker",
    "png-to-pdf",
    "excel-to-pdf",
    "powerpoint-to-pdf",
    "html-to-pdf",
    "text-to-pdf",
-   "markdown-to-pdf",
-   "scan-to-pdf"
+   "markdown-to-pdf"
   ]
  },
  {
@@ -1315,13 +1315,13 @@
   "faqs": [],
   "related": [
    "jpg-to-pdf",
+   "biodata-maker",
    "png-to-pdf",
    "word-to-pdf",
    "excel-to-pdf",
    "powerpoint-to-pdf",
    "html-to-pdf",
-   "text-to-pdf",
-   "markdown-to-pdf"
+   "text-to-pdf"
   ]
  },
  {
@@ -1444,13 +1444,13 @@
   ],
   "related": [
    "pdf-to-jpg",
+   "resume-maker",
    "pdf-to-png",
    "pdf-to-excel",
    "pdf-to-powerpoint",
    "pdf-to-text",
    "extract-images-from-pdf",
-   "merge-pdf",
-   "split-pdf"
+   "merge-pdf"
   ]
  },
  {
@@ -1634,13 +1634,13 @@
   ],
   "related": [
    "sign-pdf",
+   "resume-maker",
    "watermark-pdf",
    "add-page-numbers",
    "header-footer-pdf",
    "crop-pdf",
    "redact-pdf",
-   "pdf-metadata-editor",
-   "merge-pdf"
+   "pdf-metadata-editor"
   ]
  },
  {
@@ -2028,13 +2028,13 @@
   ],
   "related": [
    "compress-image-to-kb",
+   "biodata-maker",
    "exam-photo-signature-resizer",
    "resize-image",
    "crop-image",
    "exif-remover",
    "image-converter",
-   "jpg-to-png",
-   "png-to-jpg"
+   "jpg-to-png"
   ]
  },
  {
@@ -2078,11 +2078,11 @@
   ],
   "related": [
    "exam-photo-signature-resizer",
+   "biodata-maker",
    "image-compressor",
    "resize-image",
    "crop-image",
-   "heic-to-jpg",
-   "compress-jpg-pdf-to-kb"
+   "heic-to-jpg"
   ],
   "lead": "Reduce a JPG or photo to the size in KB you need: 20 KB, 50 KB, 100 KB or any target. Keeps the best quality that fits. Free, private, no upload."
  },
@@ -2179,11 +2179,11 @@
   "lead": "Resize your signature to a 10–20 KB JPG for SSC CGL, CHSL, MTS and GD forms, with white-paper clean-up. Free, nothing uploaded. Check your notice.",
   "related": [
    "exam-photo-signature-resizer",
+   "biodata-maker",
    "compress-image-to-kb",
    "compress-image-to-20kb",
    "crop-image",
-   "compress-pdf-to-kb",
-   "image-compressor"
+   "compress-pdf-to-kb"
   ]
  },
  {
@@ -2226,11 +2226,11 @@
   "lead": "Resize your UPSC photo to 20–200 KB and your triple signature to 20–100 KB JPG, as the 2026 notices ask. Crop, clean up and download. Free and private.",
   "related": [
    "exam-photo-signature-resizer",
+   "biodata-maker",
    "compress-image-to-kb",
    "compress-image-to-20kb",
    "crop-image",
-   "compress-pdf-to-kb",
-   "image-compressor"
+   "compress-pdf-to-kb"
   ]
  },
  {
@@ -2523,11 +2523,11 @@
   ],
   "related": [
    "compress-image-to-kb",
+   "biodata-maker",
    "exam-photo-signature-resizer",
    "image-compressor",
    "resize-image",
-   "crop-image",
-   "jpg-to-pdf"
+   "crop-image"
   ]
  },
  {
@@ -2563,11 +2563,11 @@
   ],
   "related": [
    "compress-image-to-kb",
+   "biodata-maker",
    "exam-photo-signature-resizer",
    "image-compressor",
    "resize-image",
-   "crop-image",
-   "jpg-to-pdf"
+   "crop-image"
   ]
  },
  {
@@ -2696,11 +2696,11 @@
   ],
   "related": [
    "compress-image-to-kb",
+   "biodata-maker",
    "compress-pdf-to-kb",
    "exam-photo-signature-resizer",
    "compress-image-to-5kb",
-   "compress-pdf-to-10kb",
-   "jpg-to-pdf"
+   "compress-pdf-to-10kb"
   ],
   "lead": "Type any size, like 5 KB, 10 KB or 50 KB, and compress JPG, PNG and PDF files to it together. Best quality that fits, free, nothing uploaded."
  },
@@ -2748,13 +2748,13 @@
   ],
   "related": [
    "compress-image-to-kb",
+   "biodata-maker",
    "exam-photo-signature-resizer",
    "image-compressor",
    "crop-image",
    "exif-remover",
    "image-converter",
-   "jpg-to-png",
-   "png-to-jpg"
+   "jpg-to-png"
   ]
  },
  {
@@ -2796,13 +2796,13 @@
   ],
   "related": [
    "image-compressor",
+   "biodata-maker",
    "resize-image",
    "exif-remover",
    "image-converter",
    "jpg-to-png",
    "png-to-jpg",
-   "webp-to-jpg",
-   "heic-to-jpg"
+   "webp-to-jpg"
   ]
  },
  {
@@ -3237,13 +3237,13 @@
   ],
   "related": [
    "rotate-image",
+   "biodata-maker",
    "watermark-image",
    "blur-image",
    "remove-background-color",
    "combine-images",
    "meme-generator",
-   "image-compressor",
-   "resize-image"
+   "image-compressor"
   ]
  },
  {
@@ -3325,13 +3325,13 @@
   ],
   "related": [
    "rotate-image",
+   "biodata-maker",
    "watermark-image",
    "photo-editor",
    "blur-image",
    "combine-images",
    "meme-generator",
-   "image-compressor",
-   "resize-image"
+   "image-compressor"
   ]
  },
  {
@@ -4698,12 +4698,12 @@
   ],
   "related": [
    "age-calculator",
+   "biodata-maker",
    "bmi-calculator",
    "date-difference-calculator",
    "loan-emi-calculator",
    "compound-interest-calculator",
-   "gst-vat-calculator",
-   "discount-calculator"
+   "gst-vat-calculator"
   ]
  },
  {
@@ -5244,11 +5244,11 @@
   ],
   "related": [
    "freelance-tax-calculator",
+   "resume-maker",
    "hourly-to-salary-calculator",
    "invoice-generator",
    "paypal-fee-calculator",
-   "stripe-fee-calculator",
-   "percentage-calculator"
+   "stripe-fee-calculator"
   ]
  },
  {
@@ -5660,11 +5660,11 @@
   ],
   "related": [
    "freelance-tax-calculator",
+   "resume-maker",
    "freelance-fee-calculator",
    "percentage-calculator",
    "compound-interest-calculator",
-   "loan-emi-calculator",
-   "date-difference-calculator"
+   "loan-emi-calculator"
   ],
   "variantLabel": "Pay at",
   "chip": "Any wage"
