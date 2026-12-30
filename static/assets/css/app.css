@@ -276,6 +276,11 @@ input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:18px;heig
 .obj.act .h{display:block}.obj .x{position:absolute;right:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--err);color:#fff;border:2px solid #fff;font-size:13px;line-height:16px;display:none;padding:0;text-align:center}
 .obj.act .x{display:block}.obj [contenteditable]{outline:none;min-width:20px;white-space:pre;cursor:text}
 .obj img{width:100%;height:100%;display:block;pointer-events:none}
+.tline{display:none;position:absolute;padding:0;margin:0;border:0;border-radius:3px;background:transparent;transform-origin:0 0;cursor:text}
+.edtext .tline{display:block}.edtext .tline:hover,.edtext .tline:focus-visible{background:rgba(124,58,237,.14);outline:1.5px solid var(--brand)}.edtext .tline.on{outline:2px solid var(--brand);outline-offset:2px}
+@media (hover:none){.edtext .tline{outline:1px dotted rgba(124,58,237,.45)}}
+.tedit{position:absolute;z-index:6;line-height:1.4;scroll-margin:80px 0 170px;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:left}
+.tedit .inp{width:100%;font-size:16px}.tedit .row{margin-top:8px;gap:6px;flex-wrap:wrap}.tedit select.inp{width:auto;flex:1;min-width:140px;font-size:14px}.tedit .note{margin:8px 0 0}.tedit .note:empty{display:none}
 .selbox{position:absolute;border:2px solid var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent);box-shadow:0 0 0 9999px rgba(0,0,0,.35)}
 .selbox .h{position:absolute;width:16px;height:16px;background:#fff;border:2px solid var(--brand);border-radius:4px}
 .toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;position:sticky;top:calc(var(--hh) + 6px);z-index:6}

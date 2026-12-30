@@ -1631,34 +1631,46 @@
   "icon": "pen-line",
   "kind": "file",
   "script": "pdf-edit",
+  "scripts": [
+   "pdf-text",
+   "pdf-edit"
+  ],
   "appCat": "BusinessApplication",
-  "title": "Edit PDF Online Free – Add Text, Images, Shapes & Drawings",
-  "meta": "Free online PDF editor: add text, images, rectangles, highlights, white-out and freehand drawings to any page. No signup.",
-  "lead": "Free online PDF editor: add text, images, rectangles, highlights, white-out and freehand drawings to any page. No signup.",
+  "title": "Edit PDF Online Free – Change Text, Add Images & Notes",
+  "meta": "Edit text in a PDF for free: tap a line and retype it. Also add text, images, highlights, white-out and drawings. No signup, no upload.",
+  "lead": "Tap any line of text in your PDF and retype it. You can also add new text, images, boxes, highlights, white-out and drawings. Free, with no signup.",
   "desc": "Free online PDF editor",
-  "k": "annotate write add text pdf editor modify",
-  "about": "<p>Click on any page to add text, images, shapes, highlights, white-out boxes or freehand drawings. Move and resize everything, then save a new PDF.</p>",
+  "k": "annotate write add text pdf editor modify change existing text edit text in pdf",
+  "about": "<p>Change text that is already in a PDF: tap a line, type the new words and see the page update as you type. The PDF’s own font, size and colour are kept wherever possible. You can also add text, images, boxes, highlights, white-out and freehand drawings, then save a new PDF.</p>",
   "steps": [
-   "Click “Select files” or drag & drop your PDF files into the box (or paste with Ctrl+V).",
-   "Adjust the options if needed — the defaults work great for most files.",
-   "Click “Edit PDF” and download your result instantly."
+   "Click “Select files” or drag your PDF into the box.",
+   "Tap a line of text and type the new wording, or pick Add text, Image, Highlight or another tool.",
+   "Click “Save PDF” and download the edited file."
   ],
   "faqs": [
    {
     "q": "Can I change text that is already in the PDF?",
-    "a": "Not directly. Cover the old text with White-out, then add new text on top. You can also add images, boxes, highlights and freehand drawings."
+    "a": "Yes, if the PDF contains real text. Choose Edit text, tap a line and retype it. The old words are taken out of the page and the new ones are written in their place. Each line is edited on its own, so text does not flow on to the next line."
    },
    {
-    "q": "Is White-out safe for hiding private information?",
-    "a": "No. It only covers the content, and the text underneath can still be copied. Use Redact PDF, which removes the hidden content for good."
+    "q": "Why can’t I tap the text in my PDF?",
+    "a": "The page is probably a scan, which is a picture of text. Use OCR PDF to read the words, or cover them with White-out and add new text on top."
    },
    {
-    "q": "Can I add text in Hindi, Arabic or other scripts?",
-    "a": "Yes. Text the standard PDF font cannot show is placed as an image, so it looks right but cannot be selected in the finished PDF."
+    "q": "Will the new text use the same font?",
+    "a": "Usually. Many PDFs only include the letters they needed, so if you type a letter that is missing, that word is written in a similar standard font. The tool tells you when this happens."
+   },
+   {
+    "q": "Can I type in Hindi or other scripts?",
+    "a": "Yes. Hindi and other words the font cannot write are placed as a sharp picture, so they look right but cannot be selected in the finished PDF. Existing Arabic, Hebrew and Urdu lines cannot be changed in place yet."
+   },
+   {
+    "q": "Is this safe for hiding private information?",
+    "a": "Use Redact PDF for that. White-out only covers the content, and a PDF can hold copies of text outside the page, for example in bookmarks or notes. Redact PDF turns the pages you mark into pictures without the hidden parts."
    },
    {
     "q": "Does editing make the PDF blurry?",
-    "a": "No. The original pages are kept as they are and your text, images and shapes are added on top, so the rest of the document keeps its quality."
+    "a": "No. The pages are not turned into images, so everything you did not change keeps its quality."
    }
   ],
   "related": [

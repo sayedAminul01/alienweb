@@ -39,22 +39,22 @@
 
   // =========================================================== visual editor (edit / sign / redact)
   const EDIT_TOOLS = {
-    'edit-pdf': ['select', 'text', 'image', 'rect', 'highlight', 'whiteout', 'draw'],
+    'edit-pdf': ['edit', 'text', 'image', 'rect', 'highlight', 'whiteout', 'draw', 'select'],
     'sign-pdf': ['select', 'sig', 'text', 'date'],
     'redact-pdf': ['select', 'redact'],
   };
-  const TOOL_META = { select: ['mouse-pointer-click', 'Select'], text: ['type', 'Text'], image: ['image', 'Image'], rect: ['square', 'Box'], highlight: ['highlighter', 'Highlight'],
+  const TOOL_META = { edit: ['pen-line', 'Edit text'], select: ['mouse-pointer-click', 'Select'], text: ['type', 'Text'], image: ['image', 'Image'], rect: ['square', 'Box'], highlight: ['highlighter', 'Highlight'],
     whiteout: ['eraser', 'White-out'], draw: ['pencil', 'Draw'], sig: ['signature', 'Signature'], date: ['calendar', 'Date'], redact: ['eye-off', 'Redact area'] };
   for (const slug of Object.keys(EDIT_TOOLS)) AT.tool(slug, root => AT.singleFile(root, { accept: PDF, label: 'a PDF file', onFile: (f, area) => editor(area, slug, f) }));
 
   async function editor(area, slug, file) {
     const bytes = await bytesOf(file); const js = await AT.openPdf(bytes); const n = js.numPages;
-    const objs = []; let tool = slug === 'redact-pdf' ? 'redact' : slug === 'sign-pdf' ? 'sig' : 'text'; let active = null;
+    const objs = []; let tool = slug === 'redact-pdf' ? 'redact' : slug === 'sign-pdf' ? 'sig' : 'edit'; let active = null;
     const st = { color: slug === 'redact-pdf' ? '#000000' : '#1d4ed8', size: 14, stroke: 3 };
     if (slug === 'sign-pdf') st.color = '#0b1f66';
     const tb = h('div', { class: 'toolbar', role: 'toolbar' });
-    const btns = {};
-    for (const t of EDIT_TOOLS[slug]) { btns[t] = h('button', { class: 'btn', type: 'button', html: ic(TOOL_META[t][0]) + `<span class="hide-m"> ${TOOL_META[t][1]}</span>`, title: TOOL_META[t][1], 'aria-label': TOOL_META[t][1], onclick: () => setTool(t) }); tb.append(btns[t]); }
+    const btns = {}, label = t => t === 'text' && slug === 'edit-pdf' ? 'Add text' : TOOL_META[t][1];
+    for (const t of EDIT_TOOLS[slug]) { btns[t] = h('button', { class: 'btn', type: 'button', html: ic(TOOL_META[t][0]) + `<span${t === 'edit' ? '' : ' class="hide-m"'}> ${label(t)}</span>`, title: label(t), 'aria-label': label(t), onclick: () => setTool(t) }); tb.append(btns[t]); }
     const colorIn = h('input', { type: 'color', class: 'inp', value: st.color, title: 'Color', 'aria-label': 'Color', oninput: () => { st.color = colorIn.value; if (active) { active.color = st.color; paintObj(active); } } });
     const sizeIn = h('select', { class: 'inp', title: 'Font size', 'aria-label': 'Font size', onchange: () => { st.size = +sizeIn.value; if (active && active.type === 'text') { active.size = st.size; paintObj(active); } } }, ...[8, 10, 12, 14, 16, 18, 24, 32, 48, 64].map(s => h('option', { value: s, selected: s === 14 }, s + ' pt')));
     if (slug !== 'redact-pdf') tb.append(colorIn, sizeIn);
@@ -86,9 +86,10 @@
       p.wrap._p = p; pages.push(p); stage.append(p.wrap); io.observe(p.wrap);
       bindPage(p);
     }
+    const texts = slug === 'edit-pdf' ? textEditor() : null;
     const fit = () => { const W = Math.min(stage.clientWidth - 24, 920); for (const p of pages) { p.dw = W; p.dh = W * p.h / p.w; p.wrap.style.width = W + 'px'; p.wrap.style.height = p.dh + 'px'; p.cv.style.width = W + 'px'; p.cv.style.height = p.dh + 'px'; } objs.forEach(paintObj); };
     fit(); addEventListener('resize', AT.debounce(fit, 200));
-    function renderPg(p) { chain = chain.then(async () => { await AT.renderPage(js, p.i + 1, { width: Math.min(2, devicePixelRatio || 1) * p.dw, canvas: p.cv }); p.cv.style.width = p.dw + 'px'; p.cv.style.height = p.dh + 'px'; }).catch(e => console.warn(e)); }
+    function renderPg(p) { chain = chain.then(async () => { await AT.renderPage(p.js || js, p.js ? 1 : p.i + 1, { width: Math.min(2, devicePixelRatio || 1) * p.dw, canvas: p.cv }); p.cv.style.width = p.dw + 'px'; p.cv.style.height = p.dh + 'px'; if (texts) await texts.page(p); }).catch(e => console.warn(e)); return chain; }
     if (tool === 'sig' && !sigData) tool = 'select';
     setTool(tool);
 
@@ -97,9 +98,10 @@
       if (t === 'sig' && !sigData) { AT.toast('Create your signature first ✍️'); extra.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       if (t === 'date') { const p = visiblePage(); addObj({ type: 'text', page: p.i, x: 0.6, y: 0.85, text: new Date().toLocaleDateString(), size: st.size, color: st.color }); setTool('select'); return; }
       tool = t; Object.entries(btns).forEach(([k, b]) => b.classList.toggle('on', k === t));
-      info.innerHTML = ic('info') + ' ' + ({ select: 'Drag items to move them; drag the round handle to resize.', text: 'Click anywhere on a page to add text, then type.', rect: 'Drag on the page to draw a box.', highlight: 'Drag over text to highlight it.', whiteout: 'Drag over content to cover it with white.', draw: 'Draw freehand with your mouse or finger.', sig: 'Click on a page where your signature should go.', redact: 'Drag over anything you want to permanently remove. Redacted pages are flattened.' }[t] || '');
-      stage.style.cursor = t === 'select' ? 'default' : 'crosshair';
-      pages.forEach(p => { p.ov.style.touchAction = t === 'select' ? 'auto' : 'none'; });
+      stage.classList.toggle('edtext', t === 'edit'); if (texts && t !== 'edit') texts.close();
+      info.innerHTML = ic('info') + ' ' + ({ edit: 'Tap a line of text to change it. For new text on an empty spot, choose Add text.', select: 'Drag items to move them; drag the round handle to resize.', text: 'Click anywhere on a page to add text, then type.', rect: 'Drag on the page to draw a box.', highlight: 'Drag over text to highlight it.', whiteout: 'Drag over content to cover it with white.', draw: 'Draw freehand with your mouse or finger.', sig: 'Click on a page where your signature should go.', redact: 'Drag over anything you want to permanently remove. Redacted pages are flattened.' }[t] || '');
+      stage.style.cursor = t === 'select' || t === 'edit' ? 'default' : 'crosshair';
+      pages.forEach(p => { p.ov.style.touchAction = t === 'select' || t === 'edit' ? 'auto' : 'none'; });
     }
     imgIn.addEventListener('change', async () => {
       const f = imgIn.files[0]; imgIn.value = ''; if (!f) return;
@@ -113,6 +115,7 @@
       p.ov.addEventListener('pointerdown', e => {
         if (e.target !== p.ov) return;
         select(null);
+        if (tool === 'edit') { texts.miss(p); return; }
         if (tool === 'select') return;
         const r = p.ov.getBoundingClientRect(); const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
         if (tool === 'text') { const o = addObj({ type: 'text', page: p.i, x: fx, y: fy - 0.01, text: '', size: st.size, color: st.color }); setTimeout(() => { const ed = $('[contenteditable]', o.el); ed.focus(); }, 0); e.preventDefault(); return; }
@@ -177,6 +180,84 @@
         o.el.addEventListener('pointermove', mv); o.el.addEventListener('pointerup', up);
       });
       o.el.addEventListener('keydown', e => { if ((e.key === 'Delete' || e.key === 'Backspace') && !e.target.closest('[contenteditable]')) { e.preventDefault(); remove(o); } });
+    }
+
+    // ---------------------------------------------------------------- change text that is already in the PDF (engine: pdf-text.js)
+    function textEditor() {
+      const T = AT.pdfText, S = pages.map(() => ({ edits: new Map() })); let src = null, box = null, seq = 0, told = false;
+      const whole = () => src || (src = AT.pdfLib(bytes).catch(e => { src = null; throw e; }));
+      const single = async i => S[i].one || (S[i].one = await (async () => { const d = await AT.newPdf(), [pg] = await d.copyPages(await whole(), [i]); d.addPage(pg); return d.save({ useObjectStreams: false }); })());
+      const why = { scan: ['This page is a scan (a picture), so its text cannot be changed.', '/tools/ocr-pdf', 'Make it editable with OCR PDF'], none: ['No text was found on this page. It is probably a scan or a picture.', '/tools/ocr-pdf', 'Read the text with OCR PDF'], odd: ['The text on this page is stored in an unusual way and cannot be changed directly. Use White-out, then Add text.'] };
+      const list = i => [...S[i].edits.values()];
+
+      async function read(p) {
+        const s = S[p.i]; if (s.lines) return;
+        const jp = await js.getPage(p.i + 1), one = await PDFLibLoad(await single(p.i)); s.list = await T.shows(jp);
+        const r = T.analyze(one.getPage(0), s.list); T.learn(r.ops); s.lines = r.lines; s.status = r.status; s.vp = jp.getViewport({ scale: 1 });
+        for (const l of r.lines) {
+          const o = l.o, pt = (a, b) => s.vp.convertToViewportPoint(a * o.u[0] - o.base * o.u[1] + b * o.up[0], a * o.u[1] + o.base * o.u[0] + b * o.up[1]);
+          const [x, y] = pt(l.i0, o.em * 0.95), [x2, y2] = pt(l.i1, o.em * 0.95), [x3, y3] = pt(l.i0, -o.em * 0.28);
+          l.box = { x, y, w: Math.hypot(x2 - x, y2 - y), h: Math.hypot(x3 - x, y3 - y), ang: Math.atan2(y2 - y, x2 - x) * 180 / Math.PI };
+          l.el = h('button', { type: 'button', class: 'tline', 'aria-label': 'Edit: ' + l.text.trim(), onclick: () => open(p, l) });
+          Object.assign(l.el.style, { left: x / s.vp.width * 100 + '%', top: y / s.vp.height * 100 + '%', width: l.box.w / s.vp.width * 100 + '%', height: l.box.h / s.vp.height * 100 + '%', transform: Math.abs(l.box.ang) > 0.05 ? `rotate(${l.box.ang}deg)` : '' });
+          p.ov.prepend(l.el);
+        }
+        if (p.i === 0 && s.status !== 'ok' && !told) { told = true; miss(p); }
+      }
+      const PDFLibLoad = b => PDFLib.PDFDocument.load(b, { updateMetadata: false });
+      function miss(p) {
+        const w = why[S[p.i].status]; if (!w) { close(); return; }
+        info.replaceChildren(h('span', { html: ic('info') + ' ' + w[0] + ' ' }), w[1] ? h('a', { href: w[1] }, w[2]) : '');
+      }
+      /** Colour of the letters in a line, read from the page picture (for words that have to be drawn). */
+      function ink(p, l) {
+        try {
+          const c = p.cv, k = c.width / S[p.i].vp.width, b = l.box, r = b.ang * Math.PI / 180, x = c.getContext('2d'), t = AT.canvas(Math.max(1, Math.round(b.w * k)), Math.max(1, Math.round(b.h * k))), y = t.getContext('2d'); void x;
+          y.rotate(-r); y.translate(-b.x * k, -b.y * k); y.drawImage(c, 0, 0);
+          const d = y.getImageData(0, 0, t.width, t.height).data, n = new Map(); for (let i = 0; i < d.length; i += 4) { const q = (d[i] >> 4) << 8 | (d[i + 1] >> 4) << 4 | d[i + 2] >> 4; n.set(q, (n.get(q) || 0) + 1); }
+          const bg = [...n].sort((a, z) => z[1] - a[1])[0][0], B = [(bg >> 8) * 17, (bg >> 4 & 15) * 17, (bg & 15) * 17]; let best = -1, o = [0, 0, 0];
+          for (let i = 0; i < d.length; i += 4) { const v = Math.abs(d[i] - B[0]) + Math.abs(d[i + 1] - B[1]) + Math.abs(d[i + 2] - B[2]); if (v > best) { best = v; o = [d[i], d[i + 1], d[i + 2]]; } }
+          return '#' + o.map(v => (v + 256).toString(16).slice(1)).join('');
+        } catch { return '#000000'; }
+      }
+      async function preview(p) {
+        const s = S[p.i]; let r = null;
+        if (s.edits.size) { const d = await PDFLibLoad(await single(p.i)); r = await T.apply(d, d.getPage(0), s.list, list(p.i)); const b = await d.save({ useObjectStreams: false }), old = p.js; p.js = await AT.openPdf(b); if (old) old.destroy(); }
+        else if (p.js) { p.js.destroy(); p.js = null; }
+        await renderPg(p); return r;
+      }
+      function close() { if (box) { box.el.remove(); box.l.el.classList.remove('on'); box.p.wrap.style.zIndex = ''; box = null; } }
+      function open(p, l) {
+        close(); const s = S[p.i], was = s.edits.get(l.id);
+        if (l.rtl) return AT.toast('Arabic, Hebrew and Urdu lines cannot be changed in place yet. Use White-out, then Add text.', 'err');
+        if (l.garbled) return AT.toast('This PDF does not say which letters this line contains, so it cannot be changed. Use White-out, then Add text.', 'err');
+        const color = was ? was.color : ink(p, l), inp = h('input', { class: 'inp', type: 'text', value: was ? was.text : l.text, 'aria-label': 'Text of this line', spellcheck: 'false', autocomplete: 'off', style: { fontFamily: T.cssFamily(l.o.font) } });
+        const note = h('p', { class: 'note', 'aria-live': 'polite' }), al = h('select', { class: 'inp', 'aria-label': 'Which side stays in place', title: 'Which side stays in place' }, ...[['left', 'Keep left side'], ['center', 'Keep centred'], ['right', 'Keep right side']].map(([v, t]) => h('option', { value: v, selected: v === ((was && was.align) || l.align) }, t)));
+        const run = async () => {
+          const me = ++seq; if (inp.value === l.text) s.edits.delete(l.id); else s.edits.set(l.id, { id: l.id, text: inp.value, align: al.value, color });
+          try {
+            const r = ((await preview(p)) || {})[l.id]; if (me !== seq) return;
+            note.textContent = !r ? '' : r.wide ? 'This line is now too long for the page. Shorten it.' : r.image ? 'Words in this script are placed as a sharp picture: they look right, but cannot be selected.' : r.similar ? 'This PDF’s font does not include every letter you typed, so a similar font is used for those words.' : '';
+          } catch (e) { s.edits.delete(l.id); note.textContent = e instanceof AT.UserError ? e.message : 'This change could not be applied.'; console.warn(e); }
+        };
+        let last = Promise.resolve(); const queue = () => (last = last.then(run)), live = AT.debounce(queue, 250);
+        const done = () => { queue(); close(); }, undo = () => { inp.value = l.text; al.value = l.align; queue(); inp.focus(); }, cancel = () => { inp.value = was ? was.text : l.text; al.value = (was && was.align) || l.align; done(); };
+        const el = h('div', { class: 'tedit', role: 'dialog', 'aria-label': 'Edit text' }, inp, h('div', { class: 'row' }, h('button', { class: 'btn btn-p btn-s', type: 'button', html: ic('check') + ' Done', onclick: done }), h('button', { class: 'btn btn-s', type: 'button', onclick: undo }, 'Original'), h('button', { class: 'btn btn-s btn-d', type: 'button', html: ic('trash-2'), title: 'Delete this line', 'aria-label': 'Delete this line', onclick: () => { inp.value = ''; done(); } }), al), note);
+        inp.addEventListener('input', live); al.addEventListener('change', queue);
+        el.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && e.target === inp) { e.preventDefault(); done(); } else if (e.key === 'Escape') cancel(); });
+        el.addEventListener('pointerdown', e => e.stopPropagation());
+        l.el.classList.add('on'); p.ov.append(el); box = { el, l, p }; p.wrap.style.zIndex = 1;
+        const b = l.el.getBoundingClientRect(), o = p.ov.getBoundingClientRect(), w = Math.min(o.width, 480); el.style.width = w + 'px'; el.style.left = Math.max(0, Math.min(o.width - w, b.left - o.left)) + 'px'; el.style.top = b.bottom - o.top + 6 + 'px';
+        inp.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' });
+      }
+      return {
+        page: p => read(p).catch(e => { console.warn(e); S[p.i].lines = []; S[p.i].status = 'odd'; }), close, miss,
+        async save(doc, prog) {
+          close(); const L = doc.getPages(), todo = S.map((s, i) => i).filter(i => S[i].edits.size); if (!todo.length) return;
+          for (const [k, i] of todo.entries()) { prog.set(k / todo.length, `Changing text on page ${i + 1}…`); await AT.tick(); await T.apply(doc, L[i], S[i].list, list(i)); }
+          T.sweep(doc);
+        },
+      };
     }
 
     function sigPanel() {
@@ -260,6 +341,7 @@
           }
           try { const info = doc.getInfoDict(); for (const k of info.keys()) info.delete(k); doc.catalog.delete(PDFLib.PDFName.of('Metadata')); } catch { /* */ }
         } else {
+          if (texts) await texts.save(doc, prog);
           for (const [k, o] of objs.entries()) {
             prog.set(k / Math.max(1, objs.length), 'Writing changes…');
             const page = pagesL[o.page], g = geo(page), dx = o.x * g.DW, dy = o.y * g.DH, dw = (o.w || 0) * g.DW, dh = (o.h || 0) * g.DH;
