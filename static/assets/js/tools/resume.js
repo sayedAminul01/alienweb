@@ -196,7 +196,7 @@
 
     // ---- declaration, date, place and signature: always kept together
     if (st.sign.on) {
-      const d = clean(st.sign.decl), dl = d ? wrap(d, R - L) : [], date = niceDate(st.sign.date), place = clean(st.sign.place);
+      const d = clean(st.sign.decl), dl = d ? wrap(d, R - L) : [], date = st.sign.dateMode === 'blank' ? '' : niceDate(st.sign.date), place = clean(st.sign.place);
       need((d ? 26 + dl.length * 14.5 : 0) + 92);
       if (d) { title('Declaration', 0); para(d); }
       y += 14;
@@ -259,9 +259,9 @@
   // ================================================================ TOOL
   function maker(root, type) {
     const T = TYPES[type], KEY = 'bio-' + type, now = new Date(), today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    const fresh = () => ({ heading: T.heading, style: T.style, color: T.color, head: {}, photo: null, sections: T.sections().map(s => ({ ...s, on: true })), sign: { on: T.sign, decl: T.decl, date: today, auto: true, place: '', img: null } });
+    const fresh = () => ({ heading: T.heading, style: T.style, color: T.color, head: {}, photo: null, sections: T.sections().map(s => ({ ...s, on: true })), sign: { on: T.sign, decl: T.decl, date: today, dateMode: 'today', place: '', img: null } });
     let st = AT.store.get(KEY, null); if (!st || !Array.isArray(st.sections) || !st.sign || !st.head) st = fresh();
-    if (st.sign.auto) st.sign.date = today;
+    if (!['custom', 'blank'].includes(st.sign.dateMode)) { st.sign.dateMode = 'today'; st.sign.date = today; }
     const pics = { raw: null, photo: null, sign: null };
     const blank = () => !Object.values(st.head).some(clean) && !st.photo && !st.sign.img && !st.sections.some(s => typeof s.v === 'string' ? clean(s.v) : s.v.some(r => (s.kind === 'kv' ? [r[1]] : r).some(clean)));
     const sampleState = () => {
@@ -346,11 +346,15 @@
       pad.addEventListener('pointerdown', e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); pen = drawn = true; x.beginPath(); x.moveTo(...pos(e)); });
       pad.addEventListener('pointermove', e => { if (pen) { x.lineTo(...pos(e)); x.stroke(); } }); for (const ev of ['pointerup', 'pointercancel']) pad.addEventListener(ev, () => { pen = false; });
       const padBox = h('div', { hidden: true }, pad, h('div', { class: 'row' }, btn('Use this signature', 'check', () => drawn ? setSign(inkOnly(pad)) : AT.toast('Draw your signature first', 'err'), 'btn btn-s btn-p'), btn('Clear', 'eraser', () => { x.clearRect(0, 0, 900, 300); drawn = false; })));
-      const dateF = field('Date', st.sign.date, v => { st.sign.date = v; st.sign.auto = false; }, { type: 'date' });
+      // Today's date follows the calendar on every visit; a custom date stays as chosen; blank leaves a line to fill in by hand.
+      const dateF = AT.fields([
+        { n: 'dateMode', t: 'seg', l: 'Date', v: st.sign.dateMode, w: 1, o: [['today', 'Today’s date'], ['custom', 'Custom date'], ['blank', 'Leave blank']] },
+        { n: 'date', t: 'date', l: 'Choose the date', v: st.sign.date, w: 1, show: o => o.dateMode === 'custom' },
+      ], o => { st.sign.dateMode = o.dateMode; st.sign.date = o.dateMode === 'today' ? today : o.date; change(); });
       const inner = h('div', { hidden: !st.sign.on },
         h('div', { class: 'row', style: { margin: '10px 0' } }, filePick(st.sign.img ? 'Change signature' : 'Upload signature', 'upload', 'image/*,.heic,.heif', async f => setSign(inkOnly(await AT.loadImage(f), true))), btn('Draw signature', 'pen-line', () => { padBox.hidden = !padBox.hidden; }), st.sign.img ? btn('Remove', 'trash-2', () => { st.sign.img = null; pics.sign = null; drawSign(); change(); }) : null),
         padBox, st.sign.img ? h('div', { class: 'bio-sig' }, h('img', { src: st.sign.img, alt: 'Your signature' })) : h('p', { class: 'note' }, 'A photo of your signature on white paper works; the paper is removed. With no signature, a line is left so you can sign the printed page by hand.'),
-        h('div', { class: 'opts' }, dateF, field('Place', st.sign.place, v => { st.sign.place = v; }, { ph: 'Patna' }), field('Declaration (leave empty to skip it)', st.sign.decl, v => { st.sign.decl = v; }, { area: 2, w: 1 })));
+        dateF.el, h('div', { class: 'opts' }, field('Place', st.sign.place, v => { st.sign.place = v; }, { ph: 'Patna', w: 1 }), field('Declaration (leave empty to skip it)', st.sign.decl, v => { st.sign.decl = v; }, { area: 2, w: 1 })));
       signBox.replaceChildren(h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: st.sign.on, onchange: e => { st.sign.on = e.target.checked; inner.hidden = !st.sign.on; change(); } }), 'Add signature, date and place at the end'), inner);
     };
 
