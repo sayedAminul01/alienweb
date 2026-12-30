@@ -81,7 +81,7 @@
     ]
    }
   ],
-  "title": "PDF Tools – Free Online PDF Tools",
+  "title": "Free Online PDF Tools – Merge, Compress, Convert & Edit",
   "meta": "Merge, split, compress, convert, edit, sign and secure PDF files right in your browser — free, unlimited and private.",
   "name": "PDF Tools",
   "lead": "Merge, split, compress, convert, edit, sign and secure PDF files right in your browser — free, unlimited and private.",
@@ -96,6 +96,50 @@
    "jpg-to-pdf",
    "pdf-to-jpg",
    "edit-pdf"
+  ],
+  "guideTitle": "Which PDF tool do you need?",
+  "guideName": "PDF tools",
+  "guide": [
+   [
+    "Several files into one:",
+    "merge-pdf",
+    "Drag the files into the order you want first."
+   ],
+   [
+    "An upload form has a size limit:",
+    "compress-pdf-to-kb",
+    "Type the limit and the result is that size or smaller."
+   ],
+   [
+    "The file is just too heavy to email:",
+    "compress-pdf",
+    "The recommended setting shrinks only the pictures, so text stays sharp."
+   ],
+   [
+    "You need to change the wording:",
+    "pdf-to-word",
+    "It gives you an editable .docx file."
+   ],
+   [
+    "The PDF is a scan and you cannot select text:",
+    "ocr-pdf",
+    "Do this before converting a scan to Word or Excel."
+   ],
+   [
+    "Private details must go before sharing:",
+    "redact-pdf",
+    "The hidden content is removed, not only covered by a black box."
+   ]
+  ],
+  "faqs": [
+   {
+    "q": "What is the difference between compressing and flattening a PDF?",
+    "a": "Compressing makes the file smaller. Flattening locks filled-in form values into the page so they look the same everywhere and cannot be edited. A flattened file is not always smaller."
+   },
+   {
+    "q": "Why is there no text when I convert a scanned PDF?",
+    "a": "A scan is a picture of a page, so there are no letters to copy. Run OCR PDF first to add a text layer, then convert the result."
+   }
   ]
  },
  {
@@ -154,7 +198,7 @@
     ]
    }
   ],
-  "title": "Image Tools – Free Online Image Tools",
+  "title": "Free Online Image Tools – Compress, Resize & Convert",
   "meta": "Compress, resize, crop, convert and edit photos, plus QR codes, barcodes and image-to-text OCR. Batch-ready and private.",
   "name": "Image Tools",
   "lead": "Compress, resize, crop, convert and edit photos, plus QR codes, barcodes and image-to-text OCR. Batch-ready and private.",
@@ -169,6 +213,50 @@
    "heic-to-jpg",
    "image-to-text",
    "qr-code-generator"
+  ],
+  "guideTitle": "Which image tool do you need?",
+  "guideName": "image tools",
+  "guide": [
+   [
+    "A form asks for a photo under a set size:",
+    "compress-image-to-kb",
+    "Type the size in KB and the photo is made to fit."
+   ],
+   [
+    "The form asks for pixels instead:",
+    "resize-image",
+    "Set the exact width and height, or pick a preset."
+   ],
+   [
+    "An iPhone photo will not open:",
+    "heic-to-jpg",
+    "JPG opens on practically every device."
+   ],
+   [
+    "You want smaller pictures for a website:",
+    "image-compressor",
+    "Set the quality and see how much each image saved."
+   ],
+   [
+    "You need the words from a photo or screenshot:",
+    "image-to-text",
+    "OCR turns the picture into text you can copy."
+   ],
+   [
+    "You are sharing a photo publicly:",
+    "exif-remover",
+    "Photos can carry the place and time they were taken."
+   ]
+  ],
+  "faqs": [
+   {
+    "q": "Should I use JPG, PNG or WebP?",
+    "a": "Use JPG for photos, PNG for logos, screenshots and anything with a transparent background, and WebP for websites, where it is usually smaller than both."
+   },
+   {
+    "q": "Is resizing the same as compressing?",
+    "a": "No. Resizing changes the width and height in pixels. Compressing keeps the dimensions and lowers the file size in KB. If a form sets both limits, resize first and then compress."
+   }
   ]
  },
  {
@@ -208,7 +296,7 @@
     ]
    }
   ],
-  "title": "Text Tools – Free Online Text Tools",
+  "title": "Free Online Text Tools – Word Counter, Case Converter & More",
   "meta": "Count words, change case, compare text, remove duplicates, summarize, speak and transcribe — instant text utilities.",
   "name": "Text Tools",
   "lead": "Count words, change case, compare text, remove duplicates, summarize, speak and transcribe — instant text utilities.",
@@ -223,6 +311,50 @@
    "text-to-speech",
    "speech-to-text",
    "text-summarizer"
+  ],
+  "guideTitle": "Which text tool do you need?",
+  "guideName": "text tools",
+  "guide": [
+   [
+    "An essay or post has a length limit:",
+    "word-counter",
+    "It counts words, characters, sentences and reading time."
+   ],
+   [
+    "Text pasted from a PDF has broken lines:",
+    "text-cleaner",
+    "It removes line breaks, extra spaces and empty lines."
+   ],
+   [
+    "You have two versions of a document:",
+    "text-diff-checker",
+    "Every changed word, line or character is highlighted."
+   ],
+   [
+    "A list has repeated entries:",
+    "remove-duplicate-lines",
+    "You choose whether capital letters matter."
+   ],
+   [
+    "Text was typed in the wrong case:",
+    "case-converter",
+    "It covers sentence case, title case and the styles used in code."
+   ],
+   [
+    "A long article needs a short version:",
+    "text-summarizer",
+    "It picks out the key sentences."
+   ]
+  ],
+  "faqs": [
+   {
+    "q": "Do characters with and without spaces matter?",
+    "a": "Yes, when there is a limit. Most online forms and social networks count spaces as characters, while some assignments do not. Check which one your limit uses."
+   },
+   {
+    "q": "In what order should I clean up a messy list?",
+    "a": "Clean the text first, remove the duplicates next and sort last. Stray spaces can make two identical lines look different, so duplicates may be missed if you skip the cleaning."
+   }
   ]
  },
  {
@@ -261,7 +393,7 @@
     ]
    }
   ],
-  "title": "Developer Tools – Free Online Developer Tools",
+  "title": "Free Online Developer Tools – JSON, Base64, Regex & JWT",
   "meta": "Format JSON, encode Base64 and URLs, generate hashes, UUIDs and passwords, decode JWTs and test regex.",
   "name": "Developer Tools",
   "lead": "Format JSON, encode Base64 and URLs, generate hashes, UUIDs and passwords, decode JWTs and test regex.",
@@ -276,6 +408,50 @@
    "hash-generator",
    "uuid-generator",
    "jwt-decoder"
+  ],
+  "guideTitle": "Which developer tool do you need?",
+  "guideName": "developer tools",
+  "guide": [
+   [
+    "An API response is one unreadable line:",
+    "json-formatter",
+    "It also shows the line number of a syntax error."
+   ],
+   [
+    "A login token is being rejected:",
+    "jwt-decoder",
+    "See the claims and whether the token has expired."
+   ],
+   [
+    "A pattern does not match what you expect:",
+    "regex-tester",
+    "Matches and capture groups are highlighted as you type."
+   ],
+   [
+    "You want to verify a download:",
+    "hash-generator",
+    "Compare the file’s SHA-256 with the one the publisher lists."
+   ],
+   [
+    "A scheduled job runs at the wrong time:",
+    "cron-expression-generator",
+    "It explains the schedule and lists the next runs."
+   ],
+   [
+    "A spreadsheet has to become JSON:",
+    "csv-to-json-converter",
+    "It works in both directions."
+   ]
+  ],
+  "faqs": [
+   {
+    "q": "Is Base64 a form of encryption?",
+    "a": "No. Base64 only rewrites data in plain characters so it can travel through text-based systems. Anyone can decode it, so never use it to protect a password or key."
+   },
+   {
+    "q": "Does decoding a JWT prove that it is genuine?",
+    "a": "No. Anyone can read or write a token’s contents. Only checking the signature with the right key shows that it was issued by the expected server and not changed."
+   }
   ]
  },
  {
@@ -315,7 +491,7 @@
     ]
    }
   ],
-  "title": "Calculators – Free Online Calculators",
+  "title": "Free Online Calculators – Loan, Tax, Salary, BMI & Age",
   "meta": "Free finance, tax, health and everyday calculators: mortgage, EMI, auto loan, compound interest, 1099 tax, salary, BMI, age and more.",
   "name": "Calculators",
   "lead": "Free finance, tax, health and everyday calculators: mortgage, EMI, auto loan, compound interest, 1099 tax, salary, BMI, age and more.",
@@ -330,6 +506,50 @@
    "compound-interest-calculator",
    "gst-vat-calculator",
    "age-calculator"
+  ],
+  "guideTitle": "Which calculator do you need?",
+  "guideName": "these calculators",
+  "guide": [
+   [
+    "You are buying a home:",
+    "mortgage-calculator",
+    "Estimate the monthly payment before you talk to a lender."
+   ],
+   [
+    "You are comparing personal or other loans:",
+    "loan-emi-calculator",
+    "See the monthly instalment and the total interest."
+   ],
+   [
+    "You have a job offer paid by the hour:",
+    "hourly-to-salary-calculator",
+    "Turn the hourly rate into yearly pay."
+   ],
+   [
+    "You are paid on a 1099:",
+    "freelance-tax-calculator",
+    "Estimate how much to set aside for US tax."
+   ],
+   [
+    "You are saving every month:",
+    "compound-interest-calculator",
+    "See how the balance grows over time."
+   ],
+   [
+    "You need to add or remove GST or VAT:",
+    "gst-vat-calculator",
+    "It works from the price before or after tax."
+   ]
+  ],
+  "faqs": [
+   {
+    "q": "Can I rely on the tax and loan results?",
+    "a": "Treat them as estimates for planning. Lenders add their own fees and rounding, and tax depends on your full situation, so confirm the final figure with the lender or a tax professional."
+   },
+   {
+    "q": "Why does a longer loan cost more when the payment is lower?",
+    "a": "Interest is charged for every month you still owe money. Spreading the loan over more months lowers each payment but adds more months of interest, so the total goes up."
+   }
   ]
  },
  {
@@ -364,7 +584,7 @@
     ]
    }
   ],
-  "title": "Business Tools – Seller Fee Calculators & Invoice Maker",
+  "title": "Free Business Tools – Seller Fee Calculators & Invoice Maker",
   "meta": "Free tools for online sellers and freelancers: Etsy, eBay, PayPal, Stripe and Upwork fee calculators, Shopify profit calculator and a PDF invoice generator.",
   "name": "Business Tools",
   "lead": "Free tools for online sellers and freelancers: Etsy, eBay, PayPal, Stripe and Upwork fee calculators, Shopify profit calculator and a PDF invoice generator.",
@@ -379,6 +599,55 @@
    "stripe-fee-calculator",
    "freelance-fee-calculator",
    "invoice-generator"
+  ],
+  "guideTitle": "Which business tool do you need?",
+  "guideName": "business tools",
+  "guide": [
+   [
+    "You sell handmade or printed items:",
+    "etsy-fee-calculator",
+    "It includes listing, transaction, payment and Offsite Ads fees."
+   ],
+   [
+    "You resell on eBay:",
+    "ebay-fee-calculator",
+    "Final value fees depend on the category you pick."
+   ],
+   [
+    "A client pays you through PayPal:",
+    "paypal-fee-calculator",
+    "It also works out what to ask for to receive an exact amount."
+   ],
+   [
+    "You take card payments on your own site:",
+    "stripe-fee-calculator",
+    "It covers international cards and currency conversion."
+   ],
+   [
+    "You run a Shopify store with ads:",
+    "shopify-profit-calculator",
+    "See the profit per order and your break-even ROAS."
+   ],
+   [
+    "You work through Upwork or Fiverr:",
+    "freelance-fee-calculator",
+    "Find the rate to quote to take home a set amount."
+   ],
+   [
+    "You need to bill someone today:",
+    "invoice-generator",
+    "Fill in the lines and download a PDF."
+   ]
+  ],
+  "faqs": [
+   {
+    "q": "Why can’t I just add the fee percentage to my price?",
+    "a": "The fee is taken from the higher price too, so you end up slightly short. To receive $100 after a 10% fee you must charge $111.11, not $110. The reverse modes of the PayPal, Stripe and freelance calculators do this for you."
+   },
+   {
+    "q": "Which costs do sellers most often forget?",
+    "a": "Fixed fees per order, shipping and packaging, advertising, refunds, and currency conversion. A fixed fee hurts most on cheap items, because it takes a larger share of a small sale."
+   }
   ]
  },
  {
@@ -399,7 +668,7 @@
     ]
    }
   ],
-  "title": "Converters – Free Online Converters",
+  "title": "Free Online Converters – Units, Time Zones & Number Bases",
   "meta": "Convert units, time zones, Unix timestamps and number bases instantly with accurate, offline-ready converters.",
   "name": "Converters",
   "lead": "Convert units, time zones, Unix timestamps and number bases instantly with accurate, offline-ready converters.",
@@ -410,6 +679,44 @@
    "time-zone-converter",
    "timestamp-converter",
    "number-base-converter"
+  ],
+  "guideTitle": "Which converter do you need?",
+  "guideName": "converters",
+  "guide": [
+   [
+    "A recipe, plan or parcel uses other units:",
+    "unit-converter",
+    "Length, weight, temperature, area, volume and more, with every unit shown at once."
+   ],
+   [
+    "You are planning a call with people abroad:",
+    "time-zone-converter",
+    "Compare several cities; daylight saving is handled for you."
+   ],
+   [
+    "A log file shows a number like 1767225600:",
+    "timestamp-converter",
+    "Turn a Unix timestamp into a date in your time zone and UTC."
+   ],
+   [
+    "You are working with binary or hex values:",
+    "number-base-converter",
+    "See a number in binary, octal, decimal and hexadecimal together."
+   ]
+  ],
+  "faqs": [
+   {
+    "q": "Why does the time difference between two cities change during the year?",
+    "a": "Many countries move their clocks for daylight saving, on different dates, and others never do. India stays at UTC+5:30 all year, so its gap with London is 5.5 hours in winter and 4.5 hours in summer."
+   },
+   {
+    "q": "Is my timestamp in seconds or milliseconds?",
+    "a": "Count the digits. Present-day Unix timestamps have 10 digits in seconds and 13 digits in milliseconds."
+   },
+   {
+    "q": "Are US and UK gallons the same?",
+    "a": "No. A US gallon is about 3.785 litres and an imperial (UK) gallon is about 4.546 litres, so check which one a recipe or fuel figure means."
+   }
   ]
  }
 ]

@@ -266,12 +266,15 @@ for (const c of CATS) {
   const main = `<main id="main"><div class="wrap">${crumbs([['Home', '/'], [c.name, catUrl(c)]])}
 <header class="cat-head" style="--c:${c.color}"><span class="tic">${ic(c.icon)}</span><div><h1>${esc(c.name)}</h1><p class="lead">${esc(c.lead)}</p></div></header>
 ${c.groups.map(g => `<section class="csec" style="--c:${c.color}"><div class="csec-h"><h2>${esc(g.name || c.name)}</h2></div><div class="grid">${g.tools.map(s => card(BY[s])).join('')}</div></section>`).join('')}
-<ul class="tbadges cat-badges" aria-label="${esc(fill(c.whyTitle))}">${SITE.feats[c.feats].map(([i, h3]) => `<li>${ic(i)} ${esc(h3)}</li>`).join('')}</ul></div>
+<ul class="tbadges cat-badges" aria-label="${esc(fill(c.whyTitle))}">${SITE.feats[c.feats].map(([i, h3]) => `<li>${ic(i)} ${esc(h3)}</li>`).join('')}</ul>
+<section class="prose"><h2>${esc(c.guideTitle)}</h2><ul>${c.guide.map(([need, s, why]) => `<li><strong>${esc(need)}</strong> <a href="${toolUrl(s)}">${esc(toolName(BY[s]))}</a>. ${esc(why)}</li>`).join('')}</ul></section>
+<section class="prose faq"><h2>Questions about ${esc(c.guideName)}</h2>${faqHTML(c.faqs)}</section></div>
 </main>`;
   write(`${c.slug}.html`, page({
     title: withBrand(c.title), desc: c.meta, path: catUrl(c), curCat: c.id, main,
     ldList: [crumbLD([['Home', '/'], [c.name, catUrl(c)]]),
-      { '@type': 'CollectionPage', name: c.name, description: c.meta, url: url(catUrl(c)), mainEntity: { '@type': 'ItemList', itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: toolName(BY[s]), url: url(toolUrl(s)) })) } }],
+      { '@type': 'CollectionPage', name: c.name, description: c.meta, url: url(catUrl(c)), mainEntity: { '@type': 'ItemList', itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: toolName(BY[s]), url: url(toolUrl(s)) })) } },
+      faqLD(c.faqs)],
   }));
 }
 for (const c of CATS) addMap(catUrl(c), 'monthly', '0.6');

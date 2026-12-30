@@ -630,7 +630,8 @@
       if (!scriptAdded) { scriptAdded = true; document.head.append(h('script', { async: true, src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client, crossorigin: 'anonymous' })); }
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* ignore */ }
     };
-    // Start after the visitor interacts or the page has settled, so the tool itself always loads first.
+    // Start only when the visitor scrolls, taps or types. Ad iframes added after the page has loaded make the browser
+    // show its tab loading spinner again, so an untouched page must never start them on a timer.
     const arm = () => {
       if (armed) return; armed = true;
       if (!('IntersectionObserver' in window)) { boxes.forEach(fill); return; }
@@ -638,7 +639,6 @@
       boxes.forEach(b => io.observe(b));
     };
     ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, arm, { once: true, passive: true }));
-    if (document.readyState === 'complete') setTimeout(arm, 2000); else addEventListener('load', () => setTimeout(arm, 2000), { once: true });
   }
 
   // ------------------------------------------------------------------ boot
