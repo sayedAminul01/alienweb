@@ -366,7 +366,7 @@ write('assets/search.json', SEARCH_JSON);
   const md = [`# ${config.name}`, '', `> ${config.name} (alienweb.in) has ${COUNT} free online tools for PDF, images, text, developers, calculators, business and unit conversion. Tools run in the browser: files are not uploaded, and there is no signup and no watermark.`, '',
     '## Tool categories', ...CATS.map(c => `- [${c.name}](${url(catUrl(c))}): ${String(c.lead || '').replace(/\s+/g, ' ').trim()}`), '',
     ...CATS.flatMap(c => [`## ${c.name}`, ...c.groups.flatMap(g => g.tools).map(sl => line(BY[sl], toolUrl(sl))), '']),
-    '## Services', `- [Custom calculators](${url('/custom-calculators')}): custom calculators and tools built for other websites`, '- [AlienWeb Agency](https://agency.alienweb.in/): business websites with WhatsApp booking for small businesses in India', '',
+    '## Services', `- [Custom calculators](${url('/custom-calculators')}): custom calculators and tools built for other websites`, '- [AlienWeb Agency](https://agency.alienweb.in/): business websites with WhatsApp booking for clinics, travel agencies, shops and service businesses in India', '',
     '## About', `- [About](${url('/about')})`, `- [Contact](${url('/contact')}): ${config.contactEmail}`, `- [Privacy Policy](${url('/privacy-policy')})`, ''].join('\n');
   write('llms.txt', md);
 }
